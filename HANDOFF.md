@@ -1,6 +1,21 @@
-# HANDOFF: TARS 0.3.0 공개(2026-11-22, `v0.3.0` = `f6ccce4`, ISO 다섯 + 로컬 full) — App Layer(SW · WY · TK · CR) 끝, `main`이 0.3 줄이 됐다
+# HANDOFF: TU-M1 도구 판올림(2026-12-09) — 0.3.0(`v0.3.0` = `f6ccce4`) 다음 판에 실릴 도구 57줄과 snapshot 시각
 
-## 지금 멈춘 자리 (2026-11-22 — 먼저 읽는다)
+## 지금 멈춘 자리 (2026-12-09 — 먼저 읽는다)
+
+- TU-M1을 닫았다(design `docs/specs/2026-11-14-tars-tool-upgrade-design.md`의 TU-M1 절 결정 5~8, plan `docs/plans/2026-12-09-tars-tool-upgrade-tu-m1.md`).
+  사용자: mitos 최신판을 묻고 → "cyber도" → "업데이트할 다른 것들이 있는지 검토해 보자" → "추천대로 진행해".
+  mitos 0.3.0(`--health` 꼴이 바뀌어 체인의 ms 검사를 고쳤다) · cyber 0.5.10 외 57줄, `devlayer/snapshot` = `20261122T100000Z`.
+- 루트 게이트 36/37(`out/gate-logs/20261208-171458`) → devtools 체인만 네 번 더 돌려 PASS. 빨간 것은 모두 lead의 실수(ruby url · npm · java `-E` · mysql
+  서버 판)였다 — lessons "판올림 때 기다리는 글자를 찾는 법".
+- 이 Mac의 `tars-devcontainer`는 이제 ghcr의 `da09643798a9`(2026-11-22 구움, glibc deb13u5)다. snapshot 시각은 이 이미지에 묶였다(결정 8).
+- 새 버전은 아직 안 냈다. 기본 판 셈 2,011,633,664 B(2GiB까지 약 129.6MiB).
+- 다음에 할 수 있는 것:
+  1. 컨테이너 이미지의 apt를 snapshot에 묶고 다시 굽기 — 밀린 보안 판(chromium .129 · zstd · krb5 · openssl)이 이것에 걸려 있다(carryover TU-M1 절).
+  2. `make quick`의 shellcheck 0.12 경고 열(carryover) — 지금 quick은 편집과 상관없이 빨갛다.
+  3. 버전을 낼지(0.3.1 등 — `project_release` 절차). 낼 때 소개 페이지(`gh-pages` `data.js`)에 TU-M1.
+  4. PostgreSQL 19로 갈지(사용자 결정).
+
+## 그 전 (2026-11-22)
 
 - 0.3.0을 냈다(기억 `project_release`의 0.3.0 절): `main`의 PT-M0 위로 rebase → 루트 게이트 36/37(+ bluetooth 단독 초록) → `VERSION` 0.3.0 ·
   tag → 묶음 다시 굽기 → ISO 다섯(기본 · web · nonative · fakesteak · gpu)과 로컬 full → smoke 여섯 → `gh release create --latest`.
@@ -216,7 +231,7 @@ B strip과 남의 클라이언트 · C 파일 관리자 · D 서핑)으로 끝�
       (sfdisk → `fdisk -l` → cfdisk) 초록. 빨간 하나는 `bluetooth`의 `btvirt` general protection fault(`carryover.md`의 간헐,
       KH-M1 · CR-M1과 같은 모양), 같은 산출물로 체인만 다시 돌려 PASS(3분 47초)
 - [ ] 실기(사용자, 맥북 에어 2011 — 0.3.0 full 판): 링크 칸 · GPU 데모(`project_link_status` · `carryover.md` DY 절), SW의 strip(`Cmd+R` 등), Wayland 앱 셋(`tars-files` · `tars-doom` · `tars-browser`)
-- [ ] 이월: janet 1.43.0(AVX2), mitos 0.2.1, 위임 결정(CE 4~7, LT 2), memcpy · memset glibc 측정, 클라우드 브랜치 정리, DC-M2 boot 7 여유
+- [ ] 이월: janet 1.43.0(AVX2), 위임 결정(CE 4~7, LT 2), memcpy · memset glibc 측정, 클라우드 브랜치 정리, DC-M2 boot 7 여유
 
 ## 핵심 파일
 

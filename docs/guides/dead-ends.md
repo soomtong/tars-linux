@@ -217,6 +217,12 @@
   2026-11-21 point release 날 `libc6-dev=2.41-12+deb13u4` · `patch=2.8-2`가 사라졌고(캐시 없는 기계의 `make dev-layers`가 base에서 멈춘다), live로
   다시 거둔 묶음은 libc6 · libssl `+deb13u5`가 initrd(`+deb13u4`)와 달라 verify에 걸렸다. `php8.4-cli=8.4.27`도 그 주에 내려갔다. 매번 "버전을 낼 때
   올린다"로 넘겼지만 캐시가 가렸을 뿐이다 — snapshot의 한 시각에서 거둔다(`lessons.md` "개발 도구 층의 Debian 줄은 snapshot의 한 시각에서 거둔다").
+- snapshot 시각을 "가장 최근"으로 잡기(TU-M1) — `libc6-dev`가 이미지의 glibc와 같아도 그 뒤에 온 libssl · libkrb5 · libzstd 보안 판이 initrd의 것과
+  달라 verify가 `differs from initrd`로 멈춘다. 위 끝은 이미지가 apt를 돈 때다(`lessons.md`의 snapshot 절).
+- macOS의 `objdump`(LLVM)로 `\bshlx\b`를 세기(TU-M1) — LLVM은 `shlxq` · `shlxl`로 찍어 늘 0이 나온다. 컨테이너의 `x86_64-linux-gnu-objdump`로 센다
+  (arm64 컨테이너의 `objdump`는 x86을 못 읽는다 — HANDOFF 2026-11-23).
+- 판올림 url에서 태그만 바꾸기(TU-M1, rv-ruby) — 새 태그에 옛 판을 모두 다시 싣는 저장소에서는 옛 파일 이름의 url도 받아지고 digest도 맞아,
+  이름만 4.0.10인 자리에 4.0.9가 실렸다. 체인의 판 글자가 잡았다.
 - noto-cjk 같은 글꼴이 실렸는지를 상자 안 잉크의 수로 보기(CR-M1) — 두부(빈 사각형)도 비슷한 수의 잉크를 낸다(같은 상자에서 글자 2,619 · 두부 2,649).
   잉크의 색 가짓수(안티에일리어스 — 글자 177 · 두부 23)로 가른다(`browser/check.sh`).
 

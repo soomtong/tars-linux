@@ -1,6 +1,6 @@
 ---
 name: project_tool_upgrade
-description: "도구 판올림(TU-M0, 2026-11-14 닫힘) — 0.2.2에 실을 개발 도구 판을 대조해 올린다 · 판올림마다 새 실행 파일의 AVX2 · BMI2를 objdump로 옛 판과 센다(janet 1.43.0이 걸려 1.42.1에 남았다) · pgdg postgresql-common 294+의 systemd 요구는 standalone 둘을 이름으로 · 판이 박힌 devlayer/files 디렉터리는 함께 git mv"
+description: "도구 판올림(TU-M0 2026-11-14 · TU-M1 2026-12-09 닫힘) — 개발 도구 판을 대조해 올린다 · 새 실행 파일의 AVX2 · BMI2를 컨테이너 x86 objdump로 옛 판과 센다(janet은 1.42.1에 남았다) · snapshot 시각의 위 끝은 컨테이너 이미지가 apt를 돈 때 · 기다리는 글자는 -F와 정규식 꼴, 딸린 도구(npm), 서버 판까지 찾는다"
 metadata:
   node_type: memory
   type: project
@@ -17,5 +17,10 @@ How to apply: 다음 판올림도 같은 순서 — GitHub 줄은 `gh api …/re
 컨테이너에 저장소를 붙인 `apt-cache policy`, 그다음 `objdump -d`로 새 · 옛 판의 `%ymm` · `shlx`를 센다. 판이 박힌 `devlayer/files/*/usr/local/lib/<도구>-<판>/`
 (gleam · python · ruby · node)은 manifest와 함께 이름을 바꾼다 — build.sh가 멈춰 알려 준다. 체인이 판을 기다리는 줄(go · node · janet · pg · buildx)도.
 새 접두사는 `docs/guides/completed.md`와 plan 파일 이름에서 먼저 찾는다 — TR은 Terminal Rendering이 쓰고 있었다.
+
+TU-M1(2026-12-09): 사용자가 mitos를 묻고 "검토해 보자" → "추천대로 진행해". 57줄. 배운 것 — (1) ghcr에서 받은 이미지의 glibc가 manifest보다 새로워
+base가 멈췄고, 최신 snapshot은 libssl · krb5 · zstd가 initrd와 달라 또 멈췄다: 시각은 이미지가 apt를 돈 때(`dpkg-query`로 이미지 판 → 후보 시각의
+Candidate 대조)로 잡는다. 이미지를 snapshot에 묶는 것은 carryover(그동안 보안 판이 밀린다). (2) 체인이 판 글자로 lead의 실수 넷을 잡았다 —
+rv-ruby url의 파일 이름, npm, `-E` 줄, mysql의 서버 판. (3) macOS LLVM objdump는 `shlxq`로 찍어 `shlx`를 못 센다.
 
 관련: [[project_odin]] (같은 날 rust 1.100.0), [[project_release]].

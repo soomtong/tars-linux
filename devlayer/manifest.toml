@@ -28,7 +28,7 @@
 [[tool]]
 name = "libc6-dev"
 bundle = "base"
-version = "2.41-12+deb13u4"
+version = "2.41-12+deb13u5"
 kind = "debian"
 
 [[tool]]
@@ -83,7 +83,7 @@ kind = "debian"
 [[tool]]
 name = "patch"
 bundle = "base"
-version = "2.8-2"
+version = "2.8-2+deb13u1"
 kind = "debian"
 
 [[tool]]
@@ -125,7 +125,7 @@ kind = "debian"
 [[tool]]
 name = "rsync"
 bundle = "base"
-version = "3.5.0+ds1-0+deb13u1"
+version = "3.5.0+ds1-0+deb13u2"
 kind = "debian"
 
 [[tool]]
@@ -259,10 +259,10 @@ kind = "debian"
 [[tool]]
 name = "cmake"
 bundle = "base"
-version = "4.5.0"
+version = "4.5.1"
 kind = "upstream"
-url = "https://github.com/Kitware/CMake/releases/download/v4.5.0/cmake-4.5.0-linux-x86_64.tar.gz"
-sha256 = "81f0d5b0960fb6adc8197030ffc827fba937640d51e73e39e0e9e40d88c66f6f"
+url = "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-linux-x86_64.tar.gz"
+sha256 = "83b71181fb62b4fe8f26067a9321448572e7a43bd04ff6c7f54a24c33698f16d"
 exe = [
   "bin/cmake",
   "bin/ctest",
@@ -283,20 +283,20 @@ exe = ["ninja"]
 [[tool]]
 name = "shellcheck"
 bundle = "base"
-version = "0.11.0"
+version = "0.12.0"
 kind = "upstream"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz"
-sha256 = "8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
+sha256 = "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
 exe = ["shellcheck"]
 
 # ctags: 안정판 바이너리는 없고 universal-ctags 조직이 날마다 굽는 판이 그 upstream이다(plan 확인 4).
 [[tool]]
 name = "ctags"
 bundle = "base"
-version = "2026.10.08"
+version = "2026.12.07"
 kind = "upstream"
-url = "https://github.com/universal-ctags/ctags-nightly-build/releases/download/2026.10.08%2B82494361bb3e7d4f7cf1d2bdc0d0e9001c926e45/uctags-2026.10.08-linux-x86_64.release.tar.xz"
-sha256 = "e149d4f774cca9d6b657453f22fce97b94a5b691afaaa50f56f8564794839f87"
+url = "https://github.com/universal-ctags/ctags-nightly-build/releases/download/2026.12.07%2B1b84475240138d3d5ab869742551657e6920fee4/uctags-2026.12.07-linux-x86_64.release.tar.xz"
+sha256 = "eb25f5eef24ff3fa0d962b5d963d4157434d3fc10ff0f3506a87af8c6ca1c32b"
 
 # ── docs(TP-M9) — dasht · w3m · Bash docset(design 결정 19, 사용자 결정 2026-11-07) ──────────────────────
 # docset은 Bash 하나만 싣는다. 나머지는 사용자가 망이 있을 때 `tars-docs get`으로 홈에 받는다(plan 결정 C · E — files/docs/usr/local/bin/tars-docs).
@@ -343,33 +343,33 @@ version = "0.5.3+git20230121-2.1"
 kind = "debian"
 
 # ── editor(TP-M7) — mitos · neovim · ttt (emacs-nox는 LD-M0에서 뺐다 — LD design 결정 4) ─────────────
-# mitos: 주 편집기(helix의 갈래). ms가 맨 위에 있고 옆의 runtime/(문법 301개)을 실제 자리에서 찾는다 — 링크로 불러도 선다(plan 확인 2).
+# mitos: 주 편집기(helix의 갈래). ms가 맨 위에 있고 옆의 runtime/(문법 304개)을 실제 자리에서 찾는다 — 링크로 불러도 선다(plan 확인 2).
 [[tool]]
 name = "mitos"
 bundle = "editor"
-version = "0.1.3"
+version = "0.3.0"
 kind = "upstream"
-url = "https://github.com/mitos-editor/mitos/releases/download/v0.1.3/mitos-v0.1.3-x86_64-linux.tar.xz"
-sha256 = "dfd0bb60074c3a38e5d1991fa7680f3cb9eec0b7889b5cbc9cc0ead8d8bc995d"
+url = "https://github.com/mitos-editor/mitos/releases/download/v0.3.0/mitos-v0.3.0-x86_64-linux.tar.xz"
+sha256 = "3c575d43297cbc39a19cad8057f0f57768699946bffdd396259692c8badc3614"
 exe = ["ms"]
 
 [[tool]]
 name = "neovim"
 bundle = "editor"
-version = "0.12.6"
+version = "0.12.7"
 kind = "upstream"
-url = "https://github.com/neovim/neovim/releases/download/v0.12.6/nvim-linux-x86_64.tar.gz"
-sha256 = "474430d53e6264f6d6dd18db42d6dc9df3a1b56ca9e88a325bbf860e1a811d87"
+url = "https://github.com/neovim/neovim/releases/download/v0.12.7/nvim-linux-x86_64.tar.gz"
+sha256 = "bb488a65a18b75c4bf35f128ac91b962eab845ba0e89685f33609b70f6090a12"
 man1 = "share/man/man1"
 
 # ttt: 압축 없는 실행 파일 하나(Go 정적, GOAMD64=v1) — build.sh가 bin/ttt에 0755로 놓는다(plan 결정 D).
 [[tool]]
 name = "ttt"
 bundle = "editor"
-version = "1.12.1"
+version = "1.14.0"
 kind = "upstream"
-url = "https://github.com/eugenioenko/ttt/releases/download/v1.12.1/ttt-linux-amd64"
-sha256 = "e6b5bb64b897810349fb46f8319559f65c6e5f1a40e26a93bd6860b6f7f7b6de"
+url = "https://github.com/eugenioenko/ttt/releases/download/v1.14.0/ttt-linux-amd64"
+sha256 = "f5e41a3d15683b9bf65b995c743ba4690bc7067f9d7786efe70297737433ab5d"
 
 # ── lang-beam(TP-M6) — erlang · elixir · gleam ─────────────────────────────────────────
 # erlang: builds.hex.pm의 OTP 빌드(design 결정 1의 prebuilt — erlang/otp의 release에는 linux 바이너리가 없다). ubuntu-24.04판(GLIBC 2.38까지).
@@ -377,10 +377,10 @@ sha256 = "e6b5bb64b897810349fb46f8319559f65c6e5f1a40e26a93bd6860b6f7f7b6de"
 [[tool]]
 name = "erlang"
 bundle = "lang-beam"
-version = "29.1.2"
+version = "29.1.3"
 kind = "prebuilt"
-url = "https://builds.hex.pm/builds/otp/amd64/ubuntu-24.04/OTP-29.1.2.tar.gz"
-sha256 = "2cfca446976fc61962585a1c77e5d11ddb6f5fed83e84668a2c4acfaad60d22e"
+url = "https://builds.hex.pm/builds/otp/amd64/ubuntu-24.04/OTP-29.1.3.tar.gz"
+sha256 = "1436e790ad4d3d0e8737c3f81010df48460be8bb981b24395ffdb50eb2bdf322"
 hook = "otp-install"
 exe = [
   "bin/erl",
@@ -395,10 +395,10 @@ exe = [
 [[tool]]
 name = "erlang-man"
 bundle = "lang-beam"
-version = "29.1.2"
+version = "29.1.3"
 kind = "upstream"
-url = "https://github.com/erlang/otp/releases/download/OTP-29.1.2/otp_doc_man_29.1.2.tar.gz"
-sha256 = "9e1adc780cafdd90aa28e864a5843d7108864c133581c539eec7a5ea34baff01"
+url = "https://github.com/erlang/otp/releases/download/OTP-29.1.3/otp_doc_man_29.1.3.tar.gz"
+sha256 = "551f5c02eac10f4c670584b738981dfeaaf558000e67842ba8b39c051ccaaf34"
 into = "erlang"
 strip = 0
 man1 = "man/man1"
@@ -445,20 +445,20 @@ into = "gleam"
 [[tool]]
 name = "jdk"
 bundle = "lang-jvm"
-version = "25.0.5+8"
+version = "25.0.5.1+2"
 kind = "upstream"
-url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5_8.tar.gz"
-sha256 = "68982529869257d0ee6b824ec5aa270ff8b118bb438670da0b97ebdab178d7fb"
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+sha256 = "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
 
 # JVM 언어(TP-M5). scala3는 뺐다(사용자 결정 2026-11-06, plan 확인 3). kotlin은 jar와 셸 스크립트뿐이고 kotlinc가 링크를 따라
 # 자기 자리를 찾는다. kotlinc-js · kotlinc-wasm은 싣되 링크하지 않는다(plan 결정 A).
 [[tool]]
 name = "kotlin"
 bundle = "lang-jvm"
-version = "2.4.21"
+version = "2.5.0"
 kind = "upstream"
-url = "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-compiler-2.4.21.zip"
-sha256 = "7cc140e76daf416a0424a5557f99afd7ca89ebd463ea1101261e3e01c33e75cd"
+url = "https://github.com/JetBrains/kotlin/releases/download/v2.5.0/kotlin-compiler-2.5.0.zip"
+sha256 = "eed3e0c994d7588d27f74e80c5623a97118006d78ed2c5bb756af97903815a27"
 exe = [
   "bin/kotlinc",
   "bin/kotlin",
@@ -471,20 +471,20 @@ exe = [
 [[tool]]
 name = "clojure"
 bundle = "lang-jvm"
-version = "1.12.6.1673"
+version = "1.12.8.1686"
 kind = "upstream"
-url = "https://github.com/clojure/brew-install/releases/download/1.12.6.1673/clojure-tools-1.12.6.1673.tar.gz"
-sha256 = "fe9194858e75d5af13c2e2aff92d710674d5bc5105f2b42f90a7d94d82ec023c"
+url = "https://github.com/clojure/brew-install/releases/download/1.12.8.1686/clojure-tools-1.12.8.1686.tar.gz"
+sha256 = "0615476c9e4f36212169653b7023a9a9703133c32c98d386b187bfb0c8f8d059"
 hook = "clojure-tools"
 exe = ["bin/clojure", "bin/clj"]
 
 [[tool]]
 name = "clojure-m2"
 bundle = "lang-jvm"
-version = "1.12.6.1673"
+version = "1.12.8.1686"
 kind = "maven"
 lock = "devlayer/maven/clojure-m2.lock"
-sha256 = "584d3045e135ee8b3e5eda8d1e62fe52081da6fd10dd92b131d2d3d032d29f99"
+sha256 = "7c925bb9c75447b84ffb3b3e8ac387c488ad14c41a92c6aed214fba622a7922f"
 into = "clojure"
 
 # ── lang-native(TP-M2) — LLVM 툴체인 · tcc는 뺐다(사용자 결정 2026-11-06, plan 확인 4 · 7). odin은 OD-M0이 되돌렸다 ─────────
@@ -503,19 +503,19 @@ exe = ["zig"]
 [[tool]]
 name = "rust"
 bundle = "lang-native"
-version = "1.100.0"
+version = "1.100.1"
 kind = "upstream"
-url = "https://static.rust-lang.org/dist/2026-11-12/rust-1.100.0-x86_64-unknown-linux-gnu.tar.xz"
-sha256 = "98ee6bec240e1cfe944f17e7092412dc5ef6e008484bb668c6936d35a7d15acd"
+url = "https://static.rust-lang.org/dist/2026-11-27/rust-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+sha256 = "cf0d1dc00dbccc0bc63ec0bdb3da8bafe3e969cb3fbfa36dc5e6205467a50fea"
 hook = "rust-installer"
 
 [[tool]]
 name = "rust-src"
 bundle = "lang-native"
-version = "1.100.0"
+version = "1.100.1"
 kind = "upstream"
-url = "https://static.rust-lang.org/dist/2026-11-12/rust-src-1.100.0.tar.xz"
-sha256 = "107afa7819b500c573b21a160b08f1a20bc2dfd99550717e1ffbbdb09da7ec6e"
+url = "https://static.rust-lang.org/dist/2026-11-27/rust-src-1.100.1.tar.xz"
+sha256 = "7fa2b6310c255785f6567c5745b38a7c75070703f777d0c8c53a867019b31128"
 hook = "rust-installer"
 into = "rust"
 
@@ -533,10 +533,10 @@ sha256 = "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840"
 [[tool]]
 name = "odin"
 bundle = "lang-native"
-version = "dev-2026-11a"
+version = "dev-2026-12"
 kind = "upstream"
-url = "https://github.com/odin-lang/Odin/releases/download/dev-2026-11a/odin-linux-amd64-dev-2026-11a.tar.gz"
-sha256 = "65c9f6e97d6f8a30930e151f270ce5aeaa98fe8b2ba49fe067394e2af04f7618"
+url = "https://github.com/odin-lang/Odin/releases/download/dev-2026-12/odin-linux-amd64-dev-2026-12.tar.gz"
+sha256 = "ba6a84b22abf05827792352b859a573ddca5c25c7fd1743ca9194609b11fec01"
 hook = "odin"
 
 # ── lang-script(TP-M3) — 출처의 사정은 plan 확인 2~4 · 9 · 10 ───────────────────────────
@@ -553,10 +553,10 @@ sha256 = "7b03163a980c607ba8194709d4a4086735a7a9c488cc475b098157306927b36b"
 [[tool]]
 name = "ruby"
 bundle = "lang-script"
-version = "4.0.9"
+version = "4.0.10"
 kind = "prebuilt"
-url = "https://github.com/spinel-coop/rv-ruby/releases/download/20261023/ruby-4.0.9.x86_64_linux.tar.gz"
-sha256 = "16b24f5b3aac3925f95cbbdd08e55c2877aec4f2614edf44af236a59a6591aa4"
+url = "https://github.com/spinel-coop/rv-ruby/releases/download/20261119/ruby-4.0.10.x86_64_linux.tar.gz"
+sha256 = "ad8cd4a5c6df0fe4ef48af71e35a3bcc6d72425cd25010ee2b094330cd25121e"
 strip = 2
 
 # lua: lua.org는 소스만 낸다. lua 실행 파일 이름은 alternatives가 만들고 harvest가 편다.
@@ -570,10 +570,10 @@ kind = "debian"
 [[tool]]
 name = "luau"
 bundle = "lang-script"
-version = "0.747"
+version = "0.749"
 kind = "upstream"
-url = "https://github.com/luau-lang/luau/releases/download/0.747/luau-ubuntu.zip"
-sha256 = "6a740240248e872815865a2cb03b0c327f24939478f1d0081a0540cdfd77fdaa"
+url = "https://github.com/luau-lang/luau/releases/download/0.749/luau-ubuntu.zip"
+sha256 = "f568cabf32f3ab69ce164de023cc0a089027092395b03ac66ec7093570f11bc4"
 strip = 0
 exe = [
   "luau",
@@ -586,10 +586,10 @@ exe = [
 [[tool]]
 name = "cyber"
 bundle = "lang-script"
-version = "0.4.18"
+version = "0.5.10"
 kind = "upstream"
-url = "https://github.com/soomtong/cyber/releases/download/0.4.18/cyber-linux-x64.tar.gz"
-sha256 = "7006f1889e4b42e38625c87c8217f667b10dd89b54a35c7ad364c94ae7d2481f"
+url = "https://github.com/soomtong/cyber/releases/download/0.5.10/cyber-linux-x64.tar.gz"
+sha256 = "5b411d9716cf905ca59016aefe206811dd87690e56de7cfc5762e691bbc727aa"
 strip = 0
 exe = ["cyber", "cyber-lsp"]
 
@@ -597,19 +597,19 @@ exe = ["cyber", "cyber-lsp"]
 [[tool]]
 name = "node"
 bundle = "lang-script"
-version = "26.13.1"
+version = "26.14.0"
 kind = "upstream"
-url = "https://nodejs.org/dist/v26.13.1/node-v26.13.1-linux-x64.tar.xz"
-sha256 = "5c063e46bab0fbc1c17cc445d7ff129cbdcd0471be6ed83b6ab864f8143bc864"
+url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.xz"
+sha256 = "9d71dc178e15eb59247e7acfc863b1ad501d0c8feffbec81ff775d43cfb0e8f1"
 
 # bun: baseline zip — 1.4.4는 일반 zip의 bun과 sha256까지 같다(TP-M8 plan 확인 4, 실행 중에 CPU를 고른다). 옛 판은 일반 빌드가 AVX2를 요구했다(확인 3).
 [[tool]]
 name = "bun"
 bundle = "lang-script"
-version = "1.4.4"
+version = "1.4.5"
 kind = "upstream"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-x64-baseline.zip"
-sha256 = "e0446eb55995772eb9894bebae9a6be368d985a8b9271ee124486f9946eedd76"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-baseline.zip"
+sha256 = "dcb23a18a1c2fff12d57bcef696dbbb42eb67fde29f43816ecb595459a24c463"
 exe = ["bun"]
 
 # janet: tar 안의 경로가 ./janet-v1.42.1-linux/로 시작한다 — tar가 ./를 벗긴다.
@@ -626,7 +626,7 @@ sha256 = "5c6cd9862c59b0691e2fd3b2e2327d1459d314a67dd08203fbff372937a20748"
 [[tool]]
 name = "php8.4-cli"
 bundle = "lang-script"
-version = "8.4.27-1~deb13u1"
+version = "8.4.28-1~deb13u1"
 kind = "debian"
 
 # ── media(TP-M8) — ffmpeg · ImageMagick · GraphicsMagick(사용자 결정 2026-11-07, plan 확인 6 · 7) ─────────────
@@ -635,10 +635,10 @@ kind = "debian"
 [[tool]]
 name = "ffmpeg"
 bundle = "media"
-version = "9.0.2-39"
+version = "9.1-7"
 kind = "upstream"
-url = "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-10-31-12-59/ffmpeg-n9.0.2-39-g7adfbe40dc-linux64-gpl-shared-9.0.tar.xz"
-sha256 = "90a42a7d9689c031beacc3d03b139fd8243351d616988e8a74188df949fe5d08"
+url = "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-11-30-12-45/ffmpeg-n9.1-7-gb19b76de55-linux64-gpl-shared-9.1.tar.xz"
+sha256 = "85073619134aceab23f39b27e60fc7fed27a59e15b40ad12555b172bf4b595a5"
 exe = ["bin/ffmpeg", "bin/ffprobe"]
 man1 = "man/man1"
 
@@ -661,19 +661,19 @@ kind = "debian"
 [[tool]]
 name = "cci"
 bundle = "util"
-version = "0.7.2"
+version = "0.8.1"
 kind = "upstream"
-url = "https://github.com/soomtong/claude-code-history-viewer/releases/download/v0.7.2/cci_0.7.2_linux_amd64.tar.gz"
-sha256 = "5259735dfab13cb4bddb54744b4a64534929fa333e9f7694a858b04b7f0bc3b8"
+url = "https://github.com/soomtong/claude-code-history-viewer/releases/download/v0.8.1/cci_0.8.1_linux_amd64.tar.gz"
+sha256 = "f918f89ce0e0bdcf4045cec372043bad1c2a867e7fd6fdb0d173be7c76881325"
 exe = ["cci"]
 
 [[tool]]
 name = "glc"
 bundle = "util"
-version = "0.19.3"
+version = "0.20.0"
 kind = "upstream"
-url = "https://github.com/soomtong/gluck/releases/download/v0.19.3/glc-0.19.3-linux-x86_64.tar.gz"
-sha256 = "b7c44ff08943ba35f28ff2675393384a474ce5631499219353b54af85428e420"
+url = "https://github.com/soomtong/gluck/releases/download/v0.20.0/glc-0.20.0-linux-x86_64.tar.gz"
+sha256 = "801a6d1b497c14faf4bec764aa9788fad54acb32a5b4f16980df732866955dc5"
 strip = 0
 exe = ["glc"]
 
@@ -682,10 +682,10 @@ exe = ["glc"]
 [[tool]]
 name = "bat"
 bundle = "util"
-version = "0.26.1"
+version = "0.27.0"
 kind = "upstream"
-url = "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-x86_64-unknown-linux-gnu.tar.gz"
-sha256 = "726f04c8f576a7fd18b7634f1bbf2f915c43494c1c0f013baa3287edb0d5a2a3"
+url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-unknown-linux-gnu.tar.gz"
+sha256 = "0ac86f417ef02d5dc07ac641c84ee979d3781a6482656fa957b3803737955223"
 exe = ["bat"]
 man1 = "."
 
@@ -751,10 +751,10 @@ sha256 = "b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f"
 [[tool]]
 name = "ripgrep"
 bundle = "util"
-version = "15.2.0"
+version = "16.0.0"
 kind = "upstream"
-url = "https://github.com/BurntSushi/ripgrep/releases/download/15.2.0/ripgrep-15.2.0-x86_64-unknown-linux-musl.tar.gz"
-sha256 = "33e15bcf1624b25cdd2a55813a47a2f95dbe126268203e76aa6a585d1e7b149c"
+url = "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz"
+sha256 = "54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0"
 exe = ["rg"]
 man1 = "doc"
 
@@ -781,10 +781,10 @@ sha256 = "1b405bbda565b33c3c4718de67fedc3535580603c0694b1ff3fb04f363430a20"
 [[tool]]
 name = "ast-grep"
 bundle = "util"
-version = "0.51.2"
+version = "0.51.3"
 kind = "upstream"
-url = "https://github.com/ast-grep/ast-grep/releases/download/0.51.2/app-x86_64-unknown-linux-gnu.zip"
-sha256 = "40604c21c38d4c7581c56bdddeef277c56bf3c0113620aa96e78ae87e82366df"
+url = "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-x86_64-unknown-linux-gnu.zip"
+sha256 = "22803eb0c5bf83164fb7fd76d4721d355ecf0c8466ef47342c1ec7d80897ca47"
 strip = 0
 exe = ["ast-grep"]
 
@@ -820,28 +820,28 @@ exe = ["difft"]
 [[tool]]
 name = "dua-cli"
 bundle = "util"
-version = "3.0.3"
+version = "3.1.1"
 kind = "upstream"
-url = "https://github.com/Byron/dua-cli/releases/download/v3.0.3/dua-v3.0.3-x86_64-unknown-linux-musl.tar.gz"
-sha256 = "68c3142969cf19b29353dbab3c456a483753d49116dbf19ae44ddd545a0abad8"
+url = "https://github.com/Byron/dua-cli/releases/download/v3.1.1/dua-v3.1.1-x86_64-unknown-linux-musl.tar.gz"
+sha256 = "4f2e1dcc0ab536e9fdc84d586e275095f9496cbe878ad351e5d206aef873c75f"
 exe = ["dua"]
 
 [[tool]]
 name = "dust"
 bundle = "util"
-version = "1.2.7"
+version = "1.2.8"
 kind = "upstream"
-url = "https://github.com/bootandy/dust/releases/download/v1.2.7/dust-v1.2.7-x86_64-unknown-linux-gnu.tar.gz"
-sha256 = "ec3bf712c660dcaa5578b996741f5cca36b30c021c1e4b49352b11137a95a96e"
+url = "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-x86_64-unknown-linux-gnu.tar.gz"
+sha256 = "e727d3c1d7891038a14443657c09586fa33ad77757816709129b0b06cd165c02"
 exe = ["dust"]
 
 [[tool]]
 name = "fastfetch"
 bundle = "util"
-version = "2.71.0"
+version = "2.72.0"
 kind = "upstream"
-url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.71.0/fastfetch-linux-amd64.tar.gz"
-sha256 = "abf5c99a3702cce8d3c7fa2cccd3ac205076ae0f2e45bced24a42a68821702d6"
+url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.72.0/fastfetch-linux-amd64.tar.gz"
+sha256 = "bb18afe171c65e12fed88ee0f5e5b26031412d6b9c21d6d65d6ebee15ef8e083"
 exe = ["usr/bin/fastfetch", "usr/bin/flashfetch"]
 man1 = "usr/share/man/man1"
 
@@ -858,20 +858,20 @@ exe = ["gitui"]
 [[tool]]
 name = "glow"
 bundle = "util"
-version = "3.0.0"
+version = "3.1.0"
 kind = "upstream"
-url = "https://github.com/charmbracelet/glow/releases/download/v3.0.0/glow_3.0.0_Linux_x86_64.tar.gz"
-sha256 = "13e05e4b2acc18d2aee44291aefe6325b077ec321b631a0cfa780e8e3bc33f78"
+url = "https://github.com/charmbracelet/glow/releases/download/v3.1.0/glow_3.1.0_Linux_x86_64.tar.gz"
+sha256 = "cd7d25a9dda31e658b543b22628838f84fb4752d531ddbef882c3ef8133096d7"
 exe = ["glow"]
 man1 = "manpages"
 
 [[tool]]
 name = "go-task"
 bundle = "util"
-version = "3.54.0"
+version = "3.55.0"
 kind = "upstream"
-url = "https://github.com/go-task/task/releases/download/v3.54.0/task_linux_amd64.tar.gz"
-sha256 = "680859dbb4d881a9c72d4d9a8f510825450849af8567deacd7302c01124416fb"
+url = "https://github.com/go-task/task/releases/download/v3.55.0/task_linux_amd64.tar.gz"
+sha256 = "82ed42072d958476ee5da1619366bcc6bff06cc567eb1403e83be3b03a21dd03"
 strip = 0
 exe = ["task"]
 
@@ -907,10 +907,10 @@ man1 = "."
 [[tool]]
 name = "hugo"
 bundle = "util"
-version = "0.170.0"
+version = "0.171.2"
 kind = "upstream"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.170.0/hugo_extended_0.170.0_linux-amd64.tar.gz"
-sha256 = "0930754ec22ad2dd1a252f8c31a5e57faccc9d15f1c3d381ddafcb96eeb8aef0"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.171.2/hugo_extended_0.171.2_linux-amd64.tar.gz"
+sha256 = "00e1b0726d687284446337c5308d53a83e64758825a43248086a121124cf13a1"
 strip = 0
 exe = ["hugo"]
 
@@ -926,10 +926,10 @@ man1 = "man/man1"
 [[tool]]
 name = "lazygit"
 bundle = "util"
-version = "0.66.3"
+version = "0.67.0"
 kind = "upstream"
-url = "https://github.com/jesseduffield/lazygit/releases/download/v0.66.3/lazygit_0.66.3_linux_x86_64.tar.gz"
-sha256 = "0a23f429a95f0d09db298b3c291536d818de066aa5a85c255806f0490ff6656b"
+url = "https://github.com/jesseduffield/lazygit/releases/download/v0.67.0/lazygit_0.67.0_linux_x86_64.tar.gz"
+sha256 = "0347b058ceccd067f412e6db1a40217a4161fca53663183ffe34d0ac429a3f87"
 strip = 0
 exe = ["lazygit"]
 
@@ -954,10 +954,10 @@ sha256 = "4037cbe69a24820921ad56f2c43595c52563ec57ffce80e9b9cf53d2e2c40cf7"
 [[tool]]
 name = "miller"
 bundle = "util"
-version = "6.22.0"
+version = "6.24.0"
 kind = "upstream"
-url = "https://github.com/johnkerl/miller/releases/download/v6.22.0/miller-6.22.0-linux-amd64.tar.gz"
-sha256 = "0551f8696e8f42dae1c67c782bbe04e0589e718268722fa98561e2566e4623b8"
+url = "https://github.com/johnkerl/miller/releases/download/v6.24.0/miller-6.24.0-linux-amd64.tar.gz"
+sha256 = "2077af0043ad9e65e9037a86d137779c6b48ee4e199810c7d58ddcf2068cb0d9"
 exe = ["mlr"]
 
 [[tool]]
@@ -993,10 +993,10 @@ exe = ["scc"]
 [[tool]]
 name = "starship"
 bundle = "util"
-version = "1.27.0"
+version = "1.28.0"
 kind = "upstream"
-url = "https://github.com/starship/starship/releases/download/v1.27.0/starship-x86_64-unknown-linux-gnu.tar.gz"
-sha256 = "3b94758850901717eb36aa1b53f8492c1322506ec6d41273bc6151e79ed8e4a1"
+url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-x86_64-unknown-linux-gnu.tar.gz"
+sha256 = "354eb37cf2e7ccbaead900d07e7b2f20e3e981ad0b2e6ea1390572fc5cb1d136"
 strip = 0
 exe = ["starship"]
 
@@ -1023,10 +1023,10 @@ exe = ["tree-sitter"]
 [[tool]]
 name = "uv"
 bundle = "util"
-version = "0.13.8"
+version = "0.13.13"
 kind = "upstream"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.8/uv-x86_64-unknown-linux-gnu.tar.gz"
-sha256 = "5acfd9177cfecf0bf87578f059728215ccc884388988f55f7a65041b57387d91"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-gnu.tar.gz"
+sha256 = "f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9"
 exe = ["uv", "uvx"]
 
 [[tool]]
@@ -1042,10 +1042,10 @@ exe = ["viddy"]
 [[tool]]
 name = "wasmtime"
 bundle = "util"
-version = "50.0.1"
+version = "51.0.1"
 kind = "upstream"
-url = "https://github.com/bytecodealliance/wasmtime/releases/download/v50.0.1/wasmtime-v50.0.1-x86_64-linux.tar.xz"
-sha256 = "685466455dd42a14774a86c36c8f2e45cbb9bd6d92a850139315df60a75498a5"
+url = "https://github.com/bytecodealliance/wasmtime/releases/download/v51.0.1/wasmtime-v51.0.1-x86_64-linux.tar.xz"
+sha256 = "8c811009ab8a6eb455848db88de26b4f907fda6369327eb8f836e2c1c05f48f8"
 exe = ["wasmtime"]
 
 [[tool]]
@@ -1068,19 +1068,18 @@ sha256 = "a02fe91d3304294048c681f010f1100856872a4e98ecf6927328e888d40a6ad2"
 exe = ["yazi", "ya"]
 
 # sqlite.org는 SHA3-256을 낸다 — 받은 파일을 SHA3로 대조한 뒤 그 sha256을 적었다(확인 1). duckdb는 1.5.6 — 2.0의 CLI는
-# x86-64-v3(AVX2)로 빌드돼 에어 2011에서 서지 않는다(확인 11, 사용자 결정).
+# x86-64-v3(AVX2)로 빌드돼 에어 2011에서 서지 않는다(확인 11, 사용자 결정). 3.55.0의 tools zip에는 sqlite3_analyzer가 없다(TU-M1) — 셋.
 [[tool]]
 name = "sqlite"
 bundle = "util"
-version = "3.54.1"
+version = "3.55.0"
 kind = "upstream"
-url = "https://sqlite.org/2026/sqlite-tools-linux-x64-3540100.zip"
-sha256 = "a21062b333c7d66d7d8c42054c0fab1c1899729185289ad14bd4f25f9f576d14"
+url = "https://sqlite.org/2026/sqlite-tools-linux-x64-3550000.zip"
+sha256 = "77e83378033c617c880d5ee6973a4900118193d2ab5003992b7094e82f48aa59"
 strip = 0
 exe = [
   "sqlite3",
   "sqldiff",
-  "sqlite3_analyzer",
   "sqlite3_rsync",
 ]
 
@@ -1125,7 +1124,7 @@ kind = "debian"
 [[tool]]
 name = "postgresql"
 bundle = "server"
-version = "18.7-1.pgdg13+2"
+version = "18.7-1.pgdg13+5"
 kind = "vendor-repo"
 repo = "pgdg"
 package = "postgresql-18"
@@ -1136,7 +1135,7 @@ package = "postgresql-18"
 [[tool]]
 name = "postgresql-client"
 bundle = "server"
-version = "18.7-1.pgdg13+2"
+version = "18.7-1.pgdg13+5"
 kind = "vendor-repo"
 repo = "pgdg"
 package = "postgresql-client-18"
@@ -1152,7 +1151,7 @@ package = "libpq5"
 [[tool]]
 name = "postgresql-common"
 bundle = "server"
-version = "295.pgdg13+1"
+version = "297.pgdg13+1"
 kind = "vendor-repo"
 repo = "pgdg"
 package = "postgresql-common"
@@ -1160,7 +1159,7 @@ package = "postgresql-common"
 [[tool]]
 name = "postgresql-client-common"
 bundle = "server"
-version = "295.pgdg13+1"
+version = "297.pgdg13+1"
 kind = "vendor-repo"
 repo = "pgdg"
 package = "postgresql-client-common"
@@ -1183,7 +1182,7 @@ kind = "debian"
 [[tool]]
 name = "mysql-server"
 bundle = "server"
-version = "9.7.4-1debian13"
+version = "9.7.4.1-1debian13"
 kind = "vendor-repo"
 repo = "mysql"
 package = "mysql-community-server-core"
@@ -1191,7 +1190,7 @@ package = "mysql-community-server-core"
 [[tool]]
 name = "mysql-client-core"
 bundle = "server"
-version = "9.7.4-1debian13"
+version = "9.7.4.1-1debian13"
 kind = "vendor-repo"
 repo = "mysql"
 package = "mysql-community-client-core"
@@ -1201,7 +1200,7 @@ package = "mysql-community-client-core"
 [[tool]]
 name = "mysql-client"
 bundle = "server"
-version = "9.7.4-1debian13"
+version = "9.7.4.1-1debian13"
 kind = "vendor-repo"
 repo = "mysql"
 package = "mysql-community-client"
@@ -1209,7 +1208,7 @@ package = "mysql-community-client"
 [[tool]]
 name = "nginx"
 bundle = "server"
-version = "1.30.6-1~trixie"
+version = "1.30.8-1~trixie"
 kind = "vendor-repo"
 repo = "nginx"
 package = "nginx"
@@ -1217,7 +1216,7 @@ package = "nginx"
 [[tool]]
 name = "redis"
 bundle = "server"
-version = "6:8.10.3-1rl1~trixie1"
+version = "6:8.12.2-1rl1~trixie1"
 kind = "vendor-repo"
 repo = "redis"
 package = "redis-server"
@@ -1225,7 +1224,7 @@ package = "redis-server"
 [[tool]]
 name = "redis-tools"
 bundle = "server"
-version = "6:8.10.3-1rl1~trixie1"
+version = "6:8.12.2-1rl1~trixie1"
 kind = "vendor-repo"
 repo = "redis"
 package = "redis-tools"
@@ -1247,10 +1246,10 @@ exe = ["caddy"]
 [[tool]]
 name = "docker"
 bundle = "container"
-version = "29.9.3"
+version = "29.10.1"
 kind = "upstream"
-url = "https://download.docker.com/linux/static/stable/x86_64/docker-29.9.3.tgz"
-sha256 = "3fb5d1f13014c18cc54945bc177c58a9056a482dada031e17d12cf2e6922c973"
+url = "https://download.docker.com/linux/static/stable/x86_64/docker-29.10.1.tgz"
+sha256 = "061642059fa7f2ed9b2f04a327a951cff4249585cf04b2661c2a6539197c9962"
 hook = "docker-static"
 exe = ["docker", "dockerd", "containerd", "containerd-shim-runc-v2", "runc", "docker-init", "docker-proxy"]
 
@@ -1259,18 +1258,18 @@ exe = ["docker", "dockerd", "containerd", "containerd-shim-runc-v2", "runc", "do
 [[tool]]
 name = "docker-compose"
 bundle = "container"
-version = "5.7.1"
+version = "5.8.1"
 kind = "upstream"
-url = "https://github.com/docker/compose/releases/download/v5.7.1/docker-compose-linux-x86_64"
-sha256 = "af426722a8af5de812fcee30cc1c39f0639f5f723cbadefb25e5d4db054064cf"
+url = "https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64"
+sha256 = "cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359"
 
 [[tool]]
 name = "docker-buildx"
 bundle = "container"
-version = "0.39.0"
+version = "0.39.1"
 kind = "upstream"
-url = "https://github.com/docker/buildx/releases/download/v0.39.0/buildx-v0.39.0.linux-amd64"
-sha256 = "5fb31a097304fbf6dd4038649a0decf32c2b9510e4047acd7d68b9d700c46194"
+url = "https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-amd64"
+sha256 = "903090816da68f8bc1a2ff5346dd163a5adacfce4548d003c75df42cd47a9bf4"
 
 # debian: AI 도구의 샌드박스가 부르는 둘(CE design 확인 5). bwrap은 setuid가 아니다 — user namespace로 선다(결정 2).
 [[tool]]

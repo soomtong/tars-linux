@@ -404,6 +404,11 @@ random: crng init done`으로 빨갰고(`wait_for_at`의 `ink=118$`), 같은 판
   `Version … was not found`로 멈췄다 — 시각을 20261119T120000Z로 당겼다. 고를 때는 manifest의 debian 줄을 그 시각의 `apt-cache madison`과 하나씩
   대조한다(빠진 줄이 0인지). 시각 · `libc6-dev` 줄 · 개발 컨테이너 이미지(initrd의 glibc)는 함께 올린다 — 어긋나면 verify가 `differs from initrd
   …/libc.so.6`으로 멈춘다.
+- 시각의 위 끝은 이미지가 apt를 돈 때다(TU-M1). initrd는 이미지의 라이브러리를 싣고 이미지의 Dockerfile은 live 미러에서 받는다 — 시각이 그보다
+  늦으면 glibc가 같아도 그 뒤의 보안 판(libssl · libkrb5 · libzstd)이 `differs from initrd`로 걸린다. 찾는 법: `docker run tars-devcontainer
+  dpkg-query -W libc6 libssl3t64 libkrb5-3 libzstd1`로 이미지의 판을 보고, 후보 시각마다 trixie-slim(amd64)에 snapshot sources만 붙여
+  `apt-cache policy`의 Candidate가 그 판인지 본다. 이미지 태그는 Dockerfile 해시라 같은 태그도 구운 날마다 내용이 다르다 — ghcr의 것을 받은 기계와
+  로컬에서 구운 기계가 다른 시각을 요구할 수 있다.
 - security · updates의 Release는 약 1주로 만료된다. 지난 시각이면 apt가 `is expired (invalid since …)`로 rc 100 — sources 줄에
   `[check-valid-until=no]`를 둔다. 서명 + 만료 끔은 freeze를 못 막는다(중간자가 서명이 유효한 더 옛 InRelease를 내준다) — 그래서 받은 InRelease
   셋의 sha256을 `devlayer/snapshot`의 값과 깔기 전에 대조한다. InRelease가 색인의 해시를, 색인이 `.deb`의 해시를 담아 폐포 전체가 내용으로 고정된다.
@@ -419,6 +424,17 @@ random: crng init done`으로 빨갰고(`wait_for_at`의 `ink=118$`), 같은 판
   `exit`해도 terminal이 pane의 EOF를 못 봐 workspace가 안 닫힌다(CR-M2 wayland 판정 46의 첫 판).
 - Wayland 붙여넣기는 `receive` 줄 뒤에도 비동기다(글은 파이프로 들어간다) — 곧바로 친 Enter가 먼저 닿아 빈 입력에서 끝난다. 클라이언트가 글을 받았다는 신호를
   기다린 뒤 친다(Chromium 주소창은 자동 완성 bubble의 `wl> subsurface … map`). 사람용 PNG도 같다 — 클라이언트가 다시 그릴 때를 서버 줄은 모른다(preedit 그림에 3초).
+
+### 판올림 때 기다리는 글자를 찾는 법 (TU-M1)
+
+체인은 도구가 찍은 판을 글자로 기다린다 — 판올림의 실수를 잡는 것이 이 줄이다(TU-M1에서 넷을 잡았다). 옛 판을 찾을 때 셋을 함께 본다.
+
+- 글자 그대로(`rg -F 25.0.5+8`)와 정규식으로 적힌 꼴(`rg '[0-9]+\\\.[0-9]+'` — `grep -aqE "…25\.0\.5\+8"`)을 둘 다. 앞의 것만 찾으면 `-E` 줄을 놓친다.
+- 도구에 딸려 오는 것의 판 — node의 npm, python의 openssl, jdk의 `openjdk` 줄. tarball을 열어 본다(`tar -xJOf … lib/node_modules/npm/package.json`).
+- 서버가 돌려주는 판과 패키지 판은 다르다 — mysql `9.7.4.1-1debian13`의 `SELECT VERSION()`은 `9.7.4`.
+
+url은 판 글자가 파일 이름에도 들었는지 본다. rv-ruby처럼 새 태그에 옛 판을 모두 다시 싣는 곳은 태그만 바꾼 url도 받아지고 digest도 맞는다 —
+manifest의 version과 url 안의 판 글자를 견주는 셈 한 번이 잡는다.
 
 ### 클라우드 세션(amd64)에서 체인을 돌린다 (PT-M0)
 

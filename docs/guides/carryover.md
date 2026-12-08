@@ -6,9 +6,19 @@
 
 도구 판올림 TU-M0(2026-11-14)이 남긴 것.
 
-- [ ] janet 1.43.0을 못 올렸다 — 배포 실행 파일이 AVX2 · BMI2를 쓴다(measurements 106). 다음 판에서 다시 세거나, upstream에 x86-64 기본
-      빌드를 묻거나, 소스로 지을지(TP 비목표 7 — 소스 빌드는 안 한다) 정한다.
-- [ ] mitos 0.1.3 → 0.2.1(주 편집기)은 따로 — 바뀐 것과 `runtime/grammars` 크기를 함께 본다(아래 LD 절).
+- [ ] janet 1.43.0을 못 올렸다 — 배포 실행 파일이 AVX2 · BMI2를 쓴다(measurements 106). 1.43.1(TU-M1)도 같다(AVX2 정수 명령, `cpuid` 0). 다음 판에서
+      다시 세거나, upstream에 x86-64 기본 빌드를 묻거나, 소스로 지을지(TP 비목표 7 — 소스 빌드는 안 한다) 정한다.
+
+도구 판올림 TU-M1(2026-12-09)이 남긴 것.
+
+- [ ] 컨테이너 이미지의 apt를 snapshot에 묶고 다시 굽기. 지금은 Dockerfile이 live 미러에서 받아 같은 태그도 구운 날마다 다르고, 묶음의 snapshot
+      시각이 이미지(`da09643798a9`, 2026-11-22)에 묶였다(TU design 결정 7 · 8). 그래서 그 뒤의 Debian 보안 판이 initrd에도 묶음에도 안 들어간다 —
+      chromium 156.0.8078.108 · .129, zstd deb13u1, krb5 deb13u2, 12월의 openssl. Dockerfile의 sources를 `devlayer/snapshot`의 시각으로 바꾸면 이미지 ·
+      initrd · 묶음이 한 시각을 쓴다(CI가 새 태그를 굽는다 — 이미지 design `docs/specs/2026-10-31-tars-ghcr-image-design.md`).
+- [ ] shellcheck 0.12.0(호스트 brew)이 새 경고로 `make quick`을 멈춘다 — SC2336(`cp -r`) `kernel/make_initrd.sh` 여섯, SC2337(pipefail 아래 `grep -q`)
+      `docs/help/check.sh` 셋 · `probe/run.sh` 하나. 묶음 base의 shellcheck도 0.12.0이 됐다.
+- [ ] PostgreSQL 19가 나왔다(pgdg, 2026-12) — `libpq5`의 Candidate가 19.0이라 18 줄로 붙잡아 두었다. 19로 갈지는 사용자 결정(데이터 디렉터리가 바뀐다).
+- [ ] duckdb 2.0.1은 같은 이름의 자산(`duckdb_cli-linux-amd64.zip`)이 없다 — 2.x를 다시 볼 때 자산 이름부터.
 
 화면 양보 DY-M0~M2(2026-11-13~14)가 남긴 것. 서브프로젝트는 닫혔다.
 
@@ -90,7 +100,7 @@ TP-M12 뒤 조사(2026-11-08, Nerd Font 기호)가 남긴 것.
 
 - [ ] "base가 못 서면 아무 묶음도 안 얹는다"(LD design 결정 2)는 체인의 부팅으로는 안 봤다 — 부팅 3이 깨뜨리는 것은 lang-jvm이다. `baseIndex`는
       `layers_test`가 본다. 볼 때: devtools 체인에 base를 깨뜨리는 부팅을 하나 더(게이트 시간이 는다) 또는 부팅 3의 대상을 바꾸기.
-- [ ] mitos가 editor의 풀린 285MiB(압축 뒤 editor 47MiB의 대부분)다 — 줄일 길(`runtime/grammars` 301개 중 쓰는 것만 등)을 따로 본다.
+- [ ] mitos가 editor의 풀린 357MiB(압축 뒤 editor 53MiB, 0.3.0 — `ms` 41MiB · 문법 304개 263MiB)의 대부분이다 — 줄일 길(`runtime/grammars` 304개 중 쓰는 것만 등)을 따로 본다.
 - [ ] 경로가 다르고 내용이 같은 파일 32MiB(묶음 사이) — overlay로는 못 지운다(LD 비목표 1).
 
 개발 도구 층 TP-M8(2026-11-07, 터미널 유틸리티 · media)이 남긴 것.
@@ -450,7 +460,7 @@ HI가 남긴 것 둘은 2026-09-13에 사용자가 뺐다. "한글 기호 확장
 - 묶음 browser 294 MiB: gpu · media와 겹친 파일 지우기(→ 228)와 noto Serif CJK 빼기(−40)는 안 했다 — 새 "묶음 사이 의존"을 init · `make_iso.sh` · build에 들여야 한다.
   기본 판 ISO에는 못 들어간다(2 GiB). 배포는 web 판(사용자 2026-11-22 — browser를 실은 ISO는 `web` 식별자로 따로 짓고 lang-native를 뺀다, `project_release` 절차 3).
   셈으로 약 1.87 GiB — 첫 web 판을 낼 때 실제 크기와 설치 smoke를 본다. 묶음 수 15 / init의 `MAX = 16`.
-- 판올림은 넷을 함께: `devlayer/snapshot`의 시각과 InRelease sha256 셋 · chromium 판 · `libc6-dev`와 개발 컨테이너 이미지(initrd의 glibc) · pgdg 의존 넷. Debian chromium은
+- 판올림은 넷을 함께: `devlayer/snapshot`의 시각과 InRelease sha256 셋 · chromium 판 · `libc6-dev`와 개발 컨테이너 이미지(initrd의 glibc — 시각의 위 끝은 이미지가 apt를 돈 때, TU-M1) · pgdg 의존 넷. Debian chromium은
   주 1회쯤 보안 판이 온다. vendor-repo(pgdg)는 snapshot 밖이라 재빌드로 같은 판 문자열의 짝이 또 바뀔 수 있다.
 - setuid: base 묶음이 이미 4755 일곱(`mount` · `umount` · `passwd` · `chfn` · `chsh` · `gpasswd` · `ssh-keysign`)과 setgid 셋을 싣고, 묶음 squashfs는 `nosuid`로 붙지만 `/usr`
   overlay에 `nosuid`가 없어 살아 있다(CR design 확인 13). browser에는 `dbus-daemon-launch-helper` · `unix_chkpwd`가 더 온다. harvest가 setuid를 지울지는 CR 밖의 결정이다.

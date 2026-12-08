@@ -285,7 +285,7 @@ echo "B2: as tars, zig built and ran a program that prints 0.17.1 ($(ms_of zig)m
 # 먼저 편다) — 상수 문자열의 결합으로 판을 찍는다. 첫 판(SandyBridge · 2GiB) 11.1초 — 세 배가 60초 아래라 60초다.
 as_tars 'mkdir -p ~/tp/od && cd ~/tp/od && printf "package main\nimport \"core:fmt\"\nmain :: proc() { fmt.println(\"tp-odin-\" + ODIN_VERSION) }\n" > main.odin && s=$(date +%s%N) && odin run . 2>&1 | sed "s/^/tp-odinc: /"; e=$(date +%s%N); echo "tp-ms-odin=$(((e-s)/1000000))"'
 wait_log_re "tp-ms-odin=[0-9]+" 60 || fail "odin run did not finish in 60s" "tp-odinc"
-wait_log "tp-odinc: tp-odin-dev-2026-11" 30 || fail "odin did not build and run a program with gcc as its linker (the odin launcher sets ODIN_CLANG_PATH)" "tp-odinc"
+wait_log "tp-odinc: tp-odin-dev-2026-12" 30 || fail "odin did not build and run a program with gcc as its linker (the odin launcher sets ODIN_CLANG_PATH)" "tp-odinc"
 echo "B2: as tars, odin run built and ran a program through gcc ($(ms_of odin)ms)"
 
 as_tars 'cd ~/tp && printf "fn main() { println!(\"tp-rust-{}\", 6 * 7); }\n" > h.rs && s=$(date +%s%N) && rustc -o hrs h.rs 2>&1 | sed "s/^/tp-rustc: /"; e=$(date +%s%N); echo "tp-ms-rustc=$(((e-s)/1000000))"; ./hrs'
@@ -322,7 +322,7 @@ echo "B2: as tars, python3 -m venv made a venv with pip in the home, offline ($(
 
 as_tars 'cd ~/tp && printf "%s\n" "require \"openssl\"" "require \"json\"" "puts \"tp-rb-#{RUBY_VERSION}-\" + JSON.generate([OpenSSL::Digest::SHA256.hexdigest(\"tp\")[0, 8]])" > h.rb && s=$(date +%s%N) && ruby h.rb 2>&1 | sed "s/^/tp-rb: /"; e=$(date +%s%N); echo "tp-ms-rb=$(((e-s)/1000000))"'
 wait_log_re "tp-ms-rb=[0-9]+" 60 || fail "ruby did not finish in 60s" "tp-rb"
-grep -aqF 'tp-rb: tp-rb-4.0.9-["3abd8072"]' "$LOG" || fail "ruby did not print 4.0.9 and the openssl digest through json" "tp-rb"
+grep -aqF 'tp-rb: tp-rb-4.0.10-["3abd8072"]' "$LOG" || fail "ruby did not print 4.0.10 and the openssl digest through json" "tp-rb"
 echo "B2: as tars, ruby ran with openssl and json ($(ms_of rb)ms)"
 
 as_tars 'cd ~/tp && printf "%s\n" "print(\"tp-lua-\" .. _VERSION)" > h.lua && s=$(date +%s%N) && lua h.lua 2>&1 | sed "s/^/tp-lua: /"; e=$(date +%s%N); echo "tp-ms-lua=$(((e-s)/1000000))"'
@@ -343,13 +343,13 @@ echo "B2: as tars, cyber ran with use math ($(ms_of cyber)ms)"
 
 as_tars 'cd ~/tp && printf "%s\n" "console.log(\"tp-node-\" + process.version + \"-\" + require(\"crypto\").createHash(\"sha256\").update(\"tp\").digest(\"hex\").slice(0, 8))" > h.js && s=$(date +%s%N) && node h.js 2>&1 | sed "s/^/tp-node: /"; e=$(date +%s%N); echo "tp-ms-node=$(((e-s)/1000000))"; s=$(date +%s%N); npm --version 2>&1 | sed "s/^/tp-npm=/"; e=$(date +%s%N); echo "tp-ms-npm=$(((e-s)/1000000))"'
 wait_log_re "tp-ms-npm=[0-9]+" 60 || fail "node and npm did not finish in 60s" "tp-node" "tp-npm"
-grep -aqF "tp-node: tp-node-v26.13.1-3abd8072" "$LOG" || fail "node did not print v26.13.1 and the crypto digest" "tp-node"
-grep -aqF "tp-npm=11.20.0" "$LOG" || fail "npm --version did not print 11.20.0" "tp-npm"
+grep -aqF "tp-node: tp-node-v26.14.0-3abd8072" "$LOG" || fail "node did not print v26.14.0 and the crypto digest" "tp-node"
+grep -aqF "tp-npm=11.21.3" "$LOG" || fail "npm --version did not print 11.21.3" "tp-npm"
 echo "B2: as tars, node ran with crypto ($(ms_of node)ms) and npm answered ($(ms_of npm)ms)"
 
 as_tars 'cd ~/tp && printf "%s\n" "function add(a: number, b: number): number { return a + b }" "console.log(\"tp-bun-\" + Bun.version + \"-\" + add(40, 2))" > h.ts && s=$(date +%s%N) && bun h.ts 2>&1 | sed "s/^/tp-bun: /"; e=$(date +%s%N); echo "tp-ms-bun=$(((e-s)/1000000))"'
 wait_log_re "tp-ms-bun=[0-9]+" 60 || fail "bun did not finish in 60s" "tp-bun"
-grep -aqF "tp-bun: tp-bun-1.4.4-42" "$LOG" || fail "bun did not run TypeScript (the baseline build needs no AVX2)" "tp-bun"
+grep -aqF "tp-bun: tp-bun-1.4.5-42" "$LOG" || fail "bun did not run TypeScript (the baseline build needs no AVX2)" "tp-bun"
 echo "B2: as tars, bun ran TypeScript ($(ms_of bun)ms)"
 
 as_tars 'cd ~/tp && printf "%s\n" "(print \"tp-janet-\" janet/version)" > h.janet && s=$(date +%s%N) && janet h.janet 2>&1 | sed "s/^/tp-janet: /"; e=$(date +%s%N); echo "tp-ms-janet=$(((e-s)/1000000))"'
@@ -359,7 +359,7 @@ echo "B2: as tars, janet ran ($(ms_of janet)ms)"
 
 as_tars 'cd ~/tp && printf "%s\n" "<?php echo \"tp-php-\" . PHP_VERSION . \"-\" . json_encode([1, 2]) . \"-\" . var_export(ctype_digit(\"42\"), true) . PHP_EOL;" > h.php && s=$(date +%s%N) && php h.php 2>&1 | sed "s/^/tp-php: /"; e=$(date +%s%N); echo "tp-ms-php=$(((e-s)/1000000))"'
 wait_log_re "tp-ms-php=[0-9]+" 60 || fail "php did not finish in 60s" "tp-php"
-grep -aqF "tp-php: tp-php-8.4.27-[1,2]-true" "$LOG" || fail "php did not print 8.4.27, json and ctype (conf.d links into /etc)" "tp-php"
+grep -aqF "tp-php: tp-php-8.4.28-[1,2]-true" "$LOG" || fail "php did not print 8.4.28, json and ctype (conf.d links into /etc)" "tp-php"
 echo "B2: as tars, php ran with json ($(ms_of php)ms)"
 SCRIPT_NUMBERS="python $(ms_of py)ms, venv $(ms_of venv)ms, ruby $(ms_of rb)ms, lua $(ms_of lua)ms, luau $(ms_of luau)ms, cyber $(ms_of cyber)ms, node $(ms_of node)ms, npm $(ms_of npm)ms, bun $(ms_of bun)ms, janet $(ms_of janet)ms, php $(ms_of php)ms"
 
@@ -445,8 +445,8 @@ M4_NUMBERS="cmake+ninja $(ms_of cmake)ms, autotools $(ms_of autotools)ms, perl $
 
 as_tars 'cd ~/tp && echo "public class Hello { public static void main(String[] a) { System.out.println(\"tp-java-\" + Runtime.version()); } }" > Hello.java && s=$(date +%s%N) && javac Hello.java 2>&1 | sed "s/^/tp-javac: /"; e=$(date +%s%N); echo "tp-ms-javac=$(((e-s)/1000000))"; s=$(date +%s%N); java Hello 2>&1 | sed "s/^/tp-run: /"; e=$(date +%s%N); echo "tp-ms-java=$(((e-s)/1000000))"'
 wait_log_re "tp-ms-java=[0-9]+" 600 || fail "javac and java did not finish in 600s" "tp-javac" "tp-run"
-grep -aqE "tp-run: tp-java-25\.0\.5\+8" "$LOG" || fail "java Hello did not print the JDK version" "tp-javac" "tp-run"
-echo "B2: as tars, javac $(ms_of javac)ms and java Hello $(ms_of java)ms print 25.0.5+8"
+grep -aqE "tp-run: tp-java-25\.0\.5\.1\+2" "$LOG" || fail "java Hello did not print the JDK version" "tp-javac" "tp-run"
+echo "B2: as tars, javac $(ms_of javac)ms and java Hello $(ms_of java)ms print 25.0.5.1+2"
 
 as_tars 'cd ~/tp && echo tp-web-ok > www/index.html && s=$(date +%s%N); jwebserver -b 127.0.0.1 -p 8000 -d /home/tars/tp/www > jws.log 2>&1 & p=$!; for i in $(seq 1 300); do out=$(curl -fsS http://127.0.0.1:8000/index.html 2>/dev/null) && { e=$(date +%s%N); echo "tp-web=$out"; echo "tp-ms-web=$(((e-s)/1000000))"; break; }; sleep 1; done; kill $p; sed "s/^/tp-jws: /" jws.log'
 wait_log_re "tp-ms-web=[0-9]+" 360 || fail "jwebserver never answered curl" "tp-jws" "tp-web"
@@ -457,22 +457,22 @@ echo "B2: as tars, jwebserver served a file to curl on 127.0.0.1 ($(ms_of web)ms
 # 그대로 없다 — 콘솔이 되비춘 명령에 맞지 않는다(TP-M4 plan 확인한 것 9).
 as_tars 'cd ~/tp && printf "%s\n" "fun main() { println(\"tp-m5-kt=\" + (40 + 2) + \"-\" + KotlinVersion.CURRENT) }" > h.kt && s=$(date +%s%N) && kotlinc h.kt -include-runtime -d hk.jar 2>&1 | sed "s/^/tp-m5-kotlinc: /"; e=$(date +%s%N); echo "tp-ms-kotlinc=$(((e-s)/1000000))"; java -jar hk.jar 2>&1 | sed "s/^/tp-m5-ktrun: /"'
 wait_log_re "tp-ms-kotlinc=[0-9]+" 180 || fail "kotlinc did not finish in 180s" "tp-m5-kotlinc"
-wait_log "tp-m5-ktrun: tp-m5-kt=42-2.4.21" 60 || fail "the jar kotlinc built did not print 42 and the Kotlin version" "tp-m5-kotlinc" "tp-m5-ktrun"
+wait_log "tp-m5-ktrun: tp-m5-kt=42-2.5.0" 60 || fail "the jar kotlinc built did not print 42 and the Kotlin version" "tp-m5-kotlinc" "tp-m5-ktrun"
 echo "B2: as tars, kotlinc built a jar with the runtime and java ran it, offline ($(ms_of kotlinc)ms)"
 
 # clojure의 첫 실행은 ~/.m2를 묶음의 시드로 채운다(plan 결정 D) — 그 전에 비어 있고, 뒤에 일곱 파일이 있다.
 as_tars 'cd ~/tp && find ~/.m2 -type f 2>/dev/null | wc -l | sed "s/^/tp-m5-m2before=/"; s=$(date +%s%N); clojure -M -e "(require (quote clojure.spec.alpha)) (println (str \"tp-m5-clj=\" (+ 40 2) \"-\" (clojure-version)))" 2>&1 | sed "s/^/tp-m5-cljrun: /"; e=$(date +%s%N); echo "tp-ms-clojure=$(((e-s)/1000000))"; find ~/.m2 -type f | wc -l | sed "s/^/tp-m5-m2after=/"; echo "(+ 40 2)" | clj 2>&1 | sed "s/^/tp-m5-clj-repl: /"'
 wait_log_re "tp-ms-clojure=[0-9]+" 100 || fail "clojure did not finish in 100s" "tp-m5-cljrun"
 grep -aqF "tp-m5-m2before=0" "$LOG" || fail "the home's .m2 was not empty before the first clojure run" "tp-m5-m2before"
-grep -aqF "tp-m5-cljrun: tp-m5-clj=42-1.12.6" "$LOG" || fail "clojure -M -e did not run offline (the seed in bin/clojure fills ~/.m2)" "tp-m5-cljrun" "UnknownHost"
+grep -aqF "tp-m5-cljrun: tp-m5-clj=42-1.12.8" "$LOG" || fail "clojure -M -e did not run offline (the seed in bin/clojure fills ~/.m2)" "tp-m5-cljrun" "UnknownHost"
 wait_log "tp-m5-m2after=7" 30 || fail "the first clojure run did not leave the seven seeded files in ~/.m2" "tp-m5-m2after"
 wait_log "tp-m5-clj-repl: user=> 42" 120 || fail "clj (through rlwrap) did not answer (+ 40 2)" "tp-m5-clj-repl"
 echo "B2: as tars, clojure ran offline from the seeded ~/.m2 ($(ms_of clojure)ms) and clj answered through rlwrap"
 
 as_tars 'cci --version 2>&1 | sed "s/^/tp-m5-cci: /"; glc --version 2>&1 | sed "s/^/tp-m5-glc: /"; MANPAGER=cat man clojure 2>&1 | grep -m1 "runners to launch" | sed "s/^ */tp-m5-man=/"'
 wait_log "tp-m5-man=clj, clojure" 60 || fail "man clojure did not show the page (/usr/local/share/man)" "tp-m5-man"
-grep -aqF "tp-m5-cci: cci 0.7.2" "$LOG" || fail "cci --version did not say 0.7.2" "tp-m5-cci"
-grep -aqF "tp-m5-glc: glc 0.19.3" "$LOG" || fail "glc --version did not say 0.19.3" "tp-m5-glc"
+grep -aqF "tp-m5-cci: cci 0.8.1" "$LOG" || fail "cci --version did not say 0.8.1" "tp-m5-cci"
+grep -aqF "tp-m5-glc: glc 0.20.0" "$LOG" || fail "glc --version did not say 0.20.0" "tp-m5-glc"
 echo "B2: as tars, util's cci and glc run and man clojure reads offline"
 M5_NUMBERS="kotlinc $(ms_of kotlinc)ms, clojure $(ms_of clojure)ms"
 
@@ -516,13 +516,13 @@ echo "B2: as tars, erl -man lists and man mix read offline"
 M6_NUMBERS="erl $(ms_of erl)ms, elixir $(ms_of elixir)ms, mix test $(ms_of mix1)/$(ms_of mix2)/$(ms_of mix3)ms, gleam run $(ms_of gleam)ms"
 
 # TP-M7(plan 결정 F): 편집기 셋(LD-M0이 emacs를 뺐다). 상한은 60초 — 첫 판(SandyBridge · 1GiB): ms 0.2초, nvim 0.7초, ttt 0.8초. 작업 자리는 ~/tp/m7. 기다리는 글자는 계산된 값이다 — 명령 줄의 표시는 sed 접두나 format의 %s로 쪼갠다.
-# ms: --health c의 parser · 쿼리 줄 가운데 초록(32m)인 수. ✓ 같은 비ASCII 글자는 콘솔로 보내지 않는다. runtime/이 없으면 0이다(plan 할 일 6(b)).
-as_tars 'mkdir -p ~/tp/m7 && cd ~/tp/m7 && s=$(date +%s%N) && ms --version 2>&1 | sed "s/^/tp-m7-ms: /"; e=$(date +%s%N); echo "tp-ms-ms=$(((e-s)/1000000))"; ms --health c 2>&1 | grep -E "(parser|queries):" | grep -c 32m | sed "s/^/tp-m7-msok=/"; ls /usr/local/lib/mitos-0.1.3/runtime/grammars | wc -l | sed "s/^/tp-m7-msgram=/"'
+# ms: --health c의 Tree-sitter 절에서 "parser loaded"와 "… queries found" 줄의 수(0.3.0부터 파이프에는 색이 없다 — 0.1.3은 초록 32m을 셌다). ✓ 같은 비ASCII 글자는 콘솔로 보내지 않는다. runtime/이 없으면 0이다(plan 할 일 6(b)).
+as_tars 'mkdir -p ~/tp/m7 && cd ~/tp/m7 && s=$(date +%s%N) && ms --version 2>&1 | sed "s/^/tp-m7-ms: /"; e=$(date +%s%N); echo "tp-ms-ms=$(((e-s)/1000000))"; ms --health c 2>&1 | grep -cE "parser +loaded|[a-z] +queries found" | sed "s/^/tp-m7-msok=/"; ls /usr/local/lib/mitos-0.3.0/runtime/grammars | wc -l | sed "s/^/tp-m7-msgram=/"'
 wait_log_re "tp-ms-ms=[0-9]+" 60 || fail "ms --version did not finish in 60s" "tp-m7-ms"
-grep -aqF "tp-m7-ms: mitos 0.1.3" "$LOG" || fail "ms --version did not print mitos 0.1.3" "tp-m7-ms"
+grep -aqF "tp-m7-ms: mitos 0.3.0" "$LOG" || fail "ms --version did not print mitos 0.3.0" "tp-m7-ms"
 wait_log "tp-m7-msok=7" 60 || fail "ms --health c did not find the C parser and its six queries in runtime/" "tp-m7-msok"
-wait_log "tp-m7-msgram=301" 30 || fail "mitos runtime/grammars does not have 301 grammars" "tp-m7-msgram"
-echo "B2: as tars, ms ran ($(ms_of ms)ms) and found its runtime beside the real file (C parser and six queries, 301 grammars)"
+wait_log "tp-m7-msgram=304" 30 || fail "mitos runtime/grammars does not have 304 grammars" "tp-m7-msgram"
+echo "B2: as tars, ms ran ($(ms_of ms)ms) and found its runtime beside the real file (C parser and six queries, 304 grammars)"
 
 # nvim: C 파일에서 treesitter를 켜고 3번 줄을 고쳐 저장한다. Lua 문자열은 [[…]] — as_tars 안에 작은따옴표를 둘 수 없다.
 # nvim의 written 메시지가 줄바꿈 없이 앞에 붙으므로 표시 앞에도 줄바꿈을 둔다.
@@ -554,12 +554,12 @@ M7_NUMBERS="ms $(ms_of ms)ms, nvim $(ms_of nvim)ms, ttt $(ms_of ttt)ms"
 # F-1: 링크된 실행 파일 61개가(TP-M10 덧붙임의 mkcert 포함) 이름으로 서고 판 옵션이 0으로 끝나는 수. 판 옵션이 다른 다섯 — hugo는 하위 명령, ffmpeg · ffprobe는
 # -version(--version은 판을 찍고도 0이 아니다), sqldiff는 --help뿐, flashfetch는 옵션 없이 돈다. 0이 아닌 것은 tp-m8-bad에 이름이 남는다.
 # 목록은 매니페스트에서 계산하지 않는다 — 도구를 더하거나 빼면 여기도 고친다(plan 맡아 정한 것 5). rg는 initrd의 trixie 판을 이긴다(design 결정 20).
-as_tars 'mkdir -p ~/tp/m8 && cd ~/tp/m8 && s=$(date +%s%N) && n=0 && bad="" && for t in cci glc bat duf eza fd fzf hyperfine jq rg sd asciinema ast-grep bed cidr difft dua dust fastfetch gitui glow task gping herdr hexyl hurl hurlfmt lazygit lazysql leaf mlr peco procs scc starship tspin tree-sitter uv uvx viddy wasmtime xh yazi ya sqlite3 sqlite3_analyzer sqlite3_rsync duckdb mkcert wget ipcalc vifm magick convert identify gm; do if $t --version >/dev/null 2>&1 </dev/null; then n=$((n+1)); else bad="$bad $t"; fi; done; hugo version >/dev/null 2>&1 && n=$((n+1)) || bad="$bad hugo"; for t in ffmpeg ffprobe; do $t -version >/dev/null 2>&1 && n=$((n+1)) || bad="$bad $t"; done; sqldiff --help >/dev/null 2>&1 && n=$((n+1)) || bad="$bad sqldiff"; timeout 60 flashfetch >/dev/null 2>&1 </dev/null && n=$((n+1)) || bad="$bad flashfetch"; e=$(date +%s%N); echo "tp-ms-m8ver=$(((e-s)/1000000))"; printf "tp-m8-%s=%s\n" ver $n; echo "tp-m8-bad:$bad"; command -v rg | sed "s/^/tp-m8-rgpath=/"; rg --version | head -1 | sed "s/^/tp-m8-rg=/"'
+as_tars 'mkdir -p ~/tp/m8 && cd ~/tp/m8 && s=$(date +%s%N) && n=0 && bad="" && for t in cci glc bat duf eza fd fzf hyperfine jq rg sd asciinema ast-grep bed cidr difft dua dust fastfetch gitui glow task gping herdr hexyl hurl hurlfmt lazygit lazysql leaf mlr peco procs scc starship tspin tree-sitter uv uvx viddy wasmtime xh yazi ya sqlite3 sqlite3_rsync duckdb mkcert wget ipcalc vifm magick convert identify gm; do if $t --version >/dev/null 2>&1 </dev/null; then n=$((n+1)); else bad="$bad $t"; fi; done; hugo version >/dev/null 2>&1 && n=$((n+1)) || bad="$bad hugo"; for t in ffmpeg ffprobe; do $t -version >/dev/null 2>&1 && n=$((n+1)) || bad="$bad $t"; done; sqldiff --help >/dev/null 2>&1 && n=$((n+1)) || bad="$bad sqldiff"; timeout 60 flashfetch >/dev/null 2>&1 </dev/null && n=$((n+1)) || bad="$bad flashfetch"; e=$(date +%s%N); echo "tp-ms-m8ver=$(((e-s)/1000000))"; printf "tp-m8-%s=%s\n" ver $n; echo "tp-m8-bad:$bad"; command -v rg | sed "s/^/tp-m8-rgpath=/"; rg --version | head -1 | sed "s/^/tp-m8-rg=/"'
 wait_log_re "tp-ms-m8ver=[0-9]+" 60 || fail "the util and media --version loop did not finish in 60s" "tp-m8-bad"
-wait_log "tp-m8-ver=61" 10 || fail "not all 61 util and media commands ran by name" "tp-m8-bad" "tp-m8-ver"
+wait_log "tp-m8-ver=60" 10 || fail "not all 60 util and media commands ran by name" "tp-m8-bad" "tp-m8-ver"
 wait_log "tp-m8-rgpath=/usr/local/bin/rg" 10 || fail "rg by name is not util's (/usr/local/bin before /usr/bin)" "tp-m8-rgpath"
-wait_log "tp-m8-rg=ripgrep 15.2.0" 10 || fail "rg is not util's 15.2.0" "tp-m8-rg"
-echo "B2: as tars, all 61 util and media commands run by name offline and util's rg wins over the initrd one"
+wait_log "tp-m8-rg=ripgrep 16.0.0" 10 || fail "rg is not util's 16.0.0" "tp-m8-rg"
+echo "B2: as tars, all 60 util and media commands run by name offline and util's rg wins over the initrd one"
 # LD-M0(LD design 결정 5): 기본 판도 fakesteak 묶음을 싣는다 — 칠 수 있고, 첫 패널 자동 실행은 base가 얹힌 판에서 안 돈다(표시 파일이 안 생긴다).
 as_tars 'command -v fakesteak | sed "s/^/tp-ld-fake%s=/;s/%s/path/"; test -e /tmp/.tars-autorun; echo "tp-ld-auto%s=$?" | sed "s/%s/run/"'
 wait_log "tp-ld-fakepath=/usr/local/bin/fakesteak" 30 || fail "fakesteak is not on the PATH (the fakesteak bundle)" "tp-ld-fake"
@@ -622,15 +622,15 @@ grep -aqF "tp-m10-which=/usr/local/bin/initdb /usr/local/bin/psql /usr/local/bin
   || fail "a server command is not where the bundle puts it (psql must be 18's, mysqld and nginx through /usr/local/bin)" "tp-m10-which"
 grep -aqF "tp-m10-pg=18.7" "$LOG" || fail "postgres 18.7 did not answer on the /tmp socket" "tp-m10-pg" "tp-ms-m10pg"
 grep -aqF "tp-m10-pgsel=42" "$LOG" || fail "postgres did not compute 40+2" "tp-m10-pg"
-grep -aqF "tp-m10-my=9.7.4" "$LOG" || fail "mysqld 9.7.4 did not answer (conf.d/tars.cnf: socket, secure-file-priv)" "tp-m10-my" "tp-ms-m10my"
+grep -aqF "tp-m10-my=9.7.4" "$LOG" || fail "mysqld 9.7.4 (package 9.7.4.1) did not answer (conf.d/tars.cnf: socket, secure-file-priv)" "tp-m10-my" "tp-ms-m10my"
 grep -aqF "tp-m10-mysel=42" "$LOG" || fail "mysql did not compute 40+2" "tp-m10-my"
 grep -aqF "tp-m10-myrc=0" "$LOG" || fail "mysqld did not shut down cleanly on mysqladmin shutdown" "tp-m10-my"
-grep -aqF "tp-m10-ng=1.30.6" "$LOG" || fail "nginx 1.30.6 did not answer as the user on 8080" "tp-m10-ng"
+grep -aqF "tp-m10-ng=1.30.8" "$LOG" || fail "nginx 1.30.8 did not answer as the user on 8080" "tp-m10-ng"
 grep -aqF "tp-m10-rd=PONG" "$LOG" || fail "redis did not answer ping" "tp-m10-rd"
-grep -aqF "tp-m10-rdver=8.10.3" "$LOG" || fail "redis is not 8.10.3" "tp-m10-rd"
+grep -aqF "tp-m10-rdver=8.12.2" "$LOG" || fail "redis is not 8.12.2" "tp-m10-rd"
 grep -aqF "tp-m10-cd=caddy-42" "$LOG" || fail "caddy respond did not answer" "tp-m10-cd"
 grep -aqF "tp-m10-man=postgres mysqld nginx redis-server " "$LOG" || fail "a server man page did not read offline" "tp-m10-man"
-echo "B2: as tars, postgres 18.7, mysql 9.7.4, nginx 1.30.6, redis 8.10.3 and caddy each start from the home, answer and stop offline, and their man pages read"
+echo "B2: as tars, postgres 18.7, mysql 9.7.4 (package 9.7.4.1), nginx 1.30.8, redis 8.12.2 and caddy each start from the home, answer and stop offline, and their man pages read"
 M10_NUMBERS="postgres $(ms_of m10pg)ms, mysql $(ms_of m10my)ms, nginx+redis+caddy+man $(ms_of m10rest)ms"
 # TP-M10 덧붙임(사용자 요청 2026-11-08): mkcert가 망 없이 홈에 로컬 CA를 세우고 localhost 인증서를 발급한다. server의 openssl이 그 인증서를
 # CA로 검증한다(OK는 openssl이 찍는다 — 명령 줄에 없다). 이름(SAN)에 127.0.0.1이 들었는지도 본다. 상한 60초.
@@ -716,11 +716,11 @@ done
 type_keys j a v a spc minus minus v e r s i o n ret
 JAVA_UP=0
 for _ in 1 2 3 4; do
-  if wait_for_screen 'openjdk 25\.0\.5'; then JAVA_UP=1; break; fi
+  if wait_for_screen 'openjdk 25\.0\.5\.1'; then JAVA_UP=1; break; fi
 done
 if [ "$JAVA_UP" != 1 ]; then
   joined_screen_dump | tail -3
-  fail "typing java --version on the screen did not print openjdk 25.0.5" "Unknown command" "terminal: screen>"
+  fail "typing java --version on the screen did not print openjdk 25.0.5.1" "Unknown command" "terminal: screen>"
 fi
 echo "B2: the screen shell (tars) came up over the read-only /usr and runs java by name"
 # JVM 서버 뒤의 남은 메모리(design 위험 6). 게스트에 free가 없다.
@@ -759,9 +759,9 @@ wait_log "ce-c-done" 60 || fail "docker info, compose and buildx did not finish 
 for want in "Cgroup Version: 2" "Storage Driver: overlayfs" "Firewall Backend: nftables" "Docker Root Dir: /home/.tars/var/docker"; do
   grep -aqF "ce-info: ${want}" "$LOG" || fail "docker info as tars does not say ${want}" "ce-info" "permission denied"
 done
-grep -aqE "ce-compose: .*v5\.7\.1" "$LOG" || fail "docker compose version did not answer 5.7.1 (cli-plugins)" "ce-compose"
-grep -aqE "ce-buildx: .*v0\.39\.0" "$LOG" || fail "docker buildx version did not answer 0.39.0 (cli-plugins)" "ce-buildx"
-echo "B2: as tars without sudo, docker info says cgroup v2, overlayfs, nftables and /home/.tars/var/docker; compose 5.7.1 and buildx 0.39.0 answer"
+grep -aqE "ce-compose: .*v5\.8\.1" "$LOG" || fail "docker compose version did not answer 5.8.1 (cli-plugins)" "ce-compose"
+grep -aqE "ce-buildx: .*v0\.39\.1" "$LOG" || fail "docker buildx version did not answer 0.39.1 (cli-plugins)" "ce-buildx"
+echo "B2: as tars without sudo, docker info says cgroup v2, overlayfs, nftables and /home/.tars/var/docker; compose 5.8.1 and buildx 0.39.1 answer"
 
 # (d) 망 없이 이미지 하나 — server의 caddy(정적 Go)를 import한다. 첫 답까지 다시 묻는다(TCG에서 ~6초를 쟀다). 64m 제한은
 # runc가 만든 cgroup의 memory.max로 본다.
@@ -835,11 +835,11 @@ grep -aqF "tars-init: config shell=" "$LOG" || fail "the boot did not go on to t
 as_tars 'cd ~/tp && gcc -O2 -o h2 h.c -lm -lresolv && ./h2 | sed "s/^/tp-b3-c=/"; go run h.go | sed "s/^/tp-b3-go=/"; node h.js | sed "s/^/tp-b3-node=/"; cci --version | sed "s/^/tp-b3-cci=/"; erl -noshell -eval "io:format(\"tp-b3-erl=~s~n\", [erlang:system_info(otp_release)]), halt()."; nvim --version | head -1 | sed "s/^/tp-b3-nvim=/"; rg --version | head -1 | sed "s/^/tp-b3-rg=/"; command -v java || printf "tp-%s\n" no-java'
 wait_log "tp-b3-c=tp-c-1.414-0" 180 || fail "gcc no longer works without lang-jvm" "tp-b3"
 wait_log "tp-b3-go=tp-go-go1.27.4" 60 || fail "go no longer works without lang-jvm" "tp-b3"
-wait_log "tp-b3-node=tp-node-v26.13.1-3abd8072" 60 || fail "node no longer works without lang-jvm" "tp-b3"
-wait_log "tp-b3-cci=cci 0.7.2" 30 || fail "util's cci no longer works without lang-jvm" "tp-b3"
+wait_log "tp-b3-node=tp-node-v26.14.0-3abd8072" 60 || fail "node no longer works without lang-jvm" "tp-b3"
+wait_log "tp-b3-cci=cci 0.8.1" 30 || fail "util's cci no longer works without lang-jvm" "tp-b3"
 wait_log "tp-b3-erl=29" 60 || fail "lang-beam's erl no longer works without lang-jvm" "tp-b3"
-wait_log "tp-b3-nvim=NVIM v0.12.6" 30 || fail "editor's nvim no longer works without lang-jvm" "tp-b3"
-wait_log "tp-b3-rg=ripgrep 15.2.0" 30 || fail "util's rg no longer works without lang-jvm" "tp-b3"
+wait_log "tp-b3-nvim=NVIM v0.12.7" 30 || fail "editor's nvim no longer works without lang-jvm" "tp-b3"
+wait_log "tp-b3-rg=ripgrep 16.0.0" 30 || fail "util's rg no longer works without lang-jvm" "tp-b3"
 grep -aqF "tars-init: /usr/local writable (upper on /home/.tars/local)" "$LOG" || fail "boot 3 did not make /usr/local writable" "tars-init: /usr/local"
 as_tars 'for c in tpn tpg tpw; do $c; done | sed "s/^/tp-b3-global=/"'
 wait_log "tp-b3-global=tp-pip-ok" 60 || fail "what root installed in /usr/local did not survive the reboot" "tp-b3-global"
