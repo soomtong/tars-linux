@@ -4,7 +4,7 @@
 // 표기: 문자열 안의 `x`는 <code>, [x]는 <kbd>로 그려진다(app.js의 rich).
 window.TARS = {
   // 기준일. 페이지의 "기준" 글자와 NEW 판정이 이 날을 본다.
-  asOf: '2026-11-22',
+  asOf: '2026-12-09',
   latest: 'Chromium (CR-M0~M2)',
   // 기준일에서 이 날수 안에 끝난 기능과 서브프로젝트에 NEW가 붙는다.
   newWithinDays: 2,
@@ -140,6 +140,7 @@ window.TARS = {
     ['2026-11-22', 'Wayland Server', 'WY', '터미널이 Wayland 서버를 겸한다 — 셸에서 띄운 앱 창이 오른쪽 열에 뜨고, 키 · 포인터 · 클립보드 · 한글 조합이 셸과 같다. 둠 · SDL3 · Chromium이 고치지 않고 뜬다'],
     ['2026-11-22', 'UI Toolkit', 'TK', '우리 Wayland 툴킷과 첫 앱 `tars-files` — column view · 미리보기 · 경로 칸 · 찾기, Pretendard 한글, 앱이 키를 받으면 맨 위 줄에 메뉴 바'],
     ['2026-11-22', 'Chromium', 'CR', '`tars-browser` — Debian의 Chromium을 sandbox를 켠 채 셸 옆 열에. 자동 완성 · 메뉴 · 주소창 한글 · [⌘⌃F]로 자기 워크스페이스, browser 묶음을 실은 web 판 ISO'],
+    ['2026-12-09', 'Tool Upgrade 2', 'TU', '도구 57줄을 새 판으로(mitos 0.3.0 · cyber 0.5.10 · node 26.14 · rust 1.100.1 · ripgrep 16 · ffmpeg 9.1 · docker 29.10), 개발 컨테이너 · initrd · 묶음의 Debian을 snapshot 한 시각에 묶어 보안 판까지'],
   ],
 
   // 공개한 버전: [날짜, 버전, 한 줄, ISO 파일명, sha256]. 맨 끝이 최신이다.
@@ -165,6 +166,8 @@ window.TARS = {
       '53b7021047d71440fc4979a63bc09887171e9156687b760c3e01bceaeb04e03c'],
     ['2026-11-22', '0.3.0', '앱 층 — 터미널이 Wayland 서버를 겸해 셸 옆 열에 앱 창이 뜬다: 파일 관리자 `tars-files` · 둠 · Chromium(web 판 ISO), 열(column) 워크스페이스, fdisk · cfdisk', 'tars-0.3.0-x86_64.iso',
       '008896d91d71ae1a91d7bcf33553a09ba00701b84b9cfa1c60f17c5be7296a24'],
+    ['2026-12-09', '0.3.1', '도구 판올림 — 개발 도구 57줄을 새 판으로, Debian 패키지를 snapshot 한 시각에 묶어 Chromium · OpenSSL 등의 보안 판까지', 'tars-0.3.1-x86_64.iso',
+      '06c203d38aeacdc603dea317369a449a1ddc926b0655f1065f99e36944eae516'],
   ],
 
   // 전체 기능: 갈래마다 [이름, 설명, 끝난 날]. 끝난 날은 timeline의 날짜와 같게.
@@ -246,6 +249,7 @@ window.TARS = {
         ['GPU — 묶음 `gpu`', 'SDL3 · Mesa(EGL · OpenGL ES · GBM) — SDL3로 만든 프로그램이 `tars-fullscreen`으로 화면을 넘겨받아 GPU로 그린다', '2026-11-14'],
         ['둠 — 묶음 `doom`', '`tars-doom` — Freedoom Phase 1을 Wayland 창으로. 기본 판에 실린다', '2026-11-22'],
         ['브라우저 — 묶음 `browser`', '`tars-browser` — Debian의 Chromium과 Noto CJK(294MiB). 2GiB 한도 때문에 web 판 ISO에만 실린다', '2026-11-22'],
+        ['한 시각의 Debian', '개발 컨테이너 · initrd · 묶음의 Debian 패키지가 snapshot.debian.org의 한 시각에서 InRelease sha256으로 고정된다 — 언제 어디서 지어도 같은 판', '2026-12-09'],
         ['AI 도구', 'claude · codex · opencode · omp는 싣지 않고 공식 설치 길이 그대로 선다. 샌드박스가 쓰는 `bwrap` · `socat`은 실려 있다', '2026-11-12'],
       ],
     },
