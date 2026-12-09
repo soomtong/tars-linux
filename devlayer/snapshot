@@ -1,4 +1,4 @@
-20261122T100000Z
+20261209T000000Z
 bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870  debian  trixie
-e5683b8a9265e80c65d78e0601ba37630fe7e8cbb078b29fcf4aef70eb1c7c59  debian  trixie-updates
-3d31c58caa2397eda1af459a0db092bb3b8f5abb31c67e50e1dd491958c2ddb9  debian-security  trixie-security
+dcc75aa9fb0e48097463b7613327314bef63fca52990a37021e821eaecd36b73  debian  trixie-updates
+3a52f54f4ae41feb311c6a76d6df869c0c485d70b099cefd185925e6973b08a2  debian-security  trixie-security

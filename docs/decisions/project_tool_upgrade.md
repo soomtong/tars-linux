@@ -1,6 +1,6 @@
 ---
 name: project_tool_upgrade
-description: "도구 판올림(TU-M0 2026-11-14 · TU-M1 2026-12-09 닫힘) — 개발 도구 판을 대조해 올린다 · 새 실행 파일의 AVX2 · BMI2를 컨테이너 x86 objdump로 옛 판과 센다(janet은 1.42.1에 남았다) · snapshot 시각의 위 끝은 컨테이너 이미지가 apt를 돈 때 · 기다리는 글자는 -F와 정규식 꼴, 딸린 도구(npm), 서버 판까지 찾는다"
+description: "도구 판올림(TU-M0 2026-11-14 · TU-M1 · TU-M2 2026-12-09 닫힘) — 개발 도구 판을 대조해 올린다 · AVX2 · BMI2는 세어 남기되 막지 않는다(사용자, TU-M2 — janet 1.43.1 · duckdb 2.0.1은 SandyBridge에서 안 선다) · 이미지 · initrd · 묶음이 devlayer/snapshot 한 시각(시각을 옮기면 image build → make initrd → dev-layers) · 기다리는 글자는 -F와 정규식 꼴, 딸린 도구(npm), 서버 판까지 찾는다"
 metadata:
   node_type: memory
   type: project
@@ -22,5 +22,10 @@ TU-M1(2026-12-09): 사용자가 mitos를 묻고 "검토해 보자" → "추천�
 base가 멈췄고, 최신 snapshot은 libssl · krb5 · zstd가 initrd와 달라 또 멈췄다: 시각은 이미지가 apt를 돈 때(`dpkg-query`로 이미지 판 → 후보 시각의
 Candidate 대조)로 잡는다. 이미지를 snapshot에 묶는 것은 carryover(그동안 보안 판이 밀린다). (2) 체인이 판 글자로 lead의 실수 넷을 잡았다 —
 rv-ruby url의 파일 이름, npm, `-E` 줄, mysql의 서버 판. (3) macOS LLVM objdump는 `shlxq`로 찍어 `shlx`를 못 센다.
+
+TU-M2(2026-12-09): 사용자 "continue" → 이미지의 apt를 snapshot에 묶었다(Dockerfile의 `TARS_SNAPSHOT` · InRelease 셋 ↔ `devlayer/snapshot`, `make quick`
+9단계). 작업 중 사용자 "AVX2를 지원하지 않더라도 빌드 이미지에 추가해주세요. 타겟 시스템 관계 없이 최신 버전 탑재를 허용합니다" — design 결정 3을
+"세어 남기기만"으로 바꿨다(결정 11). 배운 것 — (1) 이미지를 바꾸면 `make initrd`가 dev-layers보다 먼저다(initrd.cpio가 옛 라이브러리다). (2) ELF의
+ISA note(x86-64-v3)는 glibc 로더가 실행 전에 막고(janet), note가 없어도 SandyBridge TCG가 BMI2 `mulx`는 막는다(duckdb) — measurements 103의 예외 119.
 
 관련: [[project_odin]] (같은 날 rust 1.100.0), [[project_release]].

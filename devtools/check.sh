@@ -354,8 +354,14 @@ echo "B2: as tars, bun ran TypeScript ($(ms_of bun)ms)"
 
 as_tars 'cd ~/tp && printf "%s\n" "(print \"tp-janet-\" janet/version)" > h.janet && s=$(date +%s%N) && janet h.janet 2>&1 | sed "s/^/tp-janet: /"; e=$(date +%s%N); echo "tp-ms-janet=$(((e-s)/1000000))"'
 wait_log_re "tp-ms-janet=[0-9]+" 60 || fail "janet did not finish in 60s" "tp-janet"
-grep -aqF "tp-janet: tp-janet-1.42.1" "$LOG" || fail "janet did not print 1.42.1" "tp-janet"
-echo "B2: as tars, janet ran ($(ms_of janet)ms)"
+# janet 1.43은 ELF note에 x86 ISA needed x86-64-v3를 달고 나온다 — glibc 로더가 CPUID를 보고 실행 전에 거절한다. 사용자가 타겟과 관계없이
+# 최신 판을 허용했으므로(TU design 결정 11) SandyBridge에서는 그 거절 한 줄이 기다리는 답이다(에어 2011에서도 그렇게 멈춘다). -cpu가 v3 이상이면 판을 본다.
+if grep -aqF "tp-janet: janet: CPU ISA level is lower than required" "$LOG"; then
+  echo "B2: as tars, janet 1.43.1 needs x86-64-v3 — the loader refused it on -cpu ${TP_CPU} (TU design decision 11)"
+else
+  grep -aqF "tp-janet: tp-janet-1.43.1" "$LOG" || fail "janet did not print 1.43.1" "tp-janet"
+  echo "B2: as tars, janet ran ($(ms_of janet)ms)"
+fi
 
 as_tars 'cd ~/tp && printf "%s\n" "<?php echo \"tp-php-\" . PHP_VERSION . \"-\" . json_encode([1, 2]) . \"-\" . var_export(ctype_digit(\"42\"), true) . PHP_EOL;" > h.php && s=$(date +%s%N) && php h.php 2>&1 | sed "s/^/tp-php: /"; e=$(date +%s%N); echo "tp-ms-php=$(((e-s)/1000000))"'
 wait_log_re "tp-ms-php=[0-9]+" 60 || fail "php did not finish in 60s" "tp-php"
@@ -551,15 +557,21 @@ M7_NUMBERS="ms $(ms_of ms)ms, nvim $(ms_of nvim)ms, ttt $(ms_of ttt)ms"
 
 # TP-M8(plan 결정 F): util · media의 터미널 유틸리티. 상한은 60초 — 첫 판(SandyBridge · 1GiB): --version 60개 16.5초, 도구 2.9초,
 # ffmpeg 5.4초, magick · gm 0.4초(세 배가 60초 아래). 작업 자리는 ~/tp/m8. 기다리는 글자는 chroot에서 잰 계산된 값이다(plan 확인한 것).
-# F-1: 링크된 실행 파일 61개가(TP-M10 덧붙임의 mkcert 포함) 이름으로 서고 판 옵션이 0으로 끝나는 수. 판 옵션이 다른 다섯 — hugo는 하위 명령, ffmpeg · ffprobe는
+# F-1: 링크된 실행 파일 59개가(TP-M10 덧붙임의 mkcert 포함, duckdb는 아래에서 따로) 이름으로 서고 판 옵션이 0으로 끝나는 수. 판 옵션이 다른 다섯 — hugo는 하위 명령, ffmpeg · ffprobe는
 # -version(--version은 판을 찍고도 0이 아니다), sqldiff는 --help뿐, flashfetch는 옵션 없이 돈다. 0이 아닌 것은 tp-m8-bad에 이름이 남는다.
 # 목록은 매니페스트에서 계산하지 않는다 — 도구를 더하거나 빼면 여기도 고친다(plan 맡아 정한 것 5). rg는 initrd의 trixie 판을 이긴다(design 결정 20).
-as_tars 'mkdir -p ~/tp/m8 && cd ~/tp/m8 && s=$(date +%s%N) && n=0 && bad="" && for t in cci glc bat duf eza fd fzf hyperfine jq rg sd asciinema ast-grep bed cidr difft dua dust fastfetch gitui glow task gping herdr hexyl hurl hurlfmt lazygit lazysql leaf mlr peco procs scc starship tspin tree-sitter uv uvx viddy wasmtime xh yazi ya sqlite3 sqlite3_rsync duckdb mkcert wget ipcalc vifm magick convert identify gm; do if $t --version >/dev/null 2>&1 </dev/null; then n=$((n+1)); else bad="$bad $t"; fi; done; hugo version >/dev/null 2>&1 && n=$((n+1)) || bad="$bad hugo"; for t in ffmpeg ffprobe; do $t -version >/dev/null 2>&1 && n=$((n+1)) || bad="$bad $t"; done; sqldiff --help >/dev/null 2>&1 && n=$((n+1)) || bad="$bad sqldiff"; timeout 60 flashfetch >/dev/null 2>&1 </dev/null && n=$((n+1)) || bad="$bad flashfetch"; e=$(date +%s%N); echo "tp-ms-m8ver=$(((e-s)/1000000))"; printf "tp-m8-%s=%s\n" ver $n; echo "tp-m8-bad:$bad"; command -v rg | sed "s/^/tp-m8-rgpath=/"; rg --version | head -1 | sed "s/^/tp-m8-rg=/"'
+as_tars 'mkdir -p ~/tp/m8 && cd ~/tp/m8 && s=$(date +%s%N) && n=0 && bad="" && for t in cci glc bat duf eza fd fzf hyperfine jq rg sd asciinema ast-grep bed cidr difft dua dust fastfetch gitui glow task gping herdr hexyl hurl hurlfmt lazygit lazysql leaf mlr peco procs scc starship tspin tree-sitter uv uvx viddy wasmtime xh yazi ya sqlite3 sqlite3_rsync mkcert wget ipcalc vifm magick convert identify gm; do if $t --version >/dev/null 2>&1 </dev/null; then n=$((n+1)); else bad="$bad $t"; fi; done; hugo version >/dev/null 2>&1 && n=$((n+1)) || bad="$bad hugo"; for t in ffmpeg ffprobe; do $t -version >/dev/null 2>&1 && n=$((n+1)) || bad="$bad $t"; done; sqldiff --help >/dev/null 2>&1 && n=$((n+1)) || bad="$bad sqldiff"; timeout 60 flashfetch >/dev/null 2>&1 </dev/null && n=$((n+1)) || bad="$bad flashfetch"; e=$(date +%s%N); echo "tp-ms-m8ver=$(((e-s)/1000000))"; printf "tp-m8-%s=%s\n" ver $n; echo "tp-m8-bad:$bad"; command -v rg | sed "s/^/tp-m8-rgpath=/"; rg --version | head -1 | sed "s/^/tp-m8-rg=/"'
 wait_log_re "tp-ms-m8ver=[0-9]+" 60 || fail "the util and media --version loop did not finish in 60s" "tp-m8-bad"
-wait_log "tp-m8-ver=60" 10 || fail "not all 60 util and media commands ran by name" "tp-m8-bad" "tp-m8-ver"
+wait_log "tp-m8-ver=59" 10 || fail "not all 59 util and media commands ran by name" "tp-m8-bad" "tp-m8-ver"
 wait_log "tp-m8-rgpath=/usr/local/bin/rg" 10 || fail "rg by name is not util's (/usr/local/bin before /usr/bin)" "tp-m8-rgpath"
 wait_log "tp-m8-rg=ripgrep 16.0.0" 10 || fail "rg is not util's 16.0.0" "tp-m8-rg"
-echo "B2: as tars, all 60 util and media commands run by name offline and util's rg wins over the initrd one"
+echo "B2: as tars, all 59 util and media commands run by name offline and util's rg wins over the initrd one"
+# duckdb 2.0은 x86-64-v3 빌드다(TU design 결정 11). ISA note가 없어 로더는 막지 않지만 SandyBridge의 TCG는 첫 BMI2 mulx에서 SIGILL(132)을 낸다 —
+# 에어 2011에서도 그렇다. 그때는 그 사실을 남기고 아래 왕복을 건너뛴다. -cpu가 v3 이상이면 0이고 왕복을 본다.
+as_tars 'duckdb --version >/dev/null 2>&1 </dev/null; echo "tp-m8-duckrc=$?"'
+wait_log_re "tp-m8-duckrc=[0-9]+" 30 || fail "duckdb --version did not finish in 30s" "tp-m8-duckrc"
+duck_rc="$(grep -aoE "tp-m8-duckrc=[0-9]+" "$LOG" | tail -1 | cut -d= -f2)"
+[ "$duck_rc" = 0 ] || [ "$duck_rc" = 132 ] || fail "duckdb --version exited ${duck_rc} (want 0, or 132 = SIGILL on a CPU below x86-64-v3)" "tp-m8-duckrc"
 # LD-M0(LD design 결정 5): 기본 판도 fakesteak 묶음을 싣는다 — 칠 수 있고, 첫 패널 자동 실행은 base가 얹힌 판에서 안 돈다(표시 파일이 안 생긴다).
 as_tars 'command -v fakesteak | sed "s/^/tp-ld-fake%s=/;s/%s/path/"; test -e /tmp/.tars-autorun; echo "tp-ld-auto%s=$?" | sed "s/%s/run/"'
 wait_log "tp-ld-fakepath=/usr/local/bin/fakesteak" 30 || fail "fakesteak is not on the PATH (the fakesteak bundle)" "tp-ld-fake"
@@ -575,8 +587,12 @@ wait_log "tp-m8-difft=2" 10 || fail "difftastic did not show the changed line on
 wait_log "tp-m8-sg=1" 10 || fail "ast-grep did not match let \$A = \$B in Rust" "tp-m8-sg"
 wait_log "tp-m8-hf=1" 10 || fail "hyperfine did not export one result" "tp-m8-hf"
 wait_log "tp-m8-hurl=libcurl/8.14.1" 10 || fail "hurl is not linked to the initrd's libcurl (libxml2 from util)" "tp-m8-hurl"
-wait_log "tp-m8-duck=6" 10 || fail "duckdb did not round-trip CSV, Parquet and JSON" "tp-m8-duck"
-echo "B2: as tars, jq, sqlite3, mlr, difft, ast-grep, hyperfine, hurl and duckdb work offline"
+if [ "$duck_rc" = 132 ]; then
+  echo "B2: as tars, jq, sqlite3, mlr, difft, ast-grep, hyperfine and hurl work offline; duckdb 2.0.1 needs x86-64-v3 — SIGILL on -cpu ${TP_CPU} (TU design decision 11)"
+else
+  wait_log "tp-m8-duck=6" 10 || fail "duckdb did not round-trip CSV, Parquet and JSON" "tp-m8-duck"
+  echo "B2: as tars, jq, sqlite3, mlr, difft, ast-grep, hyperfine, hurl and duckdb work offline"
+fi
 # F-3: media. ffmpeg가 libav*를 RUNPATH로 먼저 올린다 — needed-ignore.tsv의 exe-loaded가 기대는 길이다.
 as_tars 'cd ~/tp/m8 && s=$(date +%s%N) && ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc2=size=320x240:rate=25:duration=3 -c:v libx264 -pix_fmt yuv420p v.mp4 && ffprobe -v error -show_entries format=duration -of csv=p=0 v.mp4 | sed "s/^/tp-m8-ff=/"; e=$(date +%s%N); echo "tp-ms-ff=$(((e-s)/1000000))"; s=$(date +%s%N); magick -size 64x48 gradient:red-blue g.png && magick g.png -quality 80 g.jpg && magick identify -format "%wx%h %m\n" g.jpg | sed "s/^/tp-m8-im=/"; gm identify -format "%wx%h %m" g.jpg | sed "s/^/tp-m8-gm=/"; e=$(date +%s%N); echo "tp-ms-img=$(((e-s)/1000000))"'
 wait_log_re "tp-ms-img=[0-9]+" 60 || fail "the media block did not finish in 60s" "tp-m8-"

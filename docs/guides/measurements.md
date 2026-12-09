@@ -699,3 +699,9 @@ popup(`done why=resize`)을 Chromium은 다시 열지 않는다. 배율 2: 자�
 `<select>` 99 × 130 65 ~ 99 µs, 툴팁 234 × 26 98 ~ 185 µs. `blendClip`의 k == bs 길(나눗셈 없이 같은 자리, 알파 FF는 그대로)이 단계 A의 0.4 µs/px을 약 0.004 µs/px로
 줄였다 — 반투명은 그림자 띠뿐이다. popup이 보이는 동안 프레임은 통째다(셸 pane 위에 걸치고 밑을 따로 들지 않는다) — browser 체인의 문맥 메뉴가 열린 동안 `wl> frame full`
 26 ~ 54 ms(메뉴 없는 통째 첫 프레임은 137 ms). 배율 2(논리 640 × 400)에서 문맥 메뉴 bs 2(366 × 119 버퍼 — 아래 경계에 걸려 resize_y로 71줄) 947 ~ 1,015 µs.
+
+119. 103의 예외 — ELF의 ISA note(TU-M2). janet 1.43.1의 실행 파일은 `readelf -n`에 `x86 ISA needed: x86-64-baseline, x86-64-v2, x86-64-v3`가
+있다. glibc 로더가 실행 전에 CPUID와 대조해 `-cpu SandyBridge`에서 `janet: CPU ISA level is lower than required`로 거절한다 — TCG가 AVX2를
+실행할 수 있어도 그 앞에서 멈추므로 체인이 잡는다. note가 없는 x86-64-v3 빌드(duckdb 2.0.1)는 로더를 지나지만 `--version`부터 BMI2 `mulx`에서
+`trap invalid opcode`였다 — SandyBridge의 TCG가 막는 명령도 있다(103의 bun은 막히는 명령에 안 닿았을 뿐이다). 받을 때
+`readelf -n <exe> | grep "ISA needed"`를 함께 보고, 체인에서 실제로 한 번 부른다.

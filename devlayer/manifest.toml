@@ -101,7 +101,7 @@ kind = "debian"
 [[tool]]
 name = "zstd"
 bundle = "base"
-version = "1.5.7+dfsg-1"
+version = "1.5.7+dfsg-1+deb13u1"
 kind = "debian"
 
 [[tool]]
@@ -612,15 +612,16 @@ url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64
 sha256 = "dcb23a18a1c2fff12d57bcef696dbbb42eb67fde29f43816ecb595459a24c463"
 exe = ["bun"]
 
-# janet: tar 안의 경로가 ./janet-v1.42.1-linux/로 시작한다 — tar가 ./를 벗긴다.
-# 1.43.0(2026-11)은 올리지 않았다 — 배포 실행 파일이 AVX2 · BMI2(shlx)를 cpuid 분기 없이 쓴다(janet_loop_fiber 등, TU-M0 plan 결과).
+# janet: tar 안의 경로가 ./janet-v1.43.1-linux/로 시작한다 — tar가 ./를 벗긴다.
+# 1.43부터 배포 실행 파일이 AVX2 · BMI2(shlx)를 cpuid 분기 없이 쓴다(TU-M0 plan 결과) — 에어 2011에서 안 설 수 있다. 사용자가 최신 판을
+# 허용했다(TU design 결정 11).
 [[tool]]
 name = "janet"
 bundle = "lang-script"
-version = "1.42.1"
+version = "1.43.1"
 kind = "upstream"
-url = "https://github.com/janet-lang/janet/releases/download/v1.42.1/janet-v1.42.1-linux-x64.tar.gz"
-sha256 = "5c6cd9862c59b0691e2fd3b2e2327d1459d314a67dd08203fbff372937a20748"
+url = "https://github.com/janet-lang/janet/releases/download/v1.43.1/janet-v1.43.1-linux-x64.tar.gz"
+sha256 = "6c34c3936210edd79f42047614817f3f114c9ef89281ab71b4a4a6cbd479c8bd"
 
 # php: Debian trixie-security(사용자 결정 2026-11-06 — static-php는 8.5.8에서 멈췄다, 확인 4).
 [[tool]]
@@ -1067,8 +1068,9 @@ url = "https://github.com/sxyazi/yazi/releases/download/v26.9.1/yazi-x86_64-unkn
 sha256 = "a02fe91d3304294048c681f010f1100856872a4e98ecf6927328e888d40a6ad2"
 exe = ["yazi", "ya"]
 
-# sqlite.org는 SHA3-256을 낸다 — 받은 파일을 SHA3로 대조한 뒤 그 sha256을 적었다(확인 1). duckdb는 1.5.6 — 2.0의 CLI는
-# x86-64-v3(AVX2)로 빌드돼 에어 2011에서 서지 않는다(확인 11, 사용자 결정). 3.55.0의 tools zip에는 sqlite3_analyzer가 없다(TU-M1) — 셋.
+# sqlite.org는 SHA3-256을 낸다 — 받은 파일을 SHA3로 대조한 뒤 그 sha256을 적었다(확인 1). duckdb는 2.0.1 — 2.0의 CLI는
+# x86-64-v3(AVX2)로 빌드돼 에어 2011에서 서지 않는다(확인 11). 사용자가 최신 판을 허용했다(TU design 결정 11). 2.0부터 자산이 tar.gz다.
+# 3.55.0의 tools zip에는 sqlite3_analyzer가 없다(TU-M1) — 셋.
 [[tool]]
 name = "sqlite"
 bundle = "util"
@@ -1086,10 +1088,10 @@ exe = [
 [[tool]]
 name = "duckdb"
 bundle = "util"
-version = "1.5.6"
+version = "2.0.1"
 kind = "upstream"
-url = "https://github.com/duckdb/duckdb/releases/download/v1.5.6/duckdb_cli-linux-amd64.zip"
-sha256 = "6e89deac1ebbc36eed0291caf8b567b030c7b86ac35998f71854e22b3c5d5e2f"
+url = "https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb-cli-linux-amd64.tar.gz"
+sha256 = "b676268be4d39e4e41a904442c9796c9914e645cc085c7505f048f2c992b5eca"
 strip = 0
 exe = ["duckdb"]
 
@@ -1360,7 +1362,7 @@ hook = "freedoom"
 [[tool]]
 name = "chromium"
 bundle = "browser"
-version = "156.0.8078.79-1~deb13u1"
+version = "156.0.8078.129-1~deb13u1"
 kind = "debian"
 
 # Noto Sans · Serif CJK(Regular · Bold). Debian에 한국어만 담은 noto 패키지는 없다 — 웹 페이지는 한자 · 가나가 섞인다(design 결정 3).

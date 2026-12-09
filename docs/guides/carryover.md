@@ -6,19 +6,27 @@
 
 도구 판올림 TU-M0(2026-11-14)이 남긴 것.
 
-- [ ] janet 1.43.0을 못 올렸다 — 배포 실행 파일이 AVX2 · BMI2를 쓴다(measurements 106). 1.43.1(TU-M1)도 같다(AVX2 정수 명령, `cpuid` 0). 다음 판에서
-      다시 세거나, upstream에 x86-64 기본 빌드를 묻거나, 소스로 지을지(TP 비목표 7 — 소스 빌드는 안 한다) 정한다.
+- [x] janet 1.43.0을 못 올렸다 — TU-M2에서 1.43.1로 올렸다(사용자가 AVX2 판을 허용, TU design 결정 11). 아래 TU-M2 절의 실기 줄로 옮겼다.
 
 도구 판올림 TU-M1(2026-12-09)이 남긴 것.
 
-- [ ] 컨테이너 이미지의 apt를 snapshot에 묶고 다시 굽기. 지금은 Dockerfile이 live 미러에서 받아 같은 태그도 구운 날마다 다르고, 묶음의 snapshot
+- [x] 컨테이너 이미지의 apt를 snapshot에 묶고 다시 굽기 — TU-M2에서 했다(TU design 결정 9, 시각 `20261209T000000Z`). 지금은 Dockerfile이 live 미러에서 받아 같은 태그도 구운 날마다 다르고, 묶음의 snapshot
       시각이 이미지(`da09643798a9`, 2026-11-22)에 묶였다(TU design 결정 7 · 8). 그래서 그 뒤의 Debian 보안 판이 initrd에도 묶음에도 안 들어간다 —
       chromium 156.0.8078.108 · .129, zstd deb13u1, krb5 deb13u2, 12월의 openssl. Dockerfile의 sources를 `devlayer/snapshot`의 시각으로 바꾸면 이미지 ·
       initrd · 묶음이 한 시각을 쓴다(CI가 새 태그를 굽는다 — 이미지 design `docs/specs/2026-10-31-tars-ghcr-image-design.md`).
 - [ ] shellcheck 0.12.0(호스트 brew)이 새 경고로 `make quick`을 멈춘다 — SC2336(`cp -r`) `kernel/make_initrd.sh` 여섯, SC2337(pipefail 아래 `grep -q`)
       `docs/help/check.sh` 셋 · `probe/run.sh` 하나. 묶음 base의 shellcheck도 0.12.0이 됐다.
 - [ ] PostgreSQL 19가 나왔다(pgdg, 2026-12) — `libpq5`의 Candidate가 19.0이라 18 줄로 붙잡아 두었다. 19로 갈지는 사용자 결정(데이터 디렉터리가 바뀐다).
-- [ ] duckdb 2.0.1은 같은 이름의 자산(`duckdb_cli-linux-amd64.zip`)이 없다 — 2.x를 다시 볼 때 자산 이름부터.
+- [x] duckdb 2.0.1은 같은 이름의 자산(`duckdb_cli-linux-amd64.zip`)이 없다 — TU-M2에서 `duckdb-cli-linux-amd64.tar.gz`로 올렸다.
+
+도구 판올림 TU-M2(2026-12-09)가 남긴 것.
+
+- [ ] 맥북 에어 2011(Sandy Bridge, AVX2 없음)에서 janet 1.43.1은 서지 않는다 — ELF의 ISA note(x86-64-v3)로 glibc 로더가 `CPU ISA level is lower
+      than required`라며 거절한다(devtools 체인 `-cpu SandyBridge`에서 확인). duckdb 2.0.1(x86-64-v3)은 note가 없지만 `--version`부터
+      BMI2 `mulx`에서 SIGILL이다(SandyBridge TCG에서 확인). 사용자가 최신 판을 허용했다(TU design 결정 11). 체인은 둘의 거절을 SandyBridge의 답으로 받는다 —
+      실기에서 쓰려면 1.42.1 · 1.5.6으로 돌리거나 v3 이상 기계에서 쓴다.
+- [ ] main에 push하면 CI가 새 태그(Dockerfile 해시)를 snapshot에서 굽고 ghcr에 올린다 — 그때까지 다른 기계의 `make container`는 pull에
+      실패하고 로컬에서 굽는다(약 11분).
 
 화면 양보 DY-M0~M2(2026-11-13~14)가 남긴 것. 서브프로젝트는 닫혔다.
 

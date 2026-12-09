@@ -3,7 +3,7 @@
 접두사: TU
 
 Date: 2026-11-14
-Status: 닫힘(2026-12-09, TU-M1 — 루트 게이트 36/37 뒤 devtools 체인 PASS). TU-M0은 2026-11-14(plan `docs/plans/2026-11-14-tars-tool-upgrade-tu-m0.md`).
+Status: 닫힘(2026-12-09, TU-M2 — 루트 게이트 36/37 뒤 devtools 체인 PASS). TU-M1도 2026-12-09(루트 게이트 36/37 뒤 devtools 체인 PASS). TU-M0은 2026-11-14(plan `docs/plans/2026-11-14-tars-tool-upgrade-tu-m0.md`).
 
 계기: 0.2.2를 낼지 묻는 자리에서(2026-11-14) TP design 결정 3("개발 도구의 판을 올리는 것은 버전을 낼 때 한 번")이 이번 판의 일로
 떠올랐다. 사용자: "이번 판올림은 각각의 포함되는 유틸리티 랭귀지 버전을 업그레이드 하는 것으로 의미를 삼으면 되겠다." 이어서 "잠깐
@@ -131,7 +131,54 @@ libzstd)으로 멈췄다 — initrd는 이미지의 라이브러리를 싣고, 1
 libzstd1 1.5.7+dfsg-1이고(2026-11-22 11:15 UTC), 그 넷이 그대로인 시각을 Candidate로 찾았다 — 11-22 10시는 맞고 11-23은 krb5가
 deb13u2다. 그 시각에서 manifest의 debian 줄은 libpq5(결정 6)를 빼고 모두 Candidate와 같다.
 
+## TU-M2 (2026-12-09)
+
+계기: TU-M1을 닫은 뒤 사용자 "continue" — HANDOFF의 다음 일 1(이미지의 apt를 snapshot에 묶고 다시 굽기, 결정 7 · 8이 남긴 보안 공백).
+작업 중 사용자: "AVX2를 지원하지 않더라도 빌드 이미지에 추가해주세요. 타겟 시스템 관계 없이 최신 버전 탑재를 허용합니다."
+
+### 확인 (2026-12-09)
+
+1. `20261209T000000Z`에서 manifest의 debian · vendor-repo 줄을 Candidate와 대조했다. 다른 것은 zstd(`1.5.7+dfsg-1+deb13u1`) · chromium
+   (`156.0.8078.129-1~deb13u1`) · libpq5(pgdg가 19.0을 내놓았다 — 결정 6대로 18에 둔다, 18.7-1.pgdg13+2는 그 시각에도 있다)다.
+   `trixie`의 InRelease는 11-22와 같다(`bfacad4c…`) — 점 판이 없었다. `trixie-updates` · `trixie-security`만 바뀌었다.
+2. Docker Hub에 날짜가 박힌 slim 태그가 있다. `20261209` 이전의 가장 늦은 것은 `trixie-20261123-slim`(index digest `8aa5a7bf…44a0`)이다.
+3. janet 1.43.1은 `janet-v1.43.1-linux-x64.tar.gz`(`6c34c393…c8bd`, 한 단 디렉터리), duckdb 2.0.1은 자산 이름이
+   `duckdb-cli-linux-amd64.tar.gz`(`b676268b…5eca`, `duckdb` 파일 하나)로 바뀌었다. 둘 다 GitHub digest와 받은 파일의 sha256이 같다.
+
+### 결정 9 — 이미지의 apt를 `devlayer/snapshot`에 묶는다
+
+결정 7을 되돌리고 GI design 결정 4(머리의 세대 날짜를 바꾸면 그날의 live 미러로 다시 굽는다)를 대신한다. Dockerfile에 COPY가 없으므로
+시각과 InRelease 셋의 sha256을 Dockerfile 글자로 적는다 — 그래서 태그(Dockerfile의 sha256)가 곧 시각이다. 첫 RUN 앞에서 harvest.sh와 같은 일을 한다:
+slim의 `debian.sources`를 지우고 `snapshot.debian.org/archive/<archive>/<시각>/`(http, `check-valid-until=no`) 셋을 적고, `apt-get update` 뒤
+InRelease 셋을 대조해 다르면 멈추고, `apt-get upgrade`로 slim에 깔린 것을 그 시각의 판으로 올린다. 이후의 `apt-get update`는 같은 목록을 쓴다.
+`FROM`은 `debian:trixie-<날짜>-slim@sha256:…`으로 박는다. 날짜는 시각보다 앞이어야 한다 — upgrade는 내리지 못한다.
+
+그러면 initrd(이미지의 amd64 라이브러리)와 묶음(harvest)이 같은 시각에서 오므로 결정 8의 "이미지 시각을 찾아 맞추기"가 없어진다.
+
+### 결정 10 — 시각은 `20261209T000000Z`
+
+확인 1. zstd · chromium 두 줄이 오르고, 이미지는 krb5 · openssl 등 11-22 뒤의 보안 판을 받는다. libpq5는 18에 둔다.
+
+### 결정 11 — 결정 3은 세어 남기기만 한다(사용자 결정)
+
+결정 3의 "확인이 안 서면 옛 판으로 둔다"를 거둔다. 받을 때 `%ymm` · `shlx` · `cpuid`를 세어 plan에 남기는 것은 그대로 하되, 그것으로 판을
+막지 않는다. 그래서 janet 1.43.1 · duckdb 2.0.1(x86-64-v3)을 올린다. 결정 6의 그 줄은 이것으로 닫힌다. 맥북 에어 2011(Sandy Bridge)에서는:
+
+- janet 1.43.1은 ELF note에 `x86 ISA needed: x86-64-baseline, x86-64-v2, x86-64-v3`가 있다. glibc 로더가 CPUID를 보고 실행 전에
+  `janet: CPU ISA level is lower than required`로 거절한다 — devtools 체인(`-cpu SandyBridge`)의 루트 게이트에서 그렇게 멈췄다. 체인은 이제
+  그 거절 한 줄을 SandyBridge의 답으로 받는다(-cpu가 v3 이상이면 판을 본다). measurements 103(TCG는 CPUID에 없는 AVX2도 실행한다)의 예외 —
+  ISA note가 있으면 로더가 먼저 막는다.
+- duckdb 2.0.1은 ISA note가 없다(`%ymm` 216,317 · `shlx` 5,021 · `cpuid` 18). 로더는 막지 않지만 `--version`부터 BMI2 `mulx`(0x1e9316b)에서
+  `trap invalid opcode` — SandyBridge의 TCG도 막았다. 체인은 duckdb를 이름 검사(59)에서 떼어 따로 돌리고, 132(SIGILL)면 그것을 알리고
+  CSV · Parquet · JSON 왕복을 건너뛴다(0이면 왕복을 본다).
+
+### 결정 12 — 두 곳의 시각이 같은지를 `make quick`이 본다
+
+`quick_check.sh` 9단계: Dockerfile의 시각 · 해시 셋과 `devlayer/snapshot`의 네 값이 같은지. 어긋나면 `make dev-layers`(수 분 뒤
+`differs from initrd`)보다 먼저 1초 안에 걸린다. 시각을 옮길 때 고칠 자리는 이 둘이다.
+
 ## Milestone
 
 - TU-M0 — 결정 1~4. plan `docs/plans/2026-11-14-tars-tool-upgrade-tu-m0.md`.
 - TU-M1 — 결정 5~8. plan `docs/plans/2026-12-09-tars-tool-upgrade-tu-m1.md`.
+- TU-M2 — 결정 9~12. plan `docs/plans/2026-12-09-tars-tool-upgrade-tu-m2.md`.

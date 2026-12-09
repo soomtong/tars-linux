@@ -1,12 +1,33 @@
-# 이미지 세대: 2026-11-01. 이 파일의 sha256 앞 12자가 ghcr.io 태그다(devcontainer/image.sh) —
-# 이 날짜를 바꾸면 해시가 바뀌어 main의 다음 CI가 다시 굽고 올린다(apt 갱신을 받는 길). GI design 결정 4.
+# 이 파일의 sha256 앞 12자가 ghcr.io 태그다(devcontainer/image.sh). apt는 live 미러가 아니라 snapshot.debian.org의 한 시각에서
+# 받는다(TU design 결정 9 — GI design 결정 4의 "세대 날짜"를 대신한다). 그 시각과 InRelease 셋은 아래 TARS_SNAPSHOT 줄과
+# devlayer/snapshot 두 곳에 같게 적고(make quick 9단계가 대조한다), 옮기면 해시가 바뀌어 main의 다음 CI가 다시 굽고 올린다.
 #
 # 호스트(Apple Silicon)와 같은 arm64로 돈다. 예전에는
 # `--platform=linux/amd64`가 붙어 있어서 컴파일러와 QEMU 바이너리 자체가
 # Rosetta 에뮬레이션을 통과했고, 그 안에서 다시 x86_64 게스트를 TCG로
 # 돌렸다(에뮬레이터의 에뮬레이션). 게스트용 x86_64 산출물은 이제 전부
 # 크로스 컴파일이거나 amd64 패키지에서 조달한다 — ZM-M3.
-FROM debian:trixie-slim
+# 날짜가 박힌 slim을 digest로 박는다. 날짜는 아래 시각보다 앞이어야 한다 — upgrade는 판을 올릴 뿐 내리지 못한다.
+FROM debian:trixie-20261123-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+
+# 저장소를 한 시각으로 바꾼다(devlayer/harvest.sh와 같은 일). slim의 live 목록은 지운다 — 남으면 두 시각이 섞인다. 서명은 slim의
+# debian-archive-keyring이 검증하고, security · updates의 Release는 약 1주로 만료되므로 check-valid-until=no. 받은 InRelease 셋을
+# 아래 세 줄(devlayer/snapshot과 같은 꼴)과 대조한 뒤 slim에 깔린 것을 그 시각의 판으로 올린다. 뒤의 apt-get update는 모두 이 목록이다.
+ENV TARS_SNAPSHOT=20261209T000000Z
+RUN rm -f /etc/apt/sources.list.d/debian.sources /etc/apt/sources.list \
+    && echo 'Acquire::Retries "5";' >/etc/apt/apt.conf.d/80-tars-retries \
+    && for s in debian/trixie debian/trixie-updates debian-security/trixie-security; do \
+         echo "deb [check-valid-until=no] http://snapshot.debian.org/archive/${s%%/*}/${TARS_SNAPSHOT}/ ${s#*/} main"; \
+       done >/etc/apt/sources.list.d/tars-snapshot.list \
+    && apt-get update \
+    && printf '%s\n' \
+         "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870  debian  trixie" \
+         "dcc75aa9fb0e48097463b7613327314bef63fca52990a37021e821eaecd36b73  debian  trixie-updates" \
+         "3a52f54f4ae41feb311c6a76d6df869c0c485d70b099cefd185925e6973b08a2  debian-security  trixie-security" \
+       | while read -r sum archive suite; do \
+           echo "${sum}  /var/lib/apt/lists/snapshot.debian.org_archive_${archive}_${TARS_SNAPSHOT}_dists_${suite}_InRelease"; \
+         done | sha256sum -c - \
+    && DEBIAN_FRONTEND=noninteractive apt-get -y upgrade
 
 # RM-M0이 ovmf를 더한다. 게이트의 아홉 체인은 전부 QEMU의 기본 BIOS(SeaBIOS)로
 # 부팅하는데, 실머신 노트북은 예외 없이 UEFI다. ovmf는 EDK II를 미리 빌드해 둔

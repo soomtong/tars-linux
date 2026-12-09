@@ -404,11 +404,11 @@ random: crng init done`으로 빨갰고(`wait_for_at`의 `ink=118$`), 같은 판
   `Version … was not found`로 멈췄다 — 시각을 20261119T120000Z로 당겼다. 고를 때는 manifest의 debian 줄을 그 시각의 `apt-cache madison`과 하나씩
   대조한다(빠진 줄이 0인지). 시각 · `libc6-dev` 줄 · 개발 컨테이너 이미지(initrd의 glibc)는 함께 올린다 — 어긋나면 verify가 `differs from initrd
   …/libc.so.6`으로 멈춘다.
-- 시각의 위 끝은 이미지가 apt를 돈 때다(TU-M1). initrd는 이미지의 라이브러리를 싣고 이미지의 Dockerfile은 live 미러에서 받는다 — 시각이 그보다
-  늦으면 glibc가 같아도 그 뒤의 보안 판(libssl · libkrb5 · libzstd)이 `differs from initrd`로 걸린다. 찾는 법: `docker run tars-devcontainer
-  dpkg-query -W libc6 libssl3t64 libkrb5-3 libzstd1`로 이미지의 판을 보고, 후보 시각마다 trixie-slim(amd64)에 snapshot sources만 붙여
-  `apt-cache policy`의 Candidate가 그 판인지 본다. 이미지 태그는 Dockerfile 해시라 같은 태그도 구운 날마다 내용이 다르다 — ghcr의 것을 받은 기계와
-  로컬에서 구운 기계가 다른 시각을 요구할 수 있다.
+- 이미지도 같은 시각에서 받는다(TU-M2, TU design 결정 9). Dockerfile의 `TARS_SNAPSHOT`과 InRelease 세 줄이 `devlayer/snapshot`과 같아야 하고
+  `make quick` 9단계가 대조한다. 시각을 옮기는 차례: 두 곳을 고치고 → `./devcontainer/image.sh build` → `make initrd` → `make dev-layers`.
+  initrd를 빼먹으면 `kernel/initrd.cpio`가 옛 이미지의 라이브러리라 verify가 `differs from initrd`(libssl · libkrb5 · libzstd)로 멈춘다 — dev-layers는
+  initrd를 다시 만들지 않는다. 다른 묶음의 `devlayer/build/*.paths`도 옛 시각의 것이라 `base and docs disagree`가 나면 지우고 다시 돈다.
+  (TU-M1까지는 Dockerfile이 live 미러에서 받아 시각의 위 끝이 이미지가 apt를 돈 때였다 — 그 찾는 법은 TU design 결정 8.)
 - security · updates의 Release는 약 1주로 만료된다. 지난 시각이면 apt가 `is expired (invalid since …)`로 rc 100 — sources 줄에
   `[check-valid-until=no]`를 둔다. 서명 + 만료 끔은 freeze를 못 막는다(중간자가 서명이 유효한 더 옛 InRelease를 내준다) — 그래서 받은 InRelease
   셋의 sha256을 `devlayer/snapshot`의 값과 깔기 전에 대조한다. InRelease가 색인의 해시를, 색인이 `.deb`의 해시를 담아 폐포 전체가 내용으로 고정된다.

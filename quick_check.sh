@@ -6,7 +6,7 @@
 # 손으로 치던 Zig 세 줄이 여기로 왔다.
 #
 # 단계는 다섯이다. 셸 스크립트(shellcheck) · Zig 서식(fmt --check) · Zig 문법(ast-check) ·
-# shared/의 순수 검사(zig run) · init의 크로스 빌드(zig build). 뒤에 셋이 붙었다 — 6 첫걸음 안내(FS-M0), 7 vendor-repo 키(TP-M10), 8 매니페스트 변환기(MF-M0). 빌드 산출물은 out/quick/
+# shared/의 순수 검사(zig run) · init의 크로스 빌드(zig build). 뒤에 넷이 붙었다 — 6 첫걸음 안내(FS-M0), 7 vendor-repo 키(TP-M10), 8 매니페스트 변환기(MF-M0), 9 패키지 시각(TU-M2). 빌드 산출물은 out/quick/
 # 아래에만 두어 init/zig-out(initrd가 싣는 원본)을 건드리지 않는다.
 #
 # 도구는 PATH의 shellcheck · zig다. 버전이 아래와 다르면 한 줄 찍고 계속 돈다 — 실패가
@@ -89,6 +89,17 @@ fi
 #    toml을 잘못 고친 것이 make dev-layers(수 분)까지 가지 않고 여기서 줄 번호와 함께 걸린다.
 zig test devlayer/manifest-gen.zig || failed+=(manifest-gen-test)
 zig run devlayer/manifest-gen.zig -- devlayer/manifest.toml out/quick/manifest.tsv || failed+=(manifest-toml)
+
+# 9. 패키지 시각(TU design 결정 12). devcontainer/Dockerfile의 TARS_SNAPSHOT과 InRelease 세 줄이 devlayer/snapshot의 네 값과 같은가.
+#    어긋나면 이미지(initrd의 라이브러리)와 묶음(harvest)이 다른 시각에서 와 make dev-layers가 수 분 뒤 `differs from initrd`로 멈춘다.
+snap_docker="$(sed -n 's/^ENV TARS_SNAPSHOT=//p' devcontainer/Dockerfile
+  sed -nE 's/^ *"([0-9a-f]{64}  [a-z-]+  [a-z-]+)" .*/\1/p' devcontainer/Dockerfile)"
+snap_file="$(grep -vE '^[[:space:]]*(#|$)' devlayer/snapshot)"
+if [ "$snap_docker" != "$snap_file" ]; then
+  note "devcontainer/Dockerfile and devlayer/snapshot name different snapshots:"
+  diff <(printf '%s\n' "$snap_docker") <(printf '%s\n' "$snap_file") || true
+  failed+=(snapshot)
+fi
 
 if [ "${#failed[@]}" = 0 ]; then
   note PASS
