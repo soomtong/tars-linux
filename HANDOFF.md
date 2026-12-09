@@ -12,9 +12,9 @@
   devtools 체인은 그 둘을 SandyBridge의 답으로 받는다(measurements 119, carryover TU-M2 절).
 - 루트 게이트 36/37(`out/gate-logs/20261209-004949`) → devtools 체인 두 번 더 → PASS.
 - 다음에 할 수 있는 것:
-  1. `make quick`의 shellcheck 0.12 경고 열(carryover).
-  2. 버전을 낼지(0.3.1 등 — `project_release` 절차). 낼 때 소개 페이지에 TU-M1 · M2.
-  3. PostgreSQL 19로 갈지(사용자 결정).
+  1. 버전을 낼지(0.3.1 등 — `project_release` 절차). 낼 때 소개 페이지에 TU-M1 · M2.
+  2. PostgreSQL 19로 갈지(사용자 결정).
+- 그 뒤: 사용자 "fix shell check" — shellcheck 0.12의 경고 열둘을 고치고 기준 판을 0.12.0으로(carryover). `make quick` PASS.
 
 ## 그 전 (2026-12-09 TU-M1)
 

@@ -73,10 +73,10 @@ sleep 1
 type_keys s e q spc 1 spc 2 0 0 0 0 0 semicolon spc e c h o spc \
   shift-d shift-o shift-n shift-e shift-4 s t a t u s ret
 for _ in $(seq 1 1200); do
-  joined_screen_dump | grep -aq 'DONE0' && break
+  grep -aq 'DONE0' < <(joined_screen_dump) && break
   sleep 0.1
 done
-joined_screen_dump | grep -aq 'DONE0' || { cp "$LOG" /workspace/out/probe-rs-failed.log; echo "FAIL: seq never finished"; exit 1; }
+grep -aq 'DONE0' < <(joined_screen_dump) || { cp "$LOG" /workspace/out/probe-rs-failed.log; echo "FAIL: seq never finished"; exit 1; }
 sleep 2
 
 # (a) 표식 줄을 로그에 덧붙이지 않는다 — QEMU가 같은 파일에 제 offset으로 쓰고 있어

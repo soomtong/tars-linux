@@ -100,7 +100,7 @@ pause() { sleep "$1"; }
 wait_screen() {
   local i
   for i in $(seq 1 150); do
-    grep -a "terminal: screen>" "$LOG" | tail -1 | grep -aqE "$1" && return 0
+    grep -aqE "$1" < <(grep -a "terminal: screen>" "$LOG" | tail -1) && return 0
     sleep 0.1
   done
   echo "screen never showed '$1'" >&2; exit 1

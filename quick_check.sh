@@ -17,7 +17,7 @@
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 
-SHELLCHECK_VERSION=0.11.0
+SHELLCHECK_VERSION=0.12.0
 ZIG_VERSION="$(sed -n 's/^ENV ZIG_VERSION=\([0-9.]*\).*/\1/p' devcontainer/Dockerfile)"
 
 failed=()

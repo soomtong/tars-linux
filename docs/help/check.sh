@@ -33,7 +33,7 @@ for f in "${help_dir}"/*.md; do
       tars-config) list="${cfg_words}" ;;
       tars-service) list="${svc_words}" ;;
     esac
-    if ! printf '%s\n' "${list}" | grep -qxF -- "${word}"; then
+    if ! grep -qxF -- "${word}" <<<"${list}"; then
       echo "${where}: ${name} ${word} is not a ${name} subcommand" >&2
       bad=1
     fi
@@ -50,7 +50,7 @@ for f in "${help_dir}"/*.md; do
     }' "${f}")
   # 2. tars-help 주제.
   while read -r where word; do
-    if ! printf '%s\n' "${topics}" | grep -qxF -- "${word}" || [ ! -f "${help_dir}/${word}.md" ]; then
+    if ! grep -qxF -- "${word}" <<<"${topics}" || [ ! -f "${help_dir}/${word}.md" ]; then
       echo "${where}: tars-help ${word} has no chapter" >&2
       bad=1
     fi
@@ -69,7 +69,7 @@ done
 for t in index ${topics}; do
   f="${help_dir}/${t}.md"
   [ -f "${f}" ] || { echo "${f}: missing (a tars-help topic)" >&2; bad=1; continue; }
-  head -1 "${f}" | grep -q '^# ' || { echo "${f}:1: the first line is not a '# ' title" >&2; bad=1; }
+  grep -q '^# ' < <(head -1 "${f}") || { echo "${f}:1: the first line is not a '# ' title" >&2; bad=1; }
 done
 
 [ "${bad}" = 0 ] || exit 1

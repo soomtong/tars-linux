@@ -410,7 +410,7 @@ ln -sf aplay "$WORKDIR/usr/bin/arecord"
 # 통째로 넣는다(zoneinfo와 같은 판단). init/ 아래는 alsactl init의 규칙이라 지금은
 # 아무도 안 읽지만 같은 트리의 일부다.
 mkdir -p "$WORKDIR/usr/share"
-cp -r "$SYSROOT/usr/share/alsa" "$WORKDIR/usr/share/"
+cp -R "$SYSROOT/usr/share/alsa" "$WORKDIR/usr/share/"
 
 # AU-M3. alsactl init의 규칙 하나를 더한다 — DSP 뒤의 내장 디지털 마이크를 켠다.
 # SOF는 topology의 스위치 컨트롤을 꺼짐(0)으로 올리고(sof/ipc3-topology.c ·
@@ -639,7 +639,7 @@ ln -sf config/vimrc "$WORKDIR/.vimrc"
 # 것은 고장으로 보인다. btop 테마를 뺀 것과 판단이 다른 이유가 그것이다:
 # 저쪽은 안 쓰는 것이고 이쪽은 git init이 매번 쓴다.
 mkdir -p "$WORKDIR/usr/share/git-core"
-cp -r "$SYSROOT/usr/share/git-core/templates" "$WORKDIR/usr/share/git-core/"
+cp -R "$SYSROOT/usr/share/git-core/templates" "$WORKDIR/usr/share/git-core/"
 
 # passwd가 없으면 whoami가 이름 대신 "cannot find name for user ID 0"을
 # 내고, git이 커밋 작성자를 유추하려다 실패한다. 한 줄이면 된다.
@@ -903,7 +903,7 @@ chmod 755 "$WORKDIR/etc/tars/services/sshd"
 
 # /usr/share/fish/*는 fish 패키지가 아니라 fish-common(arch: all)이 준다.
 mkdir -p "$WORKDIR/usr/share/fish"
-cp -r "$SYSROOT/usr/share/fish/functions" "$WORKDIR/usr/share/fish/"
+cp -R "$SYSROOT/usr/share/fish/functions" "$WORKDIR/usr/share/fish/"
 cp "$SYSROOT/usr/share/fish/config.fish" "$WORKDIR/usr/share/fish/"
 cp "$SYSROOT/usr/share/fish/__fish_build_paths.fish" "$WORKDIR/usr/share/fish/"
 
@@ -923,7 +923,7 @@ cp "$SYSROOT/usr/share/fish/__fish_build_paths.fish" "$WORKDIR/usr/share/fish/"
 # sysroot에서 온다(결정 10). 컨테이너 자신의 /usr/share/zoneinfo와 바이트까지
 # 같지만 게스트 파일의 출처를 하나로 유지한다.
 mkdir -p "$WORKDIR/usr/share"
-cp -r "$SYSROOT/usr/share/zoneinfo" "$WORKDIR/usr/share/"
+cp -R "$SYSROOT/usr/share/zoneinfo" "$WORKDIR/usr/share/"
 
 # HI-M1: UTF-8 로케일. terminal이 LANG=C.UTF-8을 넘기므로 그 데이터가
 # 게스트에 있어야 그 말이 참이 된다 — terminfo와 정확히 같은 종류의 항목이다.
@@ -937,7 +937,7 @@ cp -r "$SYSROOT/usr/share/zoneinfo" "$WORKDIR/usr/share/"
 # 404KB이고 그중 368KB가 LC_CTYPE이다. 카테고리 하나만 넣지 않는 이유는
 # `setlocale(LC_ALL, ...)`이 카테고리마다 파일을 찾기 때문이다.
 mkdir -p "$WORKDIR/usr/lib/locale"
-cp -r "$SYSROOT/usr/lib/locale/C.utf8" "$WORKDIR/usr/lib/locale/"
+cp -R "$SYSROOT/usr/lib/locale/C.utf8" "$WORKDIR/usr/lib/locale/"
 
 # PM-M0: 이 기계의 이름표. os-release(5)는 프로그램이 "어느 배포판인가"를 묻는 표준 자리이고,
 # Homebrew의 os.sh가 `source /etc/os-release`로 PRETTY_NAME을 읽어 `brew config`의 OS 줄과
@@ -1092,7 +1092,7 @@ done
 # initrd 안에서도 sysroot와 같은 경로를 유지해야 한다 — 다른 라이브러리처럼
 # /lib/x86_64-linux-gnu로 모으면 zsh가 영영 못 찾는다.
 mkdir -p "$WORKDIR/usr/lib/x86_64-linux-gnu"
-cp -r "$SYSROOT/usr/lib/x86_64-linux-gnu/zsh" "$WORKDIR/usr/lib/x86_64-linux-gnu/"
+cp -R "$SYSROOT/usr/lib/x86_64-linux-gnu/zsh" "$WORKDIR/usr/lib/x86_64-linux-gnu/"
 
 # 38개 중 둘만 sysroot에 없는 라이브러리를 요구한다(2026-08-14 실측):
 # zsh/curses는 libncursesw.so.6, zsh/db/gdbm은 libgdbm.so.6. 둘 다 zmodload로

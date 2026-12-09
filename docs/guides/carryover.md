@@ -14,8 +14,9 @@
       시각이 이미지(`da09643798a9`, 2026-11-22)에 묶였다(TU design 결정 7 · 8). 그래서 그 뒤의 Debian 보안 판이 initrd에도 묶음에도 안 들어간다 —
       chromium 156.0.8078.108 · .129, zstd deb13u1, krb5 deb13u2, 12월의 openssl. Dockerfile의 sources를 `devlayer/snapshot`의 시각으로 바꾸면 이미지 ·
       initrd · 묶음이 한 시각을 쓴다(CI가 새 태그를 굽는다 — 이미지 design `docs/specs/2026-10-31-tars-ghcr-image-design.md`).
-- [ ] shellcheck 0.12.0(호스트 brew)이 새 경고로 `make quick`을 멈춘다 — SC2336(`cp -r`) `kernel/make_initrd.sh` 여섯, SC2337(pipefail 아래 `grep -q`)
-      `docs/help/check.sh` 셋 · `probe/run.sh` 하나. 묶음 base의 shellcheck도 0.12.0이 됐다.
+- [x] shellcheck 0.12.0의 새 경고(2026-12-09 고침): SC2336 `cp -r` → `cp -R` 여섯(initrd 내용 그대로 — 여섯 자리의 경로 · 해시를 전후 대조),
+      SC2337 pipefail 아래 `… | grep -q` → `grep -q … <<<` · `< <(…)` 여섯(`docs/help/check.sh` 셋 · `probe/run.sh` 둘 · `site/capture.sh` 하나).
+      `quick_check.sh` · `checks.yml`의 기준 판도 0.12.0(sha256 `28827970…c754`).
 - [ ] PostgreSQL 19가 나왔다(pgdg, 2026-12) — `libpq5`의 Candidate가 19.0이라 18 줄로 붙잡아 두었다. 19로 갈지는 사용자 결정(데이터 디렉터리가 바뀐다).
 - [x] duckdb 2.0.1은 같은 이름의 자산(`duckdb_cli-linux-amd64.zip`)이 없다 — TU-M2에서 `duckdb-cli-linux-amd64.tar.gz`로 올렸다.
 
