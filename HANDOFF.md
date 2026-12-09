@@ -1,4 +1,4 @@
-# HANDOFF: TU-M2 이미지의 apt를 snapshot에 묶기 · AVX2 판 허용(2026-12-09) — 0.3.0(`v0.3.0` = `f6ccce4`) 다음 판에 실릴 도구와 한 시각
+# HANDOFF: TARS 0.3.1을 냈다(2026-12-09, `v0.3.1` = `ec98763`) — TU-M1 · M2 도구 판올림과 snapshot 한 시각
 
 ## 지금 멈춘 자리 (2026-12-09 TU-M2 — 먼저 읽는다)
 
@@ -11,10 +11,14 @@
 - janet 1.43.1 · duckdb 2.0.1을 실었다. SandyBridge(에어 2011)에서는 서지 않는다 — janet은 로더가 ISA note로 거절, duckdb는 `mulx` SIGILL.
   devtools 체인은 그 둘을 SandyBridge의 답으로 받는다(measurements 119, carryover TU-M2 절).
 - 루트 게이트 36/37(`out/gate-logs/20261209-004949`) → devtools 체인 두 번 더 → PASS.
+- 그 뒤: 사용자 "fix shell check" — shellcheck 0.12의 경고 열둘을 고치고 기준 판을 0.12.0으로(carryover). `make quick` PASS, CI 초록.
+- 그 뒤: 사용자 "it's good time to release Patch version" — 0.3.1을 냈다(기억 `project_release`의 0.3.1 절). `Release 0.3.1`(`ec98763`)에서 루트 게이트
+  37/37 첫 판 → tag → ISO 다섯 · smoke 여섯(full 포함) → `gh release create --latest` → 소개 페이지(gh-pages `d467570`).
+  로컬 full: `out/tars-full.iso`(= `out/tars-0.3.1-full-x86_64.iso`, 2,474,637,312 B) — 사용자가 맥북 에어 2011에 `dd`로 쓸 수 있다.
+  ISO · 노트는 `out/release-0.3.1/`(`out/`은 `make clean` · 게이트가 지운다).
 - 다음에 할 수 있는 것:
-  1. 버전을 낼지(0.3.1 등 — `project_release` 절차). 낼 때 소개 페이지에 TU-M1 · M2.
+  1. 맥북 에어 2011 실기에서 0.3.1 full을 띄워 볼 것 — janet · duckdb가 안 서는 것은 예상이다(carryover TU-M2 절).
   2. PostgreSQL 19로 갈지(사용자 결정).
-- 그 뒤: 사용자 "fix shell check" — shellcheck 0.12의 경고 열둘을 고치고 기준 판을 0.12.0으로(carryover). `make quick` PASS.
 
 ## 그 전 (2026-12-09 TU-M1)
 

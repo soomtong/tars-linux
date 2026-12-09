@@ -1,6 +1,6 @@
 ---
 name: project_release
-description: "공개 버전 TARS 0.3.0(2026-11-22, v0.3.0 = f6ccce4, App Layer, ISO 다섯 — 기본 · web · nonative · fakesteak · gpu, full은 로컬) · 프리릴리스 TARS 0.2.3(2026-11-18, v0.2.3 = 17b3dfa, ISO 넷, 0.3 브랜치로 가기 전의 판) · 공개 버전 TARS 0.2.2(2026-11-14, v0.2.2 = 16a1072, ISO 넷 — 기본 · nonative · fakesteak · gpu 데모) · 0.1.0(2026-10-11, tag v0.1.0 = 0a6d4bc) · 0.1.1(2026-10-24, v0.1.1 = 1f2978f) · 0.1.2(2026-10-30, v0.1.2 = d2f9ef7, 부분 갱신) · 0.1.3(2026-11-01, v0.1.3 = 055228d, 마우스 선택) · 0.1.4(2026-11-05, v0.1.4 = d93a8aa, 설치해 쓰는 기계 · 맥북) · 0.2.0(2026-11-10, v0.2.0 = 3d84d27, 개발 도구 층) · 0.2.1(2026-11-12, v0.2.1 = 4a26f01, 컨테이너) — GitHub release에 x86_64 ISO 셋(기본 판 · barebone · fakesteak 납품 데모)과 SHA256SUMS. 배포 절차(VERSION 커밋 → annotated tag → make iso → QEMU smoke → 해시 → push · gh release create. 내려받아 대조는 정식 버전부터)와 소개 페이지의 releases 배열. tag가 make iso보다 먼저인 이유는 BV의 버전 글자"
+description: "공개 버전 TARS 0.3.1(2026-12-09, v0.3.1 = ec98763, 도구 판올림 TU-M1 · M2, ISO 다섯 · 로컬 full) · 공개 버전 TARS 0.3.0(2026-11-22, v0.3.0 = f6ccce4, App Layer, ISO 다섯 — 기본 · web · nonative · fakesteak · gpu, full은 로컬) · 프리릴리스 TARS 0.2.3(2026-11-18, v0.2.3 = 17b3dfa, ISO 넷, 0.3 브랜치로 가기 전의 판) · 공개 버전 TARS 0.2.2(2026-11-14, v0.2.2 = 16a1072, ISO 넷 — 기본 · nonative · fakesteak · gpu 데모) · 0.1.0(2026-10-11, tag v0.1.0 = 0a6d4bc) · 0.1.1(2026-10-24, v0.1.1 = 1f2978f) · 0.1.2(2026-10-30, v0.1.2 = d2f9ef7, 부분 갱신) · 0.1.3(2026-11-01, v0.1.3 = 055228d, 마우스 선택) · 0.1.4(2026-11-05, v0.1.4 = d93a8aa, 설치해 쓰는 기계 · 맥북) · 0.2.0(2026-11-10, v0.2.0 = 3d84d27, 개발 도구 층) · 0.2.1(2026-11-12, v0.2.1 = 4a26f01, 컨테이너) — GitHub release에 x86_64 ISO 셋(기본 판 · barebone · fakesteak 납품 데모)과 SHA256SUMS. 배포 절차(VERSION 커밋 → annotated tag → make iso → QEMU smoke → 해시 → push · gh release create. 내려받아 대조는 정식 버전부터)와 소개 페이지의 releases 배열. tag가 make iso보다 먼저인 이유는 BV의 버전 글자"
 metadata:
   type: project
 ---
@@ -161,6 +161,21 @@ App Layer(SW · WY · TK · CR)와 `main`의 PT-M0을 담은 판이다. 사용�
 [[project_branch_lines]]), ISO는 다섯(web 판을 처음 냈다 — 셈 1.87 GiB였던 것이 실제 1.83 GiB). 묶음 굽기는 거두기 캐시 덕에 4분 25초.
 smoke 여섯(full 포함) 모두 `TARS 0.3.0` · grid · fish, panic 0. `/boot/layers`는 `bsdtar -tf`로 대조. 기본 판이 2GiB까지 약 138 MiB —
 다음 판에서 묶음이 자라면 먼저 본다. 절차 7(소개 페이지)은 같은 날 `releases`와 SW · PT · WY · TK · CR을 함께 넣었다.
+
+## 0.3.1 (2026-12-09, 공개 — ISO 다섯 · 로컬 full)
+
+| 항목 | 값 |
+|---|---|
+| tag | `v0.3.1` (annotated) → `ec98763` (`Release 0.3.1`). 루트 게이트는 그 커밋에서 37/37 첫 판(`out/gate-logs/20261209-072948`, 39분 17초) |
+| ISO | `tars-0.3.1-x86_64.iso` 2,015,072,256 B(묶음 전부 − server − browser) · `tars-0.3.1-web-x86_64.iso` 1,980,952,576 B(− lang-native) · `tars-0.3.1-nonative-x86_64.iso` 1,671,737,344 B(− lang-native − browser) · `tars-0.3.1-fakesteak-x86_64.iso` 148,568,064 B · `tars-0.3.1-gpu-x86_64.iso` 476,530,688 B |
+| sha256 | `06c203d3…eae516` · `fdccc95a…08b683` · `b777c3ec…0fc5e` · `e0105f03…f60df649` · `cc7094cf…bd713d0` (SHA256SUMS, 다섯) |
+| release | https://github.com/soomtong/tars-linux/releases/tag/v0.3.1 (Latest) |
+| 로컬 | `make iso-full` → `out/tars-full.iso` 2,474,637,312 B(묶음 열다섯), 하드 링크 `out/tars-0.3.1-full-x86_64.iso`, sha256 `9cb4c2c3…dd04d9` |
+
+사용자(2026-12-09): "OK and it's good time to release Patch version". TU-M1 · TU-M2(도구 57줄, 이미지 · initrd · 묶음이 snapshot `20261209T000000Z` 한 시각,
+janet 1.43.1 · duckdb 2.0.1 — AVX2 없는 CPU에서 안 선다)와 shellcheck 0.12 정리를 담은 패치 판이다. 묶음 굽기 306초(캐시), ISO 하나 약 5분(smoke 90초 포함),
+full 446초. smoke 여섯 모두 `TARS 0.3.1` · grid · fish, panic 0. 기본 판이 2GiB까지 약 126 MiB. 노트는 0.3.0 것에 "0.3.0에서 달라진 것"을 앞에 더하고
+요구 사항의 CPU 줄에 janet · duckdb 예외를 적었다(`out/release-0.3.1/NOTES.md`). 절차 7은 같은 날 `releases`와 timeline `Tool Upgrade 2` · 기능 한 줄(gh-pages `d467570`).
 
 ## 0.2.2부터의 배포 모양 (사용자 결정 2026-11-14)
 
