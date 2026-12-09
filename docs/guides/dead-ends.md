@@ -225,6 +225,10 @@
   이름만 4.0.10인 자리에 4.0.9가 실렸다. 체인의 판 글자가 잡았다.
 - noto-cjk 같은 글꼴이 실렸는지를 상자 안 잉크의 수로 보기(CR-M1) — 두부(빈 사각형)도 비슷한 수의 잉크를 낸다(같은 상자에서 글자 2,619 · 두부 2,649).
   잉크의 색 가짓수(안티에일리어스 — 글자 177 · 두부 23)로 가른다(`browser/check.sh`).
+- wasm3를 util에 upstream으로 넣기(2026-12-09, 넣지 않기로 했다) — `wasm3-linux-x64.elf`(정적)는 판마다 `-march`로 빌드돼 cpuid 분기 없이
+  wasm3 자신의 루프가 넓은 명령을 쓴다. v0.9.0은 AVX-512(`%k` 마스크 · `vpcmpltuq` 94개), v0.9.1-beta.1은 x86-64-v3(`vpaddq %ymm` · `bextrl`),
+  v0.5.0은 AVX-512VL(`vpermt2d %ymm` · `vmovdqu32`)이다. 셋 다 에어 2011에서 안 서고 TCG는 못 잡을 수 있다(measurements 103). Debian(trixie)에는
+  패키지가 없다. 남은 길은 소스 빌드(빌드하는 hook의 첫 선례)나 cosmopolitan `.com`(APE)뿐이다 — WebAssembly 런타임은 wasmtime 하나로 둔다.
 
 ## 조사용 Zig 프로그램을 저장소 밖에서 돌리는 법
 
