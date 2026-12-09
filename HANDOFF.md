@@ -6,15 +6,15 @@
   사용자: "continue"(아래 TU-M1의 다음 일 1) → 작업 중 "AVX2를 지원하지 않더라도 빌드 이미지에 추가해주세요. 타겟 시스템 관계 없이 최신 버전 탑재를 허용합니다."
 - 이미지 · initrd · 묶음이 `20261209T000000Z` 한 시각이다. Dockerfile의 `TARS_SNAPSHOT` · InRelease 셋 ↔ `devlayer/snapshot`(`make quick` 9단계).
   시각을 옮기는 차례: 두 곳 → `./devcontainer/image.sh build` → `make initrd` → `make dev-layers`(lessons snapshot 절).
-- 이 Mac의 `tars-devcontainer`는 로컬에서 구운 `5e2ccd33c5b1`이다. ghcr에는 아직 없다 — main에 push하면 CI가 굽고 올린다(push는 사용자에게 묻는다).
+- 이미지 `5e2ccd33c5b1`: 사용자 "push" → main `a14fb98`의 CI(run 48234522237)가 굽고(약 2분) ghcr에 올렸다, host · container 초록.
+  로컬에서 구운 것과 CI의 것이 패키지 333개 판 · amd64 sysroot의 libc · libkrb5 · libssl · libzstd 해시까지 같다 — 시각 고정이 선다.
 - janet 1.43.1 · duckdb 2.0.1을 실었다. SandyBridge(에어 2011)에서는 서지 않는다 — janet은 로더가 ISA note로 거절, duckdb는 `mulx` SIGILL.
   devtools 체인은 그 둘을 SandyBridge의 답으로 받는다(measurements 119, carryover TU-M2 절).
 - 루트 게이트 36/37(`out/gate-logs/20261209-004949`) → devtools 체인 두 번 더 → PASS.
 - 다음에 할 수 있는 것:
-  1. push(main) — CI가 새 이미지 태그를 굽고 ghcr에 올린다. 다른 기계는 그때까지 로컬에서 굽는다(약 11분).
-  2. `make quick`의 shellcheck 0.12 경고 열(carryover).
-  3. 버전을 낼지(0.3.1 등 — `project_release` 절차). 낼 때 소개 페이지에 TU-M1 · M2.
-  4. PostgreSQL 19로 갈지(사용자 결정).
+  1. `make quick`의 shellcheck 0.12 경고 열(carryover).
+  2. 버전을 낼지(0.3.1 등 — `project_release` 절차). 낼 때 소개 페이지에 TU-M1 · M2.
+  3. PostgreSQL 19로 갈지(사용자 결정).
 
 ## 그 전 (2026-12-09 TU-M1)
 

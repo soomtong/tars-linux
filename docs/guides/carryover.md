@@ -25,8 +25,6 @@
       than required`라며 거절한다(devtools 체인 `-cpu SandyBridge`에서 확인). duckdb 2.0.1(x86-64-v3)은 note가 없지만 `--version`부터
       BMI2 `mulx`에서 SIGILL이다(SandyBridge TCG에서 확인). 사용자가 최신 판을 허용했다(TU design 결정 11). 체인은 둘의 거절을 SandyBridge의 답으로 받는다 —
       실기에서 쓰려면 1.42.1 · 1.5.6으로 돌리거나 v3 이상 기계에서 쓴다.
-- [ ] main에 push하면 CI가 새 태그(Dockerfile 해시)를 snapshot에서 굽고 ghcr에 올린다 — 그때까지 다른 기계의 `make container`는 pull에
-      실패하고 로컬에서 굽는다(약 11분).
 
 화면 양보 DY-M0~M2(2026-11-13~14)가 남긴 것. 서브프로젝트는 닫혔다.
 
