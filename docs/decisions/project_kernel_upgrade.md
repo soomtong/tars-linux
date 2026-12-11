@@ -1,6 +1,6 @@
 ---
 name: project_kernel_upgrade
-description: "설치된 디스크의 이미지 슬롯 둘(new · old)과 1GiB ESP, 그 위에서 커널 6.18.42 → 6.18.60(KU-M0~M1, 2026-11-01). 롤백은 사람이 Limine 메뉴에서 한다. 함정 — pipefail 아래 clean | grep -q, 게이트의 clean()이 지난 로그를 지운다"
+description: "설치된 디스크의 이미지 슬롯 둘(new · old)과 1GiB ESP, 그 위에서 커널 6.18.42 → 6.18.60(KU-M0~M1, 2026-11-01) → 6.18.67(KU-M2, 2026-12-11). 롤백은 사람이 Limine 메뉴에서 한다. 함정 — pipefail 아래 clean | grep -q, 게이트의 clean()이 지난 로그를 지운다"
 metadata:
   node_type: memory
   type: project
@@ -22,6 +22,7 @@ design은 `docs/specs/2026-11-01-tars-kernel-upgrade-design.md`, plan은 `docs/p
   `tars.slot=old`를 붙인다(init은 안 읽는다, 사람과 게이트가 `/proc/cmdline`으로 본다).
 - 새 설치의 ESP는 1GiB(`MIN_DISK_BYTES` = 2 GiB + 2 MiB, 모자라면 YES 전 거절). 이미 깔린 256MiB 디스크는 `--wipe`로만 넓어진다.
 - 커널 6.18.60. 다음 longterm(7.4)이 없어 같은 줄기의 최신 패치로 갔다(사용자 결정).
+- 커널 6.18.67(KU-M2, 2026-12-11, 사용자 결정). 7.4가 아직 rc6이라 같은 줄기의 최신 패치. plan `…-ku-m2.md`.
 
 ## 배운 것 — 다시 조사하지 말 것
 
@@ -36,11 +37,16 @@ design은 `docs/specs/2026-11-01-tars-kernel-upgrade-design.md`, plan은 `docs/p
    `MODULE_FIRMWARE`, `drm.zig`가 기대는 DRM 파일. 소스는 컨테이너 안에 푼다(macOS는 대소문자만 다른 커널 파일을 겹친다), 컨테이너엔
    python3가 없어 `scripts/diffconfig` 대신 호스트 `diff`.
 5. 게이트의 `clean()`이 `out/`을 지우므로 `out/gate-logs`에는 마지막 회차만 남는다. 회차 사이 비교가 필요하면 게이트 전에 옮겨 둔다.
-6. `perl -e 'alarm N; exec @ARGV' make run-qemu …`는 make만 끊고 QEMU는 남는다(ppid 1).
+6. `perl -e 'alarm N; exec @ARGV' make run-qemu …`는 make만 끊고 QEMU는 남는다(ppid 1). host QEMU를 직접 띄우고 PID로 끈다(KU-M2).
+7. 개발 컨테이너는 arm64다(Apple silicon). `olddefconfig`에 `ARCH=x86_64 CROSS_COMPILE=x86_64-linux-gnu-`(`build.sh`의 `MAKE_ARGS`)를
+   안 주면 arm64 config가 나온다 — 머리 줄 `Linux/arm64`로 알아본다(KU-M2).
+8. Bluetooth가 켜진 뒤로(BT-M1) 대조할 것이 하나 더 있다 — `drivers/bluetooth/btrtl.c`의 `ic_id_table`과 btintel의 이름 규칙.
+   `btusb.c`의 장치 표는 stable 패치에서도 줄 수 있다(6.18.67에서 Realtek 8761 ID 셋이 빠졌다, 게이트의 `hci_vhci`는 못 본다).
 
 ## 숫자
 
 한 벌 102,362,098바이트(6.18.60, bzImage 8,983,552). 첫 설치 뒤 1GiB ESP의 빈 자리 968,904,704바이트. 루트 게이트 22/22 — M0 10분 26초
-(verify 8237), M1 10분 30초(prebuild 322 + lanes 306초, verify 8214).
+(verify 8237), M1 10분 30초(prebuild 322 + lanes 306초, verify 8214). 6.18.67(KU-M2): 한 벌 144,026,924바이트(bzImage 12,223,488 ·
+initrd 131,803,436), 루트 게이트 37/37 40분 49초(verify 25,145).
 
 관련: [[project_disk_install]] · [[project_kernel_config]] · [[project_release]].

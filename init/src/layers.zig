@@ -234,7 +234,7 @@ pub fn readVersion(dir: []const u8, buf: []u8) ?[]const u8 {
     return buf[0..n];
 }
 
-// ── loop (include/uapi/linux/loop.h, 커널 6.18.60) ─────────────────────
+// ── loop (include/uapi/linux/loop.h, 커널 6.18.67) ─────────────────────
 
 const LOOP_CONFIGURE: u32 = 0x4C0A;
 const LOOP_CTL_GET_FREE: u32 = 0x4C82;

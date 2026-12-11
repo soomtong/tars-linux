@@ -3,14 +3,14 @@ set -euo pipefail
 
 cd "$(dirname "$0")" || exit 1
 
-KERNEL_VERSION="6.18.60"
+KERNEL_VERSION="6.18.67"
 KERNEL_MAJOR="6.x"
 TARBALL="linux-${KERNEL_VERSION}.tar.xz"
 URL="https://cdn.kernel.org/pub/linux/kernel/v${KERNEL_MAJOR}/${TARBALL}"
 SRC_DIR="src/linux-${KERNEL_VERSION}"
 # tarball의 sha256(VS-M0). kernel.org의 v6.x/sha256sums.asc에서 읽는다 — 버전을 올릴 때 함께 고친다.
 # 다른 파일이 조용히 들어오면 게이트가 다른 커널로 부팅한다(vendor_firmware.sh가 고정하는 이유와 같다).
-KERNEL_SHA256="3c2f44ef6acc021a7ad444d9a2e6ec1ef488ff09368793d0004a6080f69d621e"
+KERNEL_SHA256="5101aecb9198c8153f6915b5f5186333b8e5f01b7f19ae465f39c14dc3a0a54c"
 
 if [ ! -d "$SRC_DIR" ]; then
   echo "Downloading ${URL}..."

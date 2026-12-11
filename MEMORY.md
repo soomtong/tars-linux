@@ -105,7 +105,7 @@ init · 설정 · 전원
 - [Shutdown signals](docs/decisions/project_shutdown_signals.md) — 종료 때 무엇이 저장되는지는 누가 먼저 죽는지에 갈린다, TERM 뒤 HUP의 뜻
 - [Shutdown latency](docs/decisions/project_shutdown_latency.md) — PID 1이 SIGTERM 뒤에 SIGHUP도 보낸다(2.9초 → 0.13초, SL, 2026-09-13)
 - [Disk install](docs/decisions/project_disk_install.md) — `tars-install`이 ESP와 설정 파티션을 만들고 디스크로 뜬다(DI, 2026-09-23) · 설치된 부팅의 5초 기다림 · 4Kn · 옛 ISO 서명(DC, 2026-09-26)
-- [Kernel upgrade](docs/decisions/project_kernel_upgrade.md) — 이미지 슬롯 둘 · 1GiB ESP · Limine 메뉴의 old 엔트리, 커널 6.18.60(KU-M0~M1, 2026-11-01)
+- [Kernel upgrade](docs/decisions/project_kernel_upgrade.md) — 이미지 슬롯 둘 · 1GiB ESP · Limine 메뉴의 old 엔트리, 커널 6.18.67(KU-M0~M1 2026-11-01, KU-M2 2026-12-11)
 - [Bluetooth](docs/decisions/project_bluetooth.md) — 커널 BT 스택 + BlueZ · dbus-daemon을 init이 감독, `bluetooth=on`, 키는 `/config/bluetooth`, vhci 게이트(BT-M0~M2, 2026-11-02)
 - [Keyboard Hotplug](docs/decisions/project_keyboard_hotplug.md) — terminal이 키보드를 포인터의 길로 열고 여럿이 상태 하나를 쓴다, 빠지면 `releaseHeld`(KH-M0~M2, 2026-11-02)
 - [Home Partition](docs/decisions/project_home_partition.md) — p3 ext4 `/home`, 설치 때 계정 하나, 화면 셸은 사용자, `/config` 쓰기는 sudo(HP-M0~M2, 2026-11-03)

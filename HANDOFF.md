@@ -1,6 +1,25 @@
-# HANDOFF: TARS 0.3.1을 냈다(2026-12-09, `v0.3.1` = `ec98763`) — TU-M1 · M2 도구 판올림과 snapshot 한 시각
+# HANDOFF: 커널 6.18.60 → 6.18.67(KU-M2, 2026-12-11) — 다음 실기는 i5-10600 · UHD 630 데스크톱
 
-## 지금 멈춘 자리 (2026-12-09 TU-M2 — 먼저 읽는다)
+## 지금 멈춘 자리 (2026-12-11 KU-M2 — 먼저 읽는다)
+
+- 사용자(2026-12-10): 다음 테스트 장비로 Intel Core i5-10600 + UHD Graphics 630 데스크톱(Comet Lake-S, x86-64-v3, AVX-512 없음).
+  - devtools 체인을 `-cpu Skylake-Client`로 한 번 돌렸다(`TP_CPU`를 `IN_CONTAINER`에 `-e`로 덮어씀, 저장소 변경 없음) — PASS, 체인 870초.
+    v3 갈래가 처음 돌았다: `janet ran (77ms)`, duckdb 왕복까지 통과.
+  - 그때 `out/`이 비어 있었다(0.3.1의 full · release 묶음이 사라짐). full을 다시 지었다.
+- 사용자: "리눅스 커널 업그레이드 할 것이 있을까?" → "6.18.67로 진행해 주세요". KU-M2를 닫았다(plan `docs/plans/2026-12-11-tars-kernel-upgrade-ku-m2.md`).
+  `.config` diff는 머리 줄 · KEXEC 메뉴 이동 · 파생 `ARCH_HAS_EXECMEM_ROX` · 지워진 INIC162X. firmware 이름 표는 그대로.
+  루트 게이트 37/37 첫 판 40분 49초(`out/gate-logs/20261210-170906`), 커널 경고 0.
+- 로컬 full: `out/tars-full.iso`(6.18.67, `TARS 0.3.1` 글자 — VERSION은 그대로). 6.18.60 판은
+  `/private/tmp/claude-501/s/796459765782/scratchpad/tars-full-6.18.60.iso`(scratchpad라 재부팅에 사라질 수 있다).
+- 다음에 할 수 있는 것:
+  1. i5-10600 실기에서 full을 띄운다. 볼 것: `dmesg | rg -i 'dmc|i915|framebuffer size'`(DMC `i915/kbl_dmc_ver1_04.bin`이 initrd에
+     없다 — 경고 예상, 데스크톱이라 영향 작음), 유선 NIC가 Intel(e1000e)인지 Realtek(r8169, firmware 없음)인지, 소리(HDA 경로 예상),
+     `janet` · `duckdb`. 결과는 measurements에.
+  2. 0.3.2를 낼지(커널 6.18.67) — 사용자 결정. 내면 `project_release`의 일곱 단계와 소개 페이지.
+  3. 7.4가 longterm이 되면 옮긴다(carryover KU 절).
+  4. PostgreSQL 19로 갈지(사용자 결정).
+
+## 그 전 (2026-12-09 TU-M2 · 0.3.1)
 
 - TU-M2를 닫았다(design `docs/specs/2026-11-14-tars-tool-upgrade-design.md` 결정 9~12, plan `docs/plans/2026-12-09-tars-tool-upgrade-tu-m2.md`).
   사용자: "continue"(아래 TU-M1의 다음 일 1) → 작업 중 "AVX2를 지원하지 않더라도 빌드 이미지에 추가해주세요. 타겟 시스템 관계 없이 최신 버전 탑재를 허용합니다."
