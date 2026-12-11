@@ -36,6 +36,10 @@
       SC2337 pipefail 아래 `… | grep -q` → `grep -q … <<<` · `< <(…)` 여섯(`docs/help/check.sh` 셋 · `probe/run.sh` 둘 · `site/capture.sh` 하나).
       `quick_check.sh` · `checks.yml`의 기준 판도 0.12.0(sha256 `28827970…c754`).
 - [ ] PostgreSQL 19가 나왔다(pgdg, 2026-12) — `libpq5`의 Candidate가 19.0이라 18 줄로 붙잡아 두었다. 19로 갈지는 사용자 결정(데이터 디렉터리가 바뀐다).
+      2026-12-11 결정: 19.1이 나올 때까지 18에 머문다(사용자 "추천에 동의합니다"). 19(2026-11-19)의 이점 — `ON CONFLICT DO SELECT` ·
+      `REPACK (CONCURRENTLY)` · 병렬 autovacuum · FK 검사 가속 — 은 운영 DB 쪽이고, 메이저 이동은 18로 `initdb`한 `/home/.tars/var`를 못 연다
+      (`pg_upgrade` 또는 dump/restore). 옮길 때 볼 기본값: `jit` off · `default_toast_compression` lz4 · `max_locks_per_transaction` 128 ·
+      `io_workers` 삭제 · `standard_conforming_strings` 강제 on. 19.1(정기 minor, 2027-02 예상)이 나오면 TU 다음 milestone으로 plan을 쓴다.
 - [x] duckdb 2.0.1은 같은 이름의 자산(`duckdb_cli-linux-amd64.zip`)이 없다 — TU-M2에서 `duckdb-cli-linux-amd64.tar.gz`로 올렸다.
 
 도구 판올림 TU-M2(2026-12-09)가 남긴 것.

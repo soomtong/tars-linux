@@ -1,70 +1,69 @@
-# HANDOFF: 커널 6.18.67(KU-M2)과 ghostty vt-1.1.0(GU-M1)을 실었다 — 다음은 i5-10600 실기 확인, 그 결과로 0.3.2를 정한다
+# HANDOFF: 커널 6.18.67(KU-M2)과 ghostty vt-1.1.0(GU-M1)을 main에 실었다 — 다음은 i5-10600 실기 확인, 그 결과로 0.3.2를 정한다
 
-## 지금 멈춘 자리 (2026-12-11 GU-M1 — 먼저 읽는다)
-
-- 사용자: "libghostty-vt 1.1 릴리스 … 업그레이드 필요한지" → "vt-1.1.0으로 진행해 주세요". GU-M1을 닫았다(plan
-  `docs/plans/2026-12-11-tars-ghostty-vt-gu-m1.md`). `terminal/vendor_libghostty_vt.sh` 세 줄(태그 `vt-1.1.0` = `58deb5f`, sha256
-  `586c5b87…`), 우리 코드 변경 0. terminal 테스트 97/97, 루트 게이트 37/37 첫 판 40분 2초(`out/gate-logs/20261211-050558`).
-- 게이트에 커널 관측 하나 — devtools 부팅 1의 `GFP_ATOMIC` page allocation failure(nvme 경로, 통과). carryover KU 절에 남겼다.
-- 로컬 full을 다시 지었다: `out/tars-full.iso` 2,474,676,224 B, 커널 6.18.67 + vt-1.1.0, sha256 `011cfe0c…bb32e63`. 이것을 실기에 쓴다.
-  그 전 판 둘은 scratchpad(`tars-full-6.18.60.iso` · `tars-full-6.18.67-vt101.iso`, 재부팅에 사라질 수 있다).
-- 0.3.2를 내면 이 둘(KU-M2 · GU-M1)이 함께 실린다. 소개 페이지도 그때.
-
-## 그 전 (2026-12-11 KU-M2)
+## 지금 멈춘 자리 (2026-12-11 — 먼저 읽는다)
 
 ### 목표
 
 - 다음 실기 Intel Core i5-10600 + UHD Graphics 630 데스크톱(Comet Lake-S, x86-64-v3 · AVX2 · BMI2, AVX-512 없음)에서 TARS를 확인한다.
-- 그 전에 커널을 6.18 longterm의 최신 패치로 올렸다(사용자 "6.18.67로 진행해 주세요"). 릴리스(0.3.2)는 사용자가 "실기 결과 보고 할게요".
+- 그 전에 커널(6.18.67)과 ghostty(vt-1.1.0)를 올렸다. 릴리스 0.3.2는 사용자가 "실기 결과 보고 할게요" — 둘을 함께 싣는다.
 
 ### 브랜치 · git
 
-`main` = `origin/main` = `c5d8ce1`(`Kernel upgrade KU-M2: 6.18.60 to 6.18.67`), 작업 트리 깨끗. CI run 48683545797 host · container
-초록(9분 40초, CI는 커널을 빌드하지 않는다).
+`main` = `origin/main` = `9797b2e`(`Ghostty VT upgrade GU-M1: vt-1.1.0`), 작업 트리 깨끗. 오늘의 커밋 셋:
+`c5d8ce1` KU-M2(CI run 48683545797 초록) → `5695e40` handoff · 라즈베리파이 carryover → `9797b2e` GU-M1(CI run 48725821121 초록,
+8분). CI는 커널을 빌드하지 않는다 — 커널은 로컬 루트 게이트가 본다.
 
 ### 끝난 것
 
-- [x] devtools 체인을 `-cpu Skylake-Client`로(2026-12-10, 저장소 변경 없음) — PASS, 체인 870초. 체인의 x86-64-v3 갈래가 처음 돌았다:
+- [x] devtools 체인을 `-cpu Skylake-Client`로(2026-12-10, 저장소 변경 없음) — PASS, 체인 870초. x86-64-v3 갈래가 처음 돌았다:
       `B2: as tars, janet ran (77ms)`, duckdb 왕복 통과. 돌린 법: `make check CHAIN=devtools IN_CONTAINER='docker run --rm --sysctl
       net.ipv4.ip_local_reserved_ports=45455-45599 -e TP_CPU=Skylake-Client -v "$(CURDIR)":/workspace -w /workspace tars-devcontainer bash -c'`
       (`make check`은 `TP_CPU`를 컨테이너에 넘기지 않는다).
-- [x] KU-M2 — plan `docs/plans/2026-12-11-tars-kernel-upgrade-ku-m2.md`(확정 1~10 · 결과 1~5). `.config` diff는 머리 줄 · KEXEC 메뉴 이동 ·
-      파생 `ARCH_HAS_EXECMEM_ROX` · 지워진 INIC162X. iwlwifi API_MAX · `MODULE_FIRMWARE` · btrtl 이름 표 · DRM clip 경로 그대로.
-      한 벌 144,026,924 B(+33,519). 루트 게이트 37/37 첫 판 40분 49초(`out/gate-logs/20261210-170906`), 커널 경고 0.
-- [x] 닫기: design `Status:` · `completed.md` 행 · 기억 `project_kernel_upgrade`(배운 것 7 · 8) · `MEMORY.md` · commit · push · CI.
-- [x] 로컬 full 다시 지음(뒤에 GU-M1로 한 번 더 — 위 절): 그때 `out/tars-full.iso` 2,474,670,080 B, 커널 6.18.67, sha256 `1a2a41ac…f534ee47`. 화면 글자는 `TARS 0.3.1`
-      (VERSION 그대로). 6.18.60 판은 `/private/tmp/claude-501/s/796459765782/scratchpad/tars-full-6.18.60.iso`(재부팅에 사라질 수 있다).
+- [x] KU-M2 커널 6.18.60 → 6.18.67 — plan `docs/plans/2026-12-11-tars-kernel-upgrade-ku-m2.md`. `.config` diff는 머리 줄 · KEXEC 메뉴 이동 ·
+      파생 `ARCH_HAS_EXECMEM_ROX` · 지워진 INIC162X. firmware 이름 표 · DRM clip 경로 그대로. 한 벌 144,026,924 B(+33,519).
+      루트 게이트 37/37 첫 판 40분 49초, 커널 경고 0.
+- [x] 라즈베리파이 검토 — 착수 안 함(사용자 "아직 먼 이야기"). 결론과 숫자는 `docs/guides/carryover.md` 맨 위 절.
+- [x] GU-M1 ghostty vt-1.0.1 → vt-1.1.0 — plan `docs/plans/2026-12-11-tars-ghostty-vt-gu-m1.md`. `terminal/vendor_libghostty_vt.sh` 세 줄
+      (`58deb5f`, sha256 `586c5b87…`), 우리 코드 변경 0. terminal 테스트 97/97, 게스트 `terminal` 17,629,952 B, 루트 게이트 37/37 첫 판
+      40분 2초(`out/gate-logs/20261211-050558`). 걱정한 둘(트리플 클릭 `len=19` · clear 뒤 scrollback)은 판정이 그대로였다.
+- [x] 로컬 full: `out/tars-full.iso` 2,474,676,224 B, 커널 6.18.67 + vt-1.1.0, sha256 `011cfe0c…bb32e63`, 화면 글자 `TARS 0.3.1`(VERSION 그대로).
+      이것을 실기에 쓴다. 앞선 판 둘(`tars-full-6.18.60.iso` · `tars-full-6.18.67-vt101.iso`)은
+      `/private/tmp/claude-501/s/796459765782/scratchpad/`(재부팅에 사라질 수 있다).
 
 ### 막혔던 것 · 하지 말 것
 
 - 컨테이너(arm64)에서 `olddefconfig`를 `ARCH` 없이 돌리면 arm64 config가 나온다 — `ARCH=x86_64 CROSS_COMPILE=x86_64-linux-gnu-`.
-- 컨테이너에는 `rg`가 없다(grep을 쓴다). 호스트의 `rg -o -h`의 `-h`는 help다 — `--no-filename`.
+- 컨테이너에는 `rg`가 없다(grep을 쓴다). 호스트의 `rg -o -h`의 `-h`는 help다 — `--no-filename`. 호스트 `du`는 `dua` 별칭이다.
 - `out/`은 `make clean` · 루트 게이트가 통째로 지운다. 0.3.1의 full · release 묶음이 그렇게 사라졌다. 남길 ISO는 게이트 전에 옮긴다.
-- 커널 버전과 i915 DMC firmware를 한데 묶지 않는다 — DMC는 firmware 목록의 일이고 실기 경고를 본 뒤 정한다(KU-M2 하지 않는 것 2).
+- ghostty annotated 태그는 `gh api …/git/ref/tags/<t>`가 태그 객체를 준다 — `…/git/tags/<객체>`로 한 번 더 풀어 커밋 SHA를 얻는다.
+  GitHub compare API는 파일이 많으면 뒤쪽 줄 수를 0으로 준다 — 줄 수는 tarball을 풀어 `diff`로 센다.
+- 커널 판과 i915 DMC firmware를 한데 묶지 않는다 — DMC는 firmware 목록의 일이고 실기 경고를 본 뒤 정한다.
 
 ### 남은 것
 
 - [ ] i5-10600 실기에서 `out/tars-full.iso`를 띄운다(사용자). 볼 것:
       `dmesg | rg -i 'dmc|i915|framebuffer size'` — DMC `i915/kbl_dmc_ver1_04.bin`이 initrd에 없어 경고 예상(데스크톱이라 영향 작음),
-      `framebuffer size`가 보이면 6.18.67 simpledrm의 새 검사(plan 확정 6). 유선 NIC가 Intel(e1000e)인지 Realtek(r8169, firmware 없음)인지,
-      소리(HDA 경로 예상), `janet -v` · `duckdb --version`. 결과는 `docs/guides/measurements.md`에 다음 번호로.
+      `framebuffer size`가 보이면 6.18.67 simpledrm의 새 검사(KU-M2 plan 확정 6). 유선 NIC가 Intel(e1000e)인지 Realtek(r8169,
+      firmware 없음)인지, 소리(HDA 경로 예상), `janet -v` · `duckdb --version`. 결과는 `docs/guides/measurements.md`에 다음 번호로.
 - [ ] DMC 경고가 실제로 나오면 `kernel/guest_firmware.sh`에 i915 DMC를 더할지 carryover에 올린다.
-- [ ] 0.3.2(커널 6.18.67) — 실기 결과 뒤 사용자 결정. 내면 `docs/decisions/project_release.md`의 일곱 단계와 소개 페이지.
-- [ ] 7.4가 longterm이 되면 옮긴다(`docs/guides/carryover.md` KU 절, 12-11 현재 7.4-rc6).
-- [ ] PostgreSQL 19로 갈지(사용자 결정).
+- [ ] 0.3.2(커널 6.18.67 + vt-1.1.0) — 실기 결과 뒤 사용자 결정. 내면 `docs/decisions/project_release.md`의 일곱 단계와 소개 페이지.
+- [ ] 관측: GU-M1 게이트의 devtools 부팅 1에 `GFP_ATOMIC` page allocation failure 한 번(nvme 경로, 통과) — carryover KU 절. 다시 나오면
+      6.18.60 · 6.18.67의 `drivers/nvme/host/pci.c`를 대조한다.
+- [ ] 7.4가 longterm이 되면 옮긴다(carryover KU 절, 12-11 현재 7.4-rc6).
+- [x] PostgreSQL 19 — 19.1까지 18에 머문다(2026-12-11 사용자 결정, carryover TU-M2 절).
 
 ### 핵심 파일
 
 - `kernel/build.sh:6-13` — `KERNEL_VERSION` · `KERNEL_SHA256`. `:61` `MAKE_ARGS`(olddefconfig에도 같은 인자).
-- `kernel/.config` — olddefconfig의 고정점으로 커밋한다.
 - `kernel/guest_firmware.sh:50-60` — firmware 목록을 커널 판에 대조한 기록. i915 DMC를 더한다면 이 배열.
+- `terminal/vendor_libghostty_vt.sh:6-14` — ghostty 판(`GHOSTTY_SHA` · `GHOSTTY_SHA256`). 경계는 `terminal/src/vt.zig`.
 - `devtools/check.sh:91` — `TP_CPU` 기본 SandyBridge. v3 갈래는 `:357-360`(janet) · `:569-574`(duckdb).
-- `docs/decisions/project_kernel_upgrade.md` — 커널 판올림 때 읽을 자리(배운 것 4 · 7 · 8).
+- `docs/decisions/project_kernel_upgrade.md` · `project_zig_upgrade.md` — 커널 · ghostty 판올림 때 읽을 자리.
 
 ### 다음 세션은
 
 사용자가 실기 결과를 가져오면 measurements에 적고, DMC 경고 여부로 carryover를 정한 뒤 0.3.2를 물어본다. 결과 없이 시작하면
-남은 것의 넷째 · 다섯째 가운데 사용자에게 고르게 한다.
+커널 7.4가 longterm이 됐는지 확인한다(PostgreSQL 19는 19.1까지 보류).
 
 ## 그 전 (2026-12-09 TU-M2 · 0.3.1)
 
