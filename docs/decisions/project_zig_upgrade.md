@@ -1,6 +1,6 @@
 ---
 name: project_zig_upgrade
-description: "Zig 0.17 이상만 쓴다 — `**` 배열 반복 대신 @splat(사용자 2026-11-08). Zig 0.16 → 0.17 전환(ZU, 2026-10-03 ~ 10-24)에서 남은 것. ghostty를 따라가며 SHA로 고정한다 · 두 버전에서 다 컴파일되는 고침은 미리 한다 · 컨테이너 컴파일러가 거부하지 않는 문법은 다시 들어온다 · 0.17이 없앤 std 선언과 대체 · std 안에서 waitpid(*i32)와 W.*(u32)가 어긋난다 · zig fmt는 고침과 따로 commit · 지금 판은 0.17.1 + ghostty vt-1.0.1(GU, 2026-11-12)"
+description: "Zig 0.17 이상만 쓴다 — `**` 배열 반복 대신 @splat(사용자 2026-11-08). Zig 0.16 → 0.17 전환(ZU, 2026-10-03 ~ 10-24)에서 남은 것. ghostty를 따라가며 SHA로 고정한다 · 두 버전에서 다 컴파일되는 고침은 미리 한다 · 컨테이너 컴파일러가 거부하지 않는 문법은 다시 들어온다 · 0.17이 없앤 std 선언과 대체 · std 안에서 waitpid(*i32)와 W.*(u32)가 어긋난다 · zig fmt는 고침과 따로 commit · 지금 판은 0.17.1 + ghostty vt-1.1.0(GU-M1, 2026-12-11)"
 metadata:
   node_type: memory
   type: project
@@ -84,8 +84,16 @@ Dockerfile의 `ENV ZIG_VERSION`이 정본이고 `quick_check.sh` · `checks.yml`
 
 ## ghostty vt-1.0.1 (GU-M0, 2026-11-12)
 
-지금 판은 ghostty 태그 `vt-1.0.1`(`108cacb`)이다. Zig는 그대로 0.17.1. 우리 코드는 한 줄도 안 바뀌었다 — `GHOSTTY_SHA` · `GHOSTTY_SHA256`
+그때 판은 ghostty 태그 `vt-1.0.1`(`108cacb`)이었다. Zig는 그대로 0.17.1. 우리 코드는 한 줄도 안 바뀌었다 — `GHOSTTY_SHA` · `GHOSTTY_SHA256`
 두 줄과 주석. 1.0.1이 더한 glibc mem 함수 돌리기는 Zig 모듈로는 안 온다 — [[project_ghostty_glibc_mem]].
+
+## ghostty vt-1.1.0 (GU-M1, 2026-12-11)
+
+지금 판은 ghostty 태그 `vt-1.1.0`(annotated, 커밋 `58deb5f`)이다. Zig는 그대로 0.17.1(`minimum_zig_version` 0.17.0 그대로). 우리 코드는
+또 한 줄도 안 바뀌었다 — 경계 `terminal/src/vt.zig`가 쓰는 `pub` 선언은 더하기뿐이었다. 새로 안 것: annotated 태그는
+`git/ref/tags/<t>`가 태그 객체를 주므로 `git/tags/<객체>`로 한 번 더 풀어야 커밋 SHA가 나온다. GitHub compare API는 파일이 많으면
+뒤쪽 파일의 줄 수를 0으로 준다 — 줄 수는 tarball을 풀어 `diff`로 센다. 저장소를 건드리기 전에 scratchpad 사본(`terminal` + `shared`,
+`ghostty-src`만 새 판)으로 `zig build test`와 게스트 `zig build`를 돌려 보면 판단이 끝난다.
 
 ## 호스트 0.17로 미리 잴 수 있는 것과 없는 것
 

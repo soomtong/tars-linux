@@ -253,6 +253,10 @@ BT(2026-11-02)가 남긴 것.
 
 KU(2026-11-01)가 남긴 것.
 
+- [ ] 관측(2026-12-11, GU-M1 루트 게이트 — 커널 6.18.67로 돈 둘째 회차): devtools 부팅 1의 설치 복사 중 `page allocation failure:
+      order:0, mode:0x820(GFP_ATOMIC)` 한 번, 경로 `ext4_writepages → nvme_prep_rq → dma_pool_alloc`, DMA32 free 1,628kB < min 9,516kB(2GiB
+      게스트의 page cache). blk-mq가 다시 보내 체인은 통과. 6.18.60 회차에는 기록이 없다 — 다시 나오면 6.18.60과 6.18.67의
+      `drivers/nvme/host/pci.c`(PRP · `dma_pool` 할당)를 대조하고, 같은 판에서 되풀이되는지 devtools 체인을 몇 번 돌려 본다.
 - [ ] 7.4가 longterm으로 지정되면(12월 중순 예상, kernel.org `releases.json`의 `moniker`) 6.18에서 옮긴다. 메이저가 바뀌어
       `KERNEL_MAJOR`가 `7.x`이고 config diff가 크다. KU-M1 plan 확정 1~7을 같은 방법으로 다시 본다(`project_kernel_upgrade.md`
       배운 것 4) — 툴체인 최소 버전도 더한다.

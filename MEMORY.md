@@ -70,7 +70,7 @@
 - [Odin](docs/decisions/project_odin.md) — lang-native에 그대로, 링크는 런처가 ODIN_CLANG_PATH=gcc로 · raylib .so NEEDED 예외 · rust 1.100.0 · make iso-full(OD-M0, 2026-11-14)
 - [Tool upgrade](docs/decisions/project_tool_upgrade.md) — 도구 판올림 · AVX2는 세어 남기되 막지 않는다(사용자, TU-M2) · 이미지 · initrd · 묶음이 snapshot 한 시각 · 기다리는 글자 찾는 셋(TU-M0 2026-11-14, TU-M1 · M2 2026-12-09)
 - [Build Version](docs/decisions/project_build_version.md) — `VERSION` + git 꼬리표가 `tars-config version`과 부팅 첫 줄에(BV-M0, 2026-10-20)
-- [Zig upgrade](docs/decisions/project_zig_upgrade.md) — Zig 0.17 이상, `**` 대신 `@splat` · ghostty를 따라 SHA로 고정, 없어진 std 선언과 대체 표(ZU, 2026-10-24) · 지금 0.17.1 + ghostty vt-1.0.1(GU, 2026-11-12)
+- [Zig upgrade](docs/decisions/project_zig_upgrade.md) — Zig 0.17 이상, `**` 대신 `@splat` · ghostty를 따라 SHA로 고정, 없어진 std 선언과 대체 표(ZU, 2026-10-24) · 지금 0.17.1 + ghostty vt-1.1.0(GU-M1, 2026-12-11)
 - [Lessons Split](docs/decisions/project_lessons_split.md) — lessons.md를 허브와 measurements · dead-ends · carryover · key-files로(LS-M0, 2026-10-26)
 
 게이트

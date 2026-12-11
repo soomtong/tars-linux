@@ -3,15 +3,15 @@ set -euo pipefail
 
 cd "$(dirname "$0")" || exit 1
 
-# 태그 vt-1.0.1(libghostty-vt 1.0.1, GU-M0). 태그는 옮겨질 수 있어 SHA로 받는다(GV design 결정 2).
-GHOSTTY_SHA="108cacb17ed8990840cd14abfce43d8ed8503ca1"
+# 태그 vt-1.1.0(libghostty-vt 1.1.0, GU-M1). 태그는 옮겨질 수 있어 SHA로 받는다(GV design 결정 2).
+GHOSTTY_SHA="58deb5fb92503433c9da25047f9e7932b0ef1a2c"
 SRC_DIR="ghostty-src"
 URL="https://github.com/ghostty-org/ghostty/archive/${GHOSTTY_SHA}.tar.gz"
 # tarball의 sha256(VS-M0). GitHub archive에는 공식 해시가 없다 — 두 번 받아 같은 값이고, 푼 것이
 # 그때까지 게이트가 쓰던 트리와 diff 0줄이었다(VS design 확인 2 · 3). FAILED가 나면 재실행으로
 # 안 풀린다 — 새 tarball을 풀어 지난 트리와 diff -rq를 보고 같은 커밋이면 이 값을 고친다.
 # 커밋(GHOSTTY_SHA)을 올릴 때도 함께 고친다.
-GHOSTTY_SHA256="2c276d3e62cb15fb38f0d7f621f199029d1d4df86538096c6bec2a107cad7159"
+GHOSTTY_SHA256="586c5b87bff4e93322cb84e98f4144cd8c2832ced068234d7e032a53b3499cad"
 
 if [ ! -d "$SRC_DIR" ]; then
   echo "Downloading ${URL}..."

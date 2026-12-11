@@ -1,6 +1,16 @@
-# HANDOFF: 커널 6.18.67(KU-M2)을 push까지 마쳤다 — 다음은 i5-10600 실기 확인, 그 결과로 0.3.2를 정한다
+# HANDOFF: 커널 6.18.67(KU-M2)과 ghostty vt-1.1.0(GU-M1)을 실었다 — 다음은 i5-10600 실기 확인, 그 결과로 0.3.2를 정한다
 
-## 지금 멈춘 자리 (2026-12-11 KU-M2 — 먼저 읽는다)
+## 지금 멈춘 자리 (2026-12-11 GU-M1 — 먼저 읽는다)
+
+- 사용자: "libghostty-vt 1.1 릴리스 … 업그레이드 필요한지" → "vt-1.1.0으로 진행해 주세요". GU-M1을 닫았다(plan
+  `docs/plans/2026-12-11-tars-ghostty-vt-gu-m1.md`). `terminal/vendor_libghostty_vt.sh` 세 줄(태그 `vt-1.1.0` = `58deb5f`, sha256
+  `586c5b87…`), 우리 코드 변경 0. terminal 테스트 97/97, 루트 게이트 37/37 첫 판 40분 2초(`out/gate-logs/20261211-050558`).
+- 게이트에 커널 관측 하나 — devtools 부팅 1의 `GFP_ATOMIC` page allocation failure(nvme 경로, 통과). carryover KU 절에 남겼다.
+- 로컬 full을 다시 지었다: `out/tars-full.iso` 2,474,676,224 B, 커널 6.18.67 + vt-1.1.0, sha256 `011cfe0c…bb32e63`. 이것을 실기에 쓴다.
+  그 전 판 둘은 scratchpad(`tars-full-6.18.60.iso` · `tars-full-6.18.67-vt101.iso`, 재부팅에 사라질 수 있다).
+- 0.3.2를 내면 이 둘(KU-M2 · GU-M1)이 함께 실린다. 소개 페이지도 그때.
+
+## 그 전 (2026-12-11 KU-M2)
 
 ### 목표
 
@@ -22,7 +32,7 @@
       파생 `ARCH_HAS_EXECMEM_ROX` · 지워진 INIC162X. iwlwifi API_MAX · `MODULE_FIRMWARE` · btrtl 이름 표 · DRM clip 경로 그대로.
       한 벌 144,026,924 B(+33,519). 루트 게이트 37/37 첫 판 40분 49초(`out/gate-logs/20261210-170906`), 커널 경고 0.
 - [x] 닫기: design `Status:` · `completed.md` 행 · 기억 `project_kernel_upgrade`(배운 것 7 · 8) · `MEMORY.md` · commit · push · CI.
-- [x] 로컬 full 다시 지음: `out/tars-full.iso` 2,474,670,080 B, 커널 6.18.67, sha256 `1a2a41ac…f534ee47`. 화면 글자는 `TARS 0.3.1`
+- [x] 로컬 full 다시 지음(뒤에 GU-M1로 한 번 더 — 위 절): 그때 `out/tars-full.iso` 2,474,670,080 B, 커널 6.18.67, sha256 `1a2a41ac…f534ee47`. 화면 글자는 `TARS 0.3.1`
       (VERSION 그대로). 6.18.60 판은 `/private/tmp/claude-501/s/796459765782/scratchpad/tars-full-6.18.60.iso`(재부팅에 사라질 수 있다).
 
 ### 막혔던 것 · 하지 말 것
