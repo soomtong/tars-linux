@@ -3,6 +3,24 @@
 `docs/guides/lessons.md`(허브)에서 2026-10-26에 떼어 냈다(LS-M0). 규칙 — 줄 번호를 적지 않는다, 낡은 항목은 고치거나
 지운다, 서브프로젝트 하나에만 해당하는 것은 그 design에 — 은 허브의 것을 따른다.
 
+라즈베리파이 검토(2026-12-11, 사용자 "라즈베리파이 1에서 최신 5까지" → "아직 먼 이야기"). 착수하지 않았다 — 열 때 다시 조사하지 않도록 남긴다.
+
+- [ ] 대상은 aarch64 하나로 한다(Pi 2 v1.2 · 3 · 3B+ · Zero 2 W · 4 · 400 · 5). 이유는 ISA가 셋으로 갈리기 때문이다.
+      ARMv6(Pi 1 · Zero · Zero W)는 Debian trixie armhf가 ARMv7 + VFPv3 이상만 받고 armel은 trixie에서 업그레이드 전용이라 새 바탕이
+      없다. RAM 256~512MB에 initrd(6.18.67에서 131,803,436 B)를 펼치는 지금 구조도 안 들어간다. ARMv7(Pi 2 v1.1)은 32비트 유저랜드를
+      한 벌 더 들이는 값에 비해 얻는 것이 적다(bun 등은 32비트 ARM 판이 없다).
+- [ ] x86_64 전제의 크기(2026-12-11, docs · HANDOFF 밖 파일 수): `x86_64` 75 · `qemu-system-x86_64` 44 · `bzImage` 42 · `limine` 20 ·
+      `amd64` 18 · `.iso` 15 · OVMF 12. 부팅은 Limine/ISO 대신 SD의 FAT + VideoCore firmware(`config.txt` · 기기별 DTB)라 설치 ·
+      갱신(KU의 new · old 슬롯)을 다시 짠다. Pi 4 · 5의 `tryboot` A/B가 Limine에 없던 자동 롤백의 재료일 수 있다 — 기억이라 실측이 먼저.
+- [ ] 쉬운 자리: Zig 크로스, 화면의 simpledrm 경로(Pi firmware가 simple-framebuffer를 준다), 개발 Mac과 컨테이너가 이미 arm64라
+      aarch64 빌드는 네이티브, Debian arm64는 패키지가 거의 다 있다. 어려운 자리: 묶음 전부를 aarch64로 다시 거두기, 무선 · BT가
+      SDIO `brcmfmac` · UART BT(지금 firmware 목록 밖), 게이트(QEMU `raspi3b` · `raspi4b`는 주변장치가 빈약하고 Pi 5 머신은 없다 —
+      바탕은 `-M virt` aarch64, Pi 고유의 부팅 · 장치는 실기).
+- [ ] Pi 5의 커널: 메인라인은 6.12에 BCM2712 첫 지원, 6.17에 RP1(유선 · USB가 딸린 남쪽 칩). 2026년 중반에도 IOMMU 등이 리뷰 중이었다.
+      6.18에서 유선 · USB가 다 서는지는 확인하지 않았다 — 메인라인과 raspberrypi/linux(downstream) 가운데 먼저 고른다.
+- [ ] 열 때의 순서 안: QEMU `virt`에서 커널 · init · terminal → Pi 4 실기의 SD 부팅 → Pi 3 · Pi 5 → 묶음. 아키텍처가 둘이면 빌드 ·
+      묶음 · 게이트가 두 벌이다(App Layer처럼 서브프로젝트 여럿).
+
 
 도구 판올림 TU-M0(2026-11-14)이 남긴 것.
 

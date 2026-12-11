@@ -1,23 +1,60 @@
-# HANDOFF: 커널 6.18.60 → 6.18.67(KU-M2, 2026-12-11) — 다음 실기는 i5-10600 · UHD 630 데스크톱
+# HANDOFF: 커널 6.18.67(KU-M2)을 push까지 마쳤다 — 다음은 i5-10600 실기 확인, 그 결과로 0.3.2를 정한다
 
 ## 지금 멈춘 자리 (2026-12-11 KU-M2 — 먼저 읽는다)
 
-- 사용자(2026-12-10): 다음 테스트 장비로 Intel Core i5-10600 + UHD Graphics 630 데스크톱(Comet Lake-S, x86-64-v3, AVX-512 없음).
-  - devtools 체인을 `-cpu Skylake-Client`로 한 번 돌렸다(`TP_CPU`를 `IN_CONTAINER`에 `-e`로 덮어씀, 저장소 변경 없음) — PASS, 체인 870초.
-    v3 갈래가 처음 돌았다: `janet ran (77ms)`, duckdb 왕복까지 통과.
-  - 그때 `out/`이 비어 있었다(0.3.1의 full · release 묶음이 사라짐). full을 다시 지었다.
-- 사용자: "리눅스 커널 업그레이드 할 것이 있을까?" → "6.18.67로 진행해 주세요". KU-M2를 닫았다(plan `docs/plans/2026-12-11-tars-kernel-upgrade-ku-m2.md`).
-  `.config` diff는 머리 줄 · KEXEC 메뉴 이동 · 파생 `ARCH_HAS_EXECMEM_ROX` · 지워진 INIC162X. firmware 이름 표는 그대로.
-  루트 게이트 37/37 첫 판 40분 49초(`out/gate-logs/20261210-170906`), 커널 경고 0.
-- 로컬 full: `out/tars-full.iso`(6.18.67, `TARS 0.3.1` 글자 — VERSION은 그대로). 6.18.60 판은
-  `/private/tmp/claude-501/s/796459765782/scratchpad/tars-full-6.18.60.iso`(scratchpad라 재부팅에 사라질 수 있다).
-- 다음에 할 수 있는 것:
-  1. i5-10600 실기에서 full을 띄운다. 볼 것: `dmesg | rg -i 'dmc|i915|framebuffer size'`(DMC `i915/kbl_dmc_ver1_04.bin`이 initrd에
-     없다 — 경고 예상, 데스크톱이라 영향 작음), 유선 NIC가 Intel(e1000e)인지 Realtek(r8169, firmware 없음)인지, 소리(HDA 경로 예상),
-     `janet` · `duckdb`. 결과는 measurements에.
-  2. 0.3.2를 낼지(커널 6.18.67) — 사용자 결정. 내면 `project_release`의 일곱 단계와 소개 페이지.
-  3. 7.4가 longterm이 되면 옮긴다(carryover KU 절).
-  4. PostgreSQL 19로 갈지(사용자 결정).
+### 목표
+
+- 다음 실기 Intel Core i5-10600 + UHD Graphics 630 데스크톱(Comet Lake-S, x86-64-v3 · AVX2 · BMI2, AVX-512 없음)에서 TARS를 확인한다.
+- 그 전에 커널을 6.18 longterm의 최신 패치로 올렸다(사용자 "6.18.67로 진행해 주세요"). 릴리스(0.3.2)는 사용자가 "실기 결과 보고 할게요".
+
+### 브랜치 · git
+
+`main` = `origin/main` = `c5d8ce1`(`Kernel upgrade KU-M2: 6.18.60 to 6.18.67`), 작업 트리 깨끗. CI run 48683545797 host · container
+초록(9분 40초, CI는 커널을 빌드하지 않는다).
+
+### 끝난 것
+
+- [x] devtools 체인을 `-cpu Skylake-Client`로(2026-12-10, 저장소 변경 없음) — PASS, 체인 870초. 체인의 x86-64-v3 갈래가 처음 돌았다:
+      `B2: as tars, janet ran (77ms)`, duckdb 왕복 통과. 돌린 법: `make check CHAIN=devtools IN_CONTAINER='docker run --rm --sysctl
+      net.ipv4.ip_local_reserved_ports=45455-45599 -e TP_CPU=Skylake-Client -v "$(CURDIR)":/workspace -w /workspace tars-devcontainer bash -c'`
+      (`make check`은 `TP_CPU`를 컨테이너에 넘기지 않는다).
+- [x] KU-M2 — plan `docs/plans/2026-12-11-tars-kernel-upgrade-ku-m2.md`(확정 1~10 · 결과 1~5). `.config` diff는 머리 줄 · KEXEC 메뉴 이동 ·
+      파생 `ARCH_HAS_EXECMEM_ROX` · 지워진 INIC162X. iwlwifi API_MAX · `MODULE_FIRMWARE` · btrtl 이름 표 · DRM clip 경로 그대로.
+      한 벌 144,026,924 B(+33,519). 루트 게이트 37/37 첫 판 40분 49초(`out/gate-logs/20261210-170906`), 커널 경고 0.
+- [x] 닫기: design `Status:` · `completed.md` 행 · 기억 `project_kernel_upgrade`(배운 것 7 · 8) · `MEMORY.md` · commit · push · CI.
+- [x] 로컬 full 다시 지음: `out/tars-full.iso` 2,474,670,080 B, 커널 6.18.67, sha256 `1a2a41ac…f534ee47`. 화면 글자는 `TARS 0.3.1`
+      (VERSION 그대로). 6.18.60 판은 `/private/tmp/claude-501/s/796459765782/scratchpad/tars-full-6.18.60.iso`(재부팅에 사라질 수 있다).
+
+### 막혔던 것 · 하지 말 것
+
+- 컨테이너(arm64)에서 `olddefconfig`를 `ARCH` 없이 돌리면 arm64 config가 나온다 — `ARCH=x86_64 CROSS_COMPILE=x86_64-linux-gnu-`.
+- 컨테이너에는 `rg`가 없다(grep을 쓴다). 호스트의 `rg -o -h`의 `-h`는 help다 — `--no-filename`.
+- `out/`은 `make clean` · 루트 게이트가 통째로 지운다. 0.3.1의 full · release 묶음이 그렇게 사라졌다. 남길 ISO는 게이트 전에 옮긴다.
+- 커널 버전과 i915 DMC firmware를 한데 묶지 않는다 — DMC는 firmware 목록의 일이고 실기 경고를 본 뒤 정한다(KU-M2 하지 않는 것 2).
+
+### 남은 것
+
+- [ ] i5-10600 실기에서 `out/tars-full.iso`를 띄운다(사용자). 볼 것:
+      `dmesg | rg -i 'dmc|i915|framebuffer size'` — DMC `i915/kbl_dmc_ver1_04.bin`이 initrd에 없어 경고 예상(데스크톱이라 영향 작음),
+      `framebuffer size`가 보이면 6.18.67 simpledrm의 새 검사(plan 확정 6). 유선 NIC가 Intel(e1000e)인지 Realtek(r8169, firmware 없음)인지,
+      소리(HDA 경로 예상), `janet -v` · `duckdb --version`. 결과는 `docs/guides/measurements.md`에 다음 번호로.
+- [ ] DMC 경고가 실제로 나오면 `kernel/guest_firmware.sh`에 i915 DMC를 더할지 carryover에 올린다.
+- [ ] 0.3.2(커널 6.18.67) — 실기 결과 뒤 사용자 결정. 내면 `docs/decisions/project_release.md`의 일곱 단계와 소개 페이지.
+- [ ] 7.4가 longterm이 되면 옮긴다(`docs/guides/carryover.md` KU 절, 12-11 현재 7.4-rc6).
+- [ ] PostgreSQL 19로 갈지(사용자 결정).
+
+### 핵심 파일
+
+- `kernel/build.sh:6-13` — `KERNEL_VERSION` · `KERNEL_SHA256`. `:61` `MAKE_ARGS`(olddefconfig에도 같은 인자).
+- `kernel/.config` — olddefconfig의 고정점으로 커밋한다.
+- `kernel/guest_firmware.sh:50-60` — firmware 목록을 커널 판에 대조한 기록. i915 DMC를 더한다면 이 배열.
+- `devtools/check.sh:91` — `TP_CPU` 기본 SandyBridge. v3 갈래는 `:357-360`(janet) · `:569-574`(duckdb).
+- `docs/decisions/project_kernel_upgrade.md` — 커널 판올림 때 읽을 자리(배운 것 4 · 7 · 8).
+
+### 다음 세션은
+
+사용자가 실기 결과를 가져오면 measurements에 적고, DMC 경고 여부로 carryover를 정한 뒤 0.3.2를 물어본다. 결과 없이 시작하면
+남은 것의 넷째 · 다섯째 가운데 사용자에게 고르게 한다.
 
 ## 그 전 (2026-12-09 TU-M2 · 0.3.1)
 
