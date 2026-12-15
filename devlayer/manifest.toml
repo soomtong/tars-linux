@@ -586,10 +586,10 @@ exe = [
 [[tool]]
 name = "cyber"
 bundle = "lang-script"
-version = "0.5.10"
+version = "0.5.11"
 kind = "upstream"
-url = "https://github.com/soomtong/cyber/releases/download/0.5.10/cyber-linux-x64.tar.gz"
-sha256 = "5b411d9716cf905ca59016aefe206811dd87690e56de7cfc5762e691bbc727aa"
+url = "https://github.com/soomtong/cyber/releases/download/0.5.11/cyber-linux-x64.tar.gz"
+sha256 = "16014af10c4ceb7f8f721c42e6c86216a6205ec8fcdad93901622be8ee559b27"
 strip = 0
 exe = ["cyber", "cyber-lsp"]
 

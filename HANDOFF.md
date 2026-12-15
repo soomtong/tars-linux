@@ -29,6 +29,10 @@
 - [x] 로컬 full: `out/tars-full.iso` 2,474,676,224 B, 커널 6.18.67 + vt-1.1.0, sha256 `011cfe0c…bb32e63`, 화면 글자 `TARS 0.3.1`(VERSION 그대로).
       이것을 실기에 쓴다. 앞선 판 둘(`tars-full-6.18.60.iso` · `tars-full-6.18.67-vt101.iso`)은
       `/private/tmp/claude-501/s/796459765782/scratchpad/`(재부팅에 사라질 수 있다).
+- [x] 그 뒤(2026-12-15): cyber 0.5.10 → 0.5.11(사용자 "cyber lang bumped 0.5.11"). manifest 세 줄, sha256 = GitHub digest `16014af1…b559b27`.
+      tarball은 같은 `cyber` · `cyber-lsp` 둘, `NEEDED` 다섯 · `RUNPATH $ORIGIN` 같음, `%ymm` · `%zmm` · `shlx` · `mulx` 0
+      (`x86_64-linux-gnu-objdump`). 릴리스가 빌림 검사의 깨지는 변경을 많이 적었지만 체인의 `h.cy`는 그대로 돈다. `make quick` PASS,
+      devtools 체인 PASS(빌드 뒤 766초, cyber 394ms). 위 `out/tars-full.iso`는 0.5.10으로 구운 것이다 — 0.3.2를 낼 때 새로 굽는다.
 
 ### 막혔던 것 · 하지 말 것
 
