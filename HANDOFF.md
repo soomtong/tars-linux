@@ -7,7 +7,8 @@
 - 선 것: hook `devlayer/hooks/deb.sh`, manifest의 `winc` 0.3.798 · `plinth` 0.0.10(browser 묶음, +22 MiB), browser 체인 판정 12 · 13, `tars-help desk` 한 문단,
   측정 120. design `docs/specs/2026-12-18-tars-cpui-apps-design.md`, plan `docs/plans/2026-12-18-tars-cpui-apps-ca-m1.md`.
 - 게이트: browser 단독 PASS(499초), 루트 36/37(45분 13초, `out/gate-logs/20261218-132259`) — WL-M3 검사 15의 기존 경합, 단독 재실행 PASS(carryover "CA-M1이 남긴 것").
-- 0.3.2에 싣는지는 사용자가 정한다 — browser 묶음은 web 판 ISO에만 들어간다. 소개 페이지(`gh-pages`의 `data.js`)는 사용자 승인 뒤 갱신.
+- 0.3.2에 싣는지는 사용자가 정한다 — browser 묶음은 web 판 ISO에만 들어간다. 소개 페이지는 `gh-pages` `76aa4c4`로 갱신했다.
+- 사용자가 고르지 않은 것: WL-M3 검사 15의 경합 수정(한 줄, carryover "CA-M1이 남긴 것") — 지금 할지 다음에 할지.
 
 ## 지금 멈춘 자리 (2026-12-11 — 먼저 읽는다)
 
