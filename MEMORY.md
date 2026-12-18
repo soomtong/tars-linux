@@ -152,6 +152,7 @@ terminal · 화면
 - [UI toolkit](docs/decisions/project_ui_toolkit.md) — `toolkit/`의 `tk` · 첫 앱 `tars-files` · 서버 메뉴 바, 함정 여섯과 남긴 것(TK-M0~M6, 2026-11-22)
 - [Wayland server](docs/decisions/project_wayland_server.md) — terminal 안의 서버에 둠 · SDL3 · tars-files · Chromium, 함정 일곱과 남긴 것(WY-M0~M7, 2026-11-22)
 - [Chromium](docs/decisions/project_chromium.md) — Debian chromium이 sandbox 켠 채 뜨고 한글 · 클립보드 · 메뉴 · 풀스크린이 된다, 거두기는 snapshot 시각 + InRelease sha256, 함정 아홉(CR-M0~M2, 2026-11-22)
+- [GUI apps in browser](docs/decisions/project_gui_apps_in_browser.md) — browser 묶음이 GUI 앱 묶음을 겸하고 editor는 TUI로, 첫 앱은 Winc · Plinth의 .deb(CA, 2026-12-18)
 - [Input policy](docs/decisions/project_input_policy.md) — evdev 코드를 셸이 아는 바이트로 번역하는 세 단계
 - [Terminal rendering](docs/decisions/project_terminal_rendering.md) — 색 · 오프셋 · 스크롤은 `vt.zig`가 확정하고 렌더러는 숫자만 받는다
 - [Font selection](docs/decisions/project_font_selection.md) — 폰트를 고르는 기준과 현재 폰트 unifont 17.0.03, FR-M0(2026-10-31)부터 저장소에 커밋
