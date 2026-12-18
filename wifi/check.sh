@@ -385,7 +385,8 @@ done
 echo "no file means no wpa_supplicant, and hwsim makes no radios by default"
 
 # ── 검사 15: 붙은 것이 없으면 칸도 없다 (LK-M2, LK design 결정 1) ─────
-grep -a 'terminal: status> link cell=none ink ready=0 wait=0' "$LOG" >/dev/null \
+# `screen>`과 이 줄은 순서가 정해져 있지 않다 — 게이트 부하에서 일곱 줄 늦게 온 적이 있어 기다린다(CA-M1 루트 게이트).
+wait_for_log 'terminal: status> link cell=none ink ready=0 wait=0' 30 \
   || report_failure "no 'status> link cell=none ink ready=0 wait=0' line in a boot without links"
 lk_bad="$(link_cells | grep -vx 'none' || true)"
 [ -z "$lk_bad" ] || report_failure "a boot without links showed a link cell: $(echo "$lk_bad" | tr '\n' ' ')"

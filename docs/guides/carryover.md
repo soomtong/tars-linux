@@ -24,8 +24,9 @@
 
 CPUI 앱 CA-M1(2026-12-18 — browser 묶음의 Winc · Plinth)이 남긴 것.
 
-- [ ] WL-M3 검사 15의 경합: 부팅 C가 `screen>`을 기다린 뒤 raw 로그를 `grep` 한 번으로 보는데, 게이트 부하에서 `status> link cell=none …` 줄이 일곱 줄 늦게 와
+- [x] WL-M3 검사 15의 경합: 부팅 C가 `screen>`을 기다린 뒤 raw 로그를 `grep` 한 번으로 보는데, 게이트 부하에서 `status> link cell=none …` 줄이 일곱 줄 늦게 와
       CA-M1 루트 게이트(36/37, `out/gate-logs/20261218-132259`)에서 실패했다(그 줄은 로그에 온전히 있었고 단독 재실행은 PASS). `wait_for_log`로 기다리게 바꾼다.
+      → 2026-12-18 고쳤다(30초 기다림). 단독 재실행 PASS(280초) — 그 실행에서도 `status>` 줄은 `screen>`보다 일곱 줄 뒤였다. 경합은 부하 때만이 아니라 매번 있었다.
 - [ ] 체인이 안 본 것: Winc의 내장 터미널(`winc-pty`) · Git · LSP · SSH 원격, Plinth의 미리보기(LaTeX · Mermaid · PDF — `poppler-utils`는 묶음에 없다),
       마우스 조작, `display_scale=2`, 창 둘, 클립보드, 실기. 두 앱이 셸의 job에서 떨어져 도는 까닭(CA design 확인 3 — 추정은 단일 인스턴스).
 - [ ] 판올림: 두 앱은 판이 거의 매일 나온다 — TARS 버전을 낼 때 manifest 두 줄과 browser 체인의 `CA_*_BYTES`를 함께 보고, Plinth는 deb 안의 `LICENSE`를 다시 본다

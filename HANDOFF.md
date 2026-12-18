@@ -8,7 +8,7 @@
   측정 120. design `docs/specs/2026-12-18-tars-cpui-apps-design.md`, plan `docs/plans/2026-12-18-tars-cpui-apps-ca-m1.md`.
 - 게이트: browser 단독 PASS(499초), 루트 36/37(45분 13초, `out/gate-logs/20261218-132259`) — WL-M3 검사 15의 기존 경합, 단독 재실행 PASS(carryover "CA-M1이 남긴 것").
 - 0.3.2에 싣는지는 사용자가 정한다 — browser 묶음은 web 판 ISO에만 들어간다. 소개 페이지는 `gh-pages` `76aa4c4`로 갱신했다.
-- 사용자가 고르지 않은 것: WL-M3 검사 15의 경합 수정(한 줄, carryover "CA-M1이 남긴 것") — 지금 할지 다음에 할지.
+- WL-M3 검사 15의 경합을 고쳤다(2026-12-18, `grep` 한 번 → `wait_for_log` 30초). wifi 체인 단독 PASS(280초). 다음 루트 게이트에서 함께 본다.
 
 ## 지금 멈춘 자리 (2026-12-11 — 먼저 읽는다)
 
