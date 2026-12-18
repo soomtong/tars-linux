@@ -2,7 +2,8 @@
 
 Date: 2026-12-18
 Design: `docs/specs/2026-12-18-tars-cpui-apps-design.md`(확인 1~6, 결정 1~7, milestone 표 CA-M1)
-Status: 계획
+Status: 끝(2026-12-18). 할 일 1~7. browser 체인 단독 PASS 첫 판(499초 — 기대 바이트의 추정이 첫 판에 맞았다), 루트 게이트 36/37(45분 13초,
+`out/gate-logs/20261218-132259` — WL-M3 검사 15의 경합, 단독 재실행 PASS, carryover). lead 직접.
 
 ## 확인(CA-M0 — design 확인 절의 요약과, plan을 쓰며 저장소에서 더 본 것)
 

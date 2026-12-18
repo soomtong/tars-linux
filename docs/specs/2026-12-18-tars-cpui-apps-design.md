@@ -3,7 +3,8 @@
 접두사: CA
 
 Date: 2026-12-18
-Status: 진행 중. CA-M0(재기 — 이 문서의 확인 절) 끝, CA-M1 plan `docs/plans/2026-12-18-tars-cpui-apps-ca-m1.md`.
+Status: 끝(2026-12-18). CA-M0(재기 — 이 문서의 확인 절) · CA-M1(hook `deb` · manifest 두 줄 · browser 체인 판정 12 · 13, plan
+`docs/plans/2026-12-18-tars-cpui-apps-ca-m1.md`). 루트 게이트 36/37(WL-M3의 경합 — 단독 재실행 PASS, carryover). 남은 것은 carryover의 "CA-M1이 남긴 것".
 결정은 사용자(2026-12-18): "qemu에서 정상으로 동작한다면 tars-browser 번들에 winc 에디터를 탑재해도 괜찮겠다" · "winc와 함께 plinth도 설치하자" ·
 "브라우저를 쓰는 사람이 GUI 앱도 쓴다 이 정책입니다. 기존 에디터 그룹은 TUI 기반으로 남겨두겠습니다" · "소스 빌드보다 deb 설치가 좋습니다".
 
@@ -36,7 +37,8 @@ Status: 진행 중. CA-M0(재기 — 이 문서의 확인 절) 끝, CA-M1 plan `
    `cf24b5b6cfe8da8aa33d3d536100642714df30edb718e76b3b4b0dc20779dc7a`, `SHA256SUMS`와 같다). maintainer 스크립트 없음. `usr/bin/plinth`(22 MB) 하나, NEEDED는
    `libgcc_s.so.1` · `libm` · `libc`, 최대 `GLIBC_2.39`(`Depends: libc6 (>= 2.39)`). TARS의 glibc는 2.41(manifest의 `libc6-dev`가 initrd와 같은 판이어야 한다).
    `plinth ~/note.md &`: `app_id=plinth title=note.md`, 5.4초, `# Title`이 제목 글꼴로 그려진다(WYSIWYG). 같은 편집 · 한글 · 저장이 셸 `cat`에 나오고 RSS 33.8 MB,
-   Cmd+Q의 끝도 Winc와 같다. 셸 화면 덤프에서 `# Title`과 `first line` 사이의 빈 줄이 안 보였다 — 덤프가 빈 줄을 접는 것인지 Plinth가 지운 것인지는 가리지 않았다.
+   Cmd+Q의 끝도 Winc와 같다. 셸 화면 덤프에서 `# Title`과 `first line` 사이의 빈 줄이 안 보였다 — (고침, CA-M1) 덤프가 빈 줄을 접은 것이다. 저장한 파일의
+   sha256은 `# Title\n\nfirst line\n\nca12 한`과 같았다 — Plinth는 빈 줄을 지키고 새 문단 앞에 빈 줄을 하나 둔다.
 5. Plinth의 출처: `NOTICE`는 "Winc(0.2.0 전)를 바탕으로 한 독립 파생작", 저작자 Loosand와 Plinth contributors, Apache-2.0. 공개 소스는 v0.0.8(`73b186d`)에서 멈췄고
    README가 "v0.1.0부터 비공개 저장소"라 적는다. 태그 `v0.0.10`은 소스가 아니라 `release-stub` 커밋(2026-12-14)을 가리킨다 — 우리가 싣는 판은 소스 없는 바이너리다.
    deb 안의 `LICENSE`는 Apache-2.0 전문이다.

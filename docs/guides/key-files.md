@@ -419,6 +419,9 @@
 - `browser/check.sh` — CR 체인(CR-M1). 설정 디스크 `user=` + 홈 디스크에 base · gpu · media · browser(display 체인 부팅 3의 모양), `CR_MEM` 기본 2048.
   이미지 버전은 initrd 안 init 실행 파일의 글자(VERSION + 꼬리표)에서 읽는다(부팅이 하나라). 한글 상자는 잉크의 색 가짓수로 본다(두부와 가르는 것).
   루트 `check.sh`의 `big_memory`가 기본 메모리 2048 이상인 체인(devtools · browser)을 한 줄(ISO 줄)에 묶는다.
+  판정 12 · 13(CA-M1)은 Chromium 뒤 같은 부팅에서 Winc · Plinth를 띄워 한글 · 저장 바이트(`CA_*_BYTES`) · 끝을 본다(`ca_app`) — 앱 판을 올리면 기대 바이트부터 본다.
+- `devlayer/hooks/deb.sh` — 도구가 직접 내는 `.deb`를 upstream 줄로 받을 때의 hook(CA-M1). maintainer 스크립트가 있으면 멈추고, `usr/bin/*`는 `bin/`에
+  나란히 · `usr/share/doc/<패키지>/`는 `share/doc/`로, 나머지는 `left out:` 한 줄. 무엇을 링크할지는 manifest의 `exe=`가 정한다. browser 묶음의 Winc · Plinth가 쓴다.
 
 ## 기억
 

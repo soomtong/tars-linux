@@ -23,7 +23,10 @@ cd "$(dirname "$0")" || exit 1
 #   → (CR-M2) Cmd+Ctrl+F가 Chromium을 자기 workspace로 옮기고(maximized — 화면 전체가 페이지, 주소창이 살고, 오른쪽 누름 메뉴가 뜬다) 다시 누르면
 #     원래 column, F11은 같은 길을 fullscreen으로(탭 줄 · 주소창 없음) 오간다(11)
 #   → Cmd+Q가 close를 보내 Chromium이 스스로 끝나고(kill 없음) chromium 프로세스가 하나도 남지 않는다(5)
-# 도는 순서는 1 · 6 · 2 · 3 · 3a · 3b · 7 · 8 · 9 · 10 · 11 · 4 · 5다(부팅 하나 — 앞 장면이 깨지면 뒤가 안 돈다. 실패 줄이 판정 번호를 말한다).
+#   → (CA-M1) browser 묶음의 GUI 앱 — 셸에서 `winc <파일> &`이 app_id winc의 616 × 752 창을 띄우고, 파일 끝에 친 `ca12 `와 신세벌 `한`(preedit → 확정)을
+#     Ctrl+S로 저장해 파일의 sha256이 기대 바이트와 같고, Cmd+Q에 kill 없이 끝나 winc 프로세스가 0이다(12). 같은 장면을 `plinth <파일.md> &`로(13).
+#     기대 바이트 · app_id · 버퍼 크기는 Winc 0.3.798 · Plinth 0.0.10의 것이다(CA design, CA-M1 plan 확정 3 · 5)
+# 도는 순서는 1 · 6 · 2 · 3 · 3a · 3b · 7 · 8 · 9 · 10 · 11 · 4 · 5 · 12 · 13이다(부팅 하나 — 앞 장면이 깨지면 뒤가 안 돈다. 실패 줄이 판정 번호를 말한다).
 #
 # 부팅 하나. 설정 디스크 `shell=fish keyboard=apple user=cruser net=dhcp` + 라벨 tars-home의 홈 디스크(display 체인 부팅 3의 모양).
 # 망(CR-M2 plan 확정 11, CR design 결정 10): SLIRP `restrict=on`에 guestfwd 하나 — 게스트는 바깥(인터넷 · 컨테이너)에 못 나가고 10.0.2.100:80의
@@ -82,6 +85,13 @@ PAGE_BG=2e8b57
 PAGE_BOX=c0392b
 PAGE_TEXT_BG=f5f5dc
 PAGE_TITLE=tars-cr
+# 판정 12 · 13(CA-M1)이 저장 뒤 기대하는 파일의 바이트(`printf %b`의 이스케이프) — 시드(`first line\n` · `# Title\n\nfirst line\n`)에 ctrl-end · Enter · `ca12 한`.
+# 끝 줄바꿈을 붙이는지 · 빈 줄을 어떻게 두는지는 앱이 정한다 — Winc는 끝 줄바꿈 없이, Plinth는 새 문단 앞에 빈 줄을 두고 끝 줄바꿈 없이 쓴다(CA-M1
+# 할 일 4의 첫 판에서 맞았다). 맞지 않으면 체인이 `od -c`를 찍는다. 판이 바뀌면 여기를 먼저 본다(Winc 0.3.798 · Plinth 0.0.10).
+CA_WINC_BYTES='first line\n\nca12 한'
+CA_PLINTH_BYTES='# Title\n\nfirst line\n\nca12 한'
+CA_WINC_SHA="$(printf %b "$CA_WINC_BYTES" | sha256sum | cut -c1-64)"
+CA_PLINTH_SHA="$(printf %b "$CA_PLINTH_BYTES" | sha256sum | cut -c1-64)"
 # 페이지 원점(644, 107) 기준: 색 상자 (40, 40) 300 × 200, 글자 상자 (40, 300) — 판정은 가장자리를 비켜 안쪽만 본다.
 BOX_PROBE="734 197 200 100"
 BG_PROBE="1000 400 200 200"
@@ -232,6 +242,12 @@ if (q !== null) { document.title = 'q-' + q; document.body.style.background = q 
 EOF
 chmod 0755 "$LAYER_SEED/cr"
 chmod 0644 "$LAYER_SEED/cr/page.html"
+# 판정 12 · 13(CA-M1)의 편집기가 고쳐 저장할 파일. mkfs.ext4 -d의 소유자는 컨테이너의 root라 cruser가 쓰도록 모드를 연다(plan 확정 3).
+mkdir -p "$LAYER_SEED/cr/ca"
+printf 'first line\n' > "$LAYER_SEED/cr/ca/note.txt"
+printf '# Title\n\nfirst line\n' > "$LAYER_SEED/cr/ca/note.md"
+chmod 0777 "$LAYER_SEED/cr/ca"
+chmod 0666 "$LAYER_SEED/cr/ca/note.txt" "$LAYER_SEED/cr/ca/note.md"
 rm -f "$HOME_IMG"
 truncate -s $(( $(du -sm "$LAYER_SEED" | cut -f1) + 128 ))M "$HOME_IMG"
 mkfs.ext4 -F -q -L tars-home -d "$LAYER_SEED" "$HOME_IMG"
@@ -735,10 +751,84 @@ if tlog | grep -aE 'terminal: wl> kill ' > /dev/null; then
 fi
 echo "(5) close · unmap · gone, no kill, no chromium process left"
 
+# ── CA-M1 판정 12 · 13의 도움 — browser 묶음의 GUI 앱(CPUI로 그리는 편집기) ─────────────────────
+# ca_app <판정 번호> <명령 · app_id · 프로세스 이름> <파일> <저장 뒤 파일의 sha256>
+# 화면 셸에서 띄운다 → app_id 창 · 616 × 752 버퍼 → 파일 끝에서 Enter · `ca12 ` · 신세벌 `m f s`의 preedit `한` → 확정 → Ctrl+S →
+# 셸로 돌아와 파일의 sha256(다르면 `od -c`를 찍고 실패) → 앱으로 가 Cmd+Q → close · unmap · gone, 그 이름의 프로세스 0.
+# 두 앱은 셸의 job에서 떨어져 돈다(CA design 확인 3 — `fish: Job … has ended`가 곧 찍힌다) — 끝은 job이 아니라 pgrep으로 본다.
+ca_app() {
+  local n="$1" app="$2" file="$3" want="$4" id t0 first gone0 got i left rss
+  gone0="$(count_log 'terminal: wl> gone pid=')"
+  t0="$(date +%s)"
+  type_line "${app} ${file} &"
+  wait_for_log "terminal: wl> title id=[0-9]+ app_id=${app} " "$FIRST_SECONDS" || report_failure "(${n}) no ${app} toplevel in ${FIRST_SECONDS}s"
+  id="$(tlog | grep -aoE "terminal: wl> title id=[0-9]+ app_id=${app} " | head -n 1 | sed -E 's/.*id=([0-9]+) .*/\1/')"
+  wait_for_log "terminal: wl> commit id=${id} buf=616x752 scale=1 at=0,0" "$FIRST_SECONDS" ||
+    report_failure "(${n}) ${app} never committed a 616x752 buffer"
+  first=$(( $(date +%s) - t0 ))
+  type_keys ctrl-end ret
+  type_chars 'ca12 '
+  type_keys shift-spc m f s
+  wait_for_log "terminal: wl> ime to=${id} commit=\\(none\\) preedit=한" || report_failure "(${n}) m f s did not compose 한 for ${app}"
+  type_keys shift-spc
+  wait_for_log "terminal: wl> ime to=${id} commit=한 preedit=\\(none\\)" || report_failure "(${n}) Shift+Space did not commit 한 into ${app}"
+  type_keys ctrl-s
+  sleep 1
+  screendump "$SHOT" || report_failure "(${n}) screendump did not write ${SHOT}"
+  convert "$SHOT" -crop 616x752+644+20 +repage -scale 200% "${JUDGE_DIR}/ca-${app}-2x.png" || report_failure "(${n}) could not write ca-${app}-2x.png"
+  type_keys meta_l-bracket_left
+  got=""
+  for i in 1 2 3 4 5; do
+    type_line "echo ca${n}-${i}-(sha256sum ${file} | string sub -l 64)"
+    wait_for_screen "ca${n}-${i}-[0-9a-f]{64}" || report_failure "(${n}) the shell did not answer the sha256 of ${file}"
+    got="$(joined_screen_dump | grep -aoE "ca${n}-${i}-[0-9a-f]{64}" | tail -n 1)"
+    got="${got##*-}"
+    [ "$got" = "$want" ] && break
+    sleep 1
+  done
+  if [ "$got" != "$want" ]; then
+    type_line "od -c ${file}"
+    sleep 1.5
+    joined_screen_dump | tail -n 1 | tr '|' '\n' | tail -n 8
+    report_failure "(${n}) ${file} saved by ${app} has sha256 ${got}, expected ${want}"
+  fi
+  type_line "grep -h VmRSS /proc/(pgrep -x ${app})/status"
+  wait_for_screen 'VmRSS: +[0-9]+ kB' || report_failure "(${n}) no VmRSS for ${app}"
+  rss="$(joined_screen_dump | grep -aoE 'VmRSS: +[0-9]+ kB' | tail -n 1 | tr -s ' ')"
+  type_keys meta_l-bracket_right
+  type_keys meta_l-q
+  wait_for_log "terminal: wl> close id=${id}" || report_failure "(${n}) Cmd+Q sent no 'wl> close id=${id}'"
+  wait_for_log "terminal: wl> unmap id=${id} " || report_failure "(${n}) ${app}'s window did not go"
+  wait_for_count 'terminal: wl> gone pid=' $((gone0 + 1)) || report_failure "(${n}) ${app}'s client never went"
+  wait_for_screen "${USER_NAME}@tars" || report_failure "(${n}) the shell prompt is not back"
+  left=""
+  for i in $(seq 1 20); do
+    type_line "echo ca${n}l-${i}-(pgrep -c -x ${app})"
+    wait_for_screen "ca${n}l-${i}-[0-9]+" || report_failure "(${n}) the shell did not answer the process count"
+    left="$(joined_screen_dump | grep -aoE "ca${n}l-${i}-[0-9]+" | tail -n 1)"
+    left="${left##*-}"
+    [ "$left" = 0 ] && break
+    sleep 0.5
+  done
+  [ "$left" = 0 ] || report_failure "(${n}) ${left} ${app} process(es) still running after Cmd+Q"
+  if tlog | grep -aE 'terminal: wl> kill ' > /dev/null; then
+    report_failure "(${n}) ${app} was killed — it should have left on close"
+  fi
+  echo "(${n}) ${app}: window in ${first}s, 한 composed and committed, saved bytes match (${want:0:12}…), ${rss}; Cmd+Q closes it with no kill and no process left"
+}
+
+# ── 판정 12: Winc(CA-M1 plan 확정 3) ───────────────────────────────────────
+echo "=== (12) winc opens a file, takes Hangul, saves it and leaves on Cmd+Q ==="
+ca_app 12 winc /home/cr/ca/note.txt "$CA_WINC_SHA"
+
+# ── 판정 13: Plinth(CA-M1 plan 확정 3) ─────────────────────────────────────
+echo "=== (13) plinth opens a Markdown file, takes Hangul, saves it and leaves on Cmd+Q ==="
+ca_app 13 plinth /home/cr/ca/note.md "$CA_PLINTH_SHA"
+
 # ── render verify ─────────────────────────────────────────────────────────
 if tlog | grep -a 'terminal: verify> mismatch' > /dev/null; then
   report_failure "render verify saw a mismatch"
 fi
 echo "render verify lines $(count_log 'terminal: verify> '), no mismatch"
 
-echo "PASS: CR-M1 · CR-M2 — four bundles over /usr; tars-browser without a Wayland display says why and exits 1; in the screen shell it starts Debian's Chromium on TARS's Wayland server as a chromium-browser window with a 636x772 buffer in ${FIRST_S}s; the page title, the HTML's colours and a Hangul and Hanzi box drawn by noto-cjk are on the screen; a URL copied in the shell opens from the address bar (${S7}s), Hangul typed there commits into the URL (${S8}s), the net page comes from the stub over the restricted SLIRP (${S9}s), the address copied in chromium pastes into the shell (${S10}s), Cmd+Ctrl+F and F11 move it to its own workspace and back (${S11}s); the renderer runs under seccomp in a user namespace of its own; Cmd+Q closes it with no kill and no process left"
+echo "PASS: CR-M1 · CR-M2 — four bundles over /usr; tars-browser without a Wayland display says why and exits 1; in the screen shell it starts Debian's Chromium on TARS's Wayland server as a chromium-browser window with a 636x772 buffer in ${FIRST_S}s; the page title, the HTML's colours and a Hangul and Hanzi box drawn by noto-cjk are on the screen; a URL copied in the shell opens from the address bar (${S7}s), Hangul typed there commits into the URL (${S8}s), the net page comes from the stub over the restricted SLIRP (${S9}s), the address copied in chromium pastes into the shell (${S10}s), Cmd+Ctrl+F and F11 move it to its own workspace and back (${S11}s); the renderer runs under seccomp in a user namespace of its own; Cmd+Q closes it with no kill and no process left; CA-M1 — winc and plinth (the bundle's CPUI apps) open a file in a window of their own, take Hangul, save the expected bytes and leave on Cmd+Q"

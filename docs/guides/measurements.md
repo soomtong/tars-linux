@@ -705,3 +705,13 @@ popup(`done why=resize`)을 Chromium은 다시 열지 않는다. 배율 2: 자�
 실행할 수 있어도 그 앞에서 멈추므로 체인이 잡는다. note가 없는 x86-64-v3 빌드(duckdb 2.0.1)는 로더를 지나지만 `--version`부터 BMI2 `mulx`에서
 `trap invalid opcode`였다 — SandyBridge의 TCG가 막는 명령도 있다(103의 bun은 막히는 명령에 안 닿았을 뿐이다). 받을 때
 `readelf -n <exe> | grep "ISA needed"`를 함께 보고, 체인에서 실제로 한 번 부른다.
+
+120. CPUI로 그리는 GUI 앱(CA-M0 · CA-M1, TCG 한 CPU · `-m 2048` · 기본 `qemu64`(AVX 없음), 1280 × 800 배율 1, browser 묶음 위, 사용자 cruser 화면 셸).
+`.deb` 둘의 실행 파일은 NEEDED가 glibc · `libgcc_s.so.1` · `libutil.so.1`뿐이고 Wayland · xkbcommon · fontconfig는 dlopen이다(`verify> browser: … elf=641 unresolved=0`).
+최대 기호 판 Winc 0.3.798 `GLIBC_2.28` · Plinth 0.0.10 `GLIBC_2.39`. ISA note 없음, `mulx` · `shlx` 0, `%ymm` 2,942(winc) · 2,591(plinth)과 `cpuid` 18 —
+AVX 길은 실행 중 판별이다(`qemu64`에서 그리고 저장한다). 묶음 browser `zstd15` 294 → 316 MiB(+22, winc 31 MB · winc-pty 0.6 MB · plinth 22 MB 압축 전).
+`make dev-layers`(hook 파일이 굽기 해시에 들어 열다섯 묶음을 다시 굽기, 거두기는 캐시) 4분 24초. 셸 명령에서 616 × 752 첫 commit까지 Winc · Plinth 3초(체인,
+PATH의 링크) · 5.1 · 5.4초(CA-M0, 긴 경로를 치는 시간 포함). RSS Winc 34.8 MB(뜬 직후) · 35.6 ~ 37.9 MB(편집 뒤), Plinth 33.3 ~ 33.8 MB, CPUI `hello` 예제 19.7 MB.
+첫 blit만 통째이고 그 뒤는 바뀐 사각형만(`hello`의 버튼 102 × 42 · 입력 줄 506 × 80, 33 ~ 111 µs). 두 앱 다 셸의 job에서 떨어져 돈다(`fish: Job … has ended`가
+곧 찍힌다). 저장 바이트: Winc는 끝 줄바꿈 없이 · Plinth는 새 문단 앞에 빈 줄을 두고 끝 줄바꿈 없이(browser 체인 판정 12 · 13의 `CA_*_BYTES`). 체인 browser 단독
+499초(`make check`, 판정 12 · 13 포함). 망 없는 부팅에서 두 앱의 stderr는 0줄 — 업데이트 확인(appcast)과 dbus session bus 없음이 조용하다.

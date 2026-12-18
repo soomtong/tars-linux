@@ -1356,6 +1356,7 @@ into = "tars-doom"
 hook = "freedoom"
 
 # ── browser(CR-M1) — Debian trixie의 Chromium과 한글 · 한자 · 가나 글꼴(CR design 결정 1 · 2 · 3) ─────────────
+# 이 묶음은 GUI 앱 묶음을 겸한다 — 브라우저를 쓰는 사람이 GUI 앱도 쓴다(CA design 결정 1). editor 묶음은 TUI로 남는다. 맨 아래 CA 절.
 # 둘만 적고 폐포(171 패키지 — GTK · NSS · Mesa 등)는 apt가 푼다. 판은 devlayer/snapshot의 시각에 있는 것이다(CR-M1 plan 확정 1 · 2) — chromium은
 # trixie-security에 주 1회쯤 새 판이 오고 live 미러는 옛 판을 내린다. 일반 묶음이라 base와 같은 것만 지운다 — gpu · media와 같은 파일
 # (libLLVM · Mesa · fontconfig 등)은 이 묶음에도 실린다(plan 확정 4, zstd15 약 294MiB). 띄우는 문은 files/browser의 tars-browser다.
@@ -1371,3 +1372,30 @@ name = "fonts-noto-cjk"
 bundle = "browser"
 version = "1:20240730+repack1-1"
 kind = "debian"
+
+# ── browser의 GUI 앱(CA-M1) — CPUI(github.com/DEEIX-AI/cpui)로 그리는 편집기 둘, 공식 .deb를 hook deb가 푼다(CA design 결정 2 · 3) ─────
+# Wayland · xkbcommon · fontconfig는 dlopen이고(위 chromium의 폐포에 있다) NEEDED는 glibc · libgcc_s · libutil뿐 — 다 initrd에 있다.
+# 링크는 exe= 하나씩. winc-pty는 winc 곁에 둘 뿐 명령이 아니다(결정 4). 판을 올릴 때는 deb 안의 LICENSE를 다시 본다(결정 5).
+
+# 코드 편집기. GPL-3.0-or-later — 이 판의 소스는 github.com/DEEIX-AI/Winc 의 태그 v0.3.798. LICENSE · NOTICE는 share/doc/winc/.
+[[tool]]
+name = "winc"
+bundle = "browser"
+version = "0.3.798"
+kind = "upstream"
+url = "https://github.com/DEEIX-AI/Winc/releases/download/v0.3.798/Winc-0.3.798-linux-x64.deb"
+sha256 = "c6a6d2e6e1fac682a907f16e91a567707456ed7965d967c2a866a4c3eeb5fb76"
+exe = ["bin/winc"]
+hook = "deb"
+
+# Markdown 편집기. Apache-2.0 바이너리 — 공개 소스는 v0.0.8까지이고 태그 v0.0.10은 release-stub이다(CA design 확인 5 · 위험 1).
+# GLIBC_2.39를 요구한다(TARS의 glibc는 2.41).
+[[tool]]
+name = "plinth"
+bundle = "browser"
+version = "0.0.10"
+kind = "upstream"
+url = "https://github.com/DEEIX-AI/plinth/releases/download/v0.0.10/Plinth-0.0.10-linux-x64.deb"
+sha256 = "cf24b5b6cfe8da8aa33d3d536100642714df30edb718e76b3b4b0dc20779dc7a"
+exe = ["bin/plinth"]
+hook = "deb"

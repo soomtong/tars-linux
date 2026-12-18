@@ -22,6 +22,15 @@
       묶음 · 게이트가 두 벌이다(App Layer처럼 서브프로젝트 여럿).
 
 
+CPUI 앱 CA-M1(2026-12-18 — browser 묶음의 Winc · Plinth)이 남긴 것.
+
+- [ ] WL-M3 검사 15의 경합: 부팅 C가 `screen>`을 기다린 뒤 raw 로그를 `grep` 한 번으로 보는데, 게이트 부하에서 `status> link cell=none …` 줄이 일곱 줄 늦게 와
+      CA-M1 루트 게이트(36/37, `out/gate-logs/20261218-132259`)에서 실패했다(그 줄은 로그에 온전히 있었고 단독 재실행은 PASS). `wait_for_log`로 기다리게 바꾼다.
+- [ ] 체인이 안 본 것: Winc의 내장 터미널(`winc-pty`) · Git · LSP · SSH 원격, Plinth의 미리보기(LaTeX · Mermaid · PDF — `poppler-utils`는 묶음에 없다),
+      마우스 조작, `display_scale=2`, 창 둘, 클립보드, 실기. 두 앱이 셸의 job에서 떨어져 도는 까닭(CA design 확인 3 — 추정은 단일 인스턴스).
+- [ ] 판올림: 두 앱은 판이 거의 매일 나온다 — TARS 버전을 낼 때 manifest 두 줄과 browser 체인의 `CA_*_BYTES`를 함께 보고, Plinth는 deb 안의 `LICENSE`를 다시 본다
+      (CA design 결정 5 · 7).
+
 도구 판올림 TU-M0(2026-11-14)이 남긴 것.
 
 - [x] janet 1.43.0을 못 올렸다 — TU-M2에서 1.43.1로 올렸다(사용자가 AVX2 판을 허용, TU design 결정 11). 아래 TU-M2 절의 실기 줄로 옮겼다.

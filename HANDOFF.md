@@ -1,4 +1,13 @@
-# HANDOFF: 커널 6.18.67(KU-M2)과 ghostty vt-1.1.0(GU-M1)을 main에 실었다 — 다음은 i5-10600 실기 확인, 그 결과로 0.3.2를 정한다
+# HANDOFF: browser 묶음에 CPUI 앱 Winc · Plinth를 실었다(CA-M1) — 다음은 i5-10600 실기 확인, 그 결과로 0.3.2를 정한다
+
+## 2026-12-18 — CA(CPUI Apps) 끝
+
+- 사용자가 CPUI(`github.com/DEEIX-AI/cpui`)를 조사시켰고, QEMU에서 `hello` 예제 · Winc · Plinth가 우리 Wayland 서버에 수정 없이 떴다(design 확인 1~6).
+- 정책(사용자): browser 묶음이 GUI 앱 묶음을 겸한다, editor는 TUI로 남는다, 소스 빌드보다 `.deb` — `docs/decisions/project_gui_apps_in_browser.md`.
+- 선 것: hook `devlayer/hooks/deb.sh`, manifest의 `winc` 0.3.798 · `plinth` 0.0.10(browser 묶음, +22 MiB), browser 체인 판정 12 · 13, `tars-help desk` 한 문단,
+  측정 120. design `docs/specs/2026-12-18-tars-cpui-apps-design.md`, plan `docs/plans/2026-12-18-tars-cpui-apps-ca-m1.md`.
+- 게이트: browser 단독 PASS(499초), 루트 36/37(45분 13초, `out/gate-logs/20261218-132259`) — WL-M3 검사 15의 기존 경합, 단독 재실행 PASS(carryover "CA-M1이 남긴 것").
+- 0.3.2에 싣는지는 사용자가 정한다 — browser 묶음은 web 판 ISO에만 들어간다. 소개 페이지(`gh-pages`의 `data.js`)는 사용자 승인 뒤 갱신.
 
 ## 지금 멈춘 자리 (2026-12-11 — 먼저 읽는다)
 
