@@ -43,6 +43,10 @@
       tarball은 같은 `cyber` · `cyber-lsp` 둘, `NEEDED` 다섯 · `RUNPATH $ORIGIN` 같음, `%ymm` · `%zmm` · `shlx` · `mulx` 0
       (`x86_64-linux-gnu-objdump`). 릴리스가 빌림 검사의 깨지는 변경을 많이 적었지만 체인의 `h.cy`는 그대로 돈다. `make quick` PASS,
       devtools 체인 PASS(빌드 뒤 766초, cyber 394ms). 위 `out/tars-full.iso`는 0.5.10으로 구운 것이다 — 0.3.2를 낼 때 새로 굽는다.
+- [x] 그 뒤(2026-12-19): cyber 0.5.11 → 0.5.12(사용자 "cyber lang bumped 0.5.12"). manifest 세 줄, sha256 = GitHub digest `b19f8526…49fec5e`
+      (받은 파일과 일치). tarball 모양 0.5.11과 같음(실행 파일 둘 · `NEEDED` 다섯 · `RUNPATH $ORIGIN` ·
+      `%ymm` · `%zmm` · `shlx` · `mulx` 0). 바이트코드가 MIR을 거치게 된 판이고 깨지는 변경(임시 값 필드 대입 · 좁은 정수 switch 범위)은
+      `h.cy`와 닿지 않는다. `make quick` PASS, devtools 체인 PASS(빌드 뒤 810초, cyber 451ms — 릴리스가 적은 시작 +9%는 0.8ms라 이 차이는 QEMU 흔들림).
 
 ### 막혔던 것 · 하지 말 것
 
