@@ -47,6 +47,10 @@
       (받은 파일과 일치). tarball 모양 0.5.11과 같음(실행 파일 둘 · `NEEDED` 다섯 · `RUNPATH $ORIGIN` ·
       `%ymm` · `%zmm` · `shlx` · `mulx` 0). 바이트코드가 MIR을 거치게 된 판이고 깨지는 변경(임시 값 필드 대입 · 좁은 정수 switch 범위)은
       `h.cy`와 닿지 않는다. `make quick` PASS, devtools 체인 PASS(빌드 뒤 810초, cyber 451ms — 릴리스가 적은 시작 +9%는 0.8ms라 이 차이는 QEMU 흔들림).
+- [x] 그 뒤(2026-12-22): cyber 0.5.12 → 0.5.13(사용자 "cyber lang bumped 0.5.13"). manifest 세 줄, sha256 = GitHub digest `31cbc040…6d9e1120`
+      (받은 파일과 일치). tarball 모양 0.5.12와 같음(실행 파일 둘 · `NEEDED` 다섯 · `RUNPATH $ORIGIN` · `GLIBC_2.28` ·
+      `%ymm` · `%zmm` · `shlx` · `mulx` 0). 깨지는 변경(bool `!=` 메서드 · 크기 없는 타입의 값 자리 · 복사 캡처의 필드 대입 등)은
+      `h.cy`와 닿지 않는다. `make quick` PASS, devtools 체인 PASS(빌드 뒤 753초, cyber 457ms).
 
 ### 막혔던 것 · 하지 말 것
 
