@@ -6,6 +6,8 @@
 # 멈춘다(gpg는 거두기 컨테이너에도 개발 컨테이너에도 없다 — 거두기 컨테이너는 설치 전에 아무것도 깔지 않는다). 그다음 apt가
 # signed-by=로 그 키만 믿고 Release의 서명을 검증한다. 키는 2026-11-07에 각 저장소의 안내 URL에서 받았다(plan 확인 6).
 # 키를 가는 것은 판을 올리는 것과 같이 TARS 버전을 낼 때 한 단계로 한다(design 결정 3).
+# redis는 2026-12-28에 갈았다 — 옛 키(…5F4349D6BF53AA0C)가 12월 CI 침해로 폐기됐고 저장소는 12-16부터 새 키로 다시 서명됐다. 새 키는
+# https://packages.redis.io/keys/deb, 지문은 redis.io의 APT 설치 안내 페이지와 대조했다(옛 /gpg URL은 403).
 #
 # URI는 http다 — 거두기 컨테이너(slim)에는 ca-certificates가 없고 설치 전에 깔지 않는다. 내용은 서명이 지킨다(debian 줄과 같다).
 #
@@ -14,4 +16,4 @@
 pgdg	http://apt.postgresql.org/pub/repos/apt trixie-pgdg main	0144068502a1eddd2a0280ede10ef607d1ec592ce819940991203941564e8e76	B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8
 mysql	http://repo.mysql.com/apt/debian trixie mysql-9.7-lts	a4bcd9f16a53cc763f87b9955dbcdced33c7aa90296b157eb6ceef0f156f4327	BCA43417C3B485DD128EC6D4B7B3B788A8D3785C
 nginx	http://nginx.org/packages/debian trixie nginx	55385da31d198fa6a5012d40ae98ecb272a6c4e8fffffba94719ffd3e87de37a	8540A6F18833A80E9C1653A42FD21310B49F6B46
-redis	http://packages.redis.io/deb trixie main	817b5a78358d00ed6b71884d70ad5d2eab9934badca1a34299fdc6a2e4a8ad20	54318FA4052D1E61A6B6F7BB5F4349D6BF53AA0C
+redis	http://packages.redis.io/deb trixie main	55a8b326eaac745c3fdf3e3be75d3dde0190464efa02a66e192abefbd545accf	7D18B3118601AE8E7164060C1DAFBC586C45B649
