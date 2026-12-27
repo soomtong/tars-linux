@@ -1,6 +1,6 @@
 ---
 name: project_kernel_upgrade
-description: "설치된 디스크의 이미지 슬롯 둘(new · old)과 1GiB ESP, 그 위에서 커널 6.18.42 → 6.18.60(KU-M0~M1, 2026-11-01) → 6.18.67(KU-M2, 2026-12-11). 롤백은 사람이 Limine 메뉴에서 한다. 함정 — pipefail 아래 clean | grep -q, 게이트의 clean()이 지난 로그를 지운다"
+description: "설치된 디스크의 이미지 슬롯 둘(new · old)과 1GiB ESP, 그 위에서 커널 6.18.42 → 6.18.60(KU-M0~M1, 2026-11-01) → 6.18.67(KU-M2, 2026-12-11) → 6.18.71(KU-M3, 2026-12-27). 롤백은 사람이 Limine 메뉴에서 한다. 함정 — pipefail 아래 clean | grep -q, 게이트의 clean()이 지난 로그를 지운다"
 metadata:
   node_type: memory
   type: project
@@ -23,6 +23,7 @@ design은 `docs/specs/2026-11-01-tars-kernel-upgrade-design.md`, plan은 `docs/p
 - 새 설치의 ESP는 1GiB(`MIN_DISK_BYTES` = 2 GiB + 2 MiB, 모자라면 YES 전 거절). 이미 깔린 256MiB 디스크는 `--wipe`로만 넓어진다.
 - 커널 6.18.60. 다음 longterm(7.4)이 없어 같은 줄기의 최신 패치로 갔다(사용자 결정).
 - 커널 6.18.67(KU-M2, 2026-12-11, 사용자 결정). 7.4가 아직 rc6이라 같은 줄기의 최신 패치. plan `…-ku-m2.md`.
+- 커널 6.18.71(KU-M3, 2026-12-27, 사용자 "include kernel"). 도구 패치와 한 게이트. plan `…-ku-m3.md`.
 
 ## 배운 것 — 다시 조사하지 말 것
 
@@ -47,6 +48,7 @@ design은 `docs/specs/2026-11-01-tars-kernel-upgrade-design.md`, plan은 `docs/p
 
 한 벌 102,362,098바이트(6.18.60, bzImage 8,983,552). 첫 설치 뒤 1GiB ESP의 빈 자리 968,904,704바이트. 루트 게이트 22/22 — M0 10분 26초
 (verify 8237), M1 10분 30초(prebuild 322 + lanes 306초, verify 8214). 6.18.67(KU-M2): 한 벌 144,026,924바이트(bzImage 12,223,488 ·
-initrd 131,803,436), 루트 게이트 37/37 40분 49초(verify 25,145).
+initrd 131,803,436), 루트 게이트 37/37 40분 49초(verify 25,145). 6.18.71(KU-M3): bzImage 12,235,776 · initrd 132,148,593, 한 벌
+144,384,369, 루트 게이트 34/37 51분 5초(빨간 셋 간헐, 단독 PASS).
 
 관련: [[project_disk_install]] · [[project_kernel_config]] · [[project_release]].

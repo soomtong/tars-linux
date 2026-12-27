@@ -1,6 +1,6 @@
 ---
 name: project_tool_upgrade
-description: "도구 판올림(TU-M0 2026-11-14 · TU-M1 · TU-M2 2026-12-09 닫힘) — 개발 도구 판을 대조해 올린다 · AVX2 · BMI2는 세어 남기되 막지 않는다(사용자, TU-M2 — janet 1.43.1 · duckdb 2.0.1은 SandyBridge에서 안 선다) · 이미지 · initrd · 묶음이 devlayer/snapshot 한 시각(시각을 옮기면 image build → make initrd → dev-layers) · 기다리는 글자는 -F와 정규식 꼴, 딸린 도구(npm), 서버 판까지 찾는다"
+description: "도구 판올림(TU-M0 2026-11-14 · TU-M1 · TU-M2 2026-12-09 · TU-M3 2026-12-27 닫힘) — 개발 도구 판을 대조해 올린다 · AVX2 · BMI2는 세어 남기되 막지 않는다(사용자, TU-M2 — janet 1.43.1 · duckdb 2.0.1은 SandyBridge에서 안 선다) · 이미지 · initrd · 묶음이 devlayer/snapshot 한 시각(시각을 옮기면 image build → make initrd → dev-layers) · 기다리는 글자는 -F와 정규식 꼴, 딸린 도구(npm), 서버 판까지 찾는다"
 metadata:
   node_type: memory
   type: project
@@ -27,5 +27,11 @@ TU-M2(2026-12-09): 사용자 "continue" → 이미지의 apt를 snapshot에 묶�
 9단계). 작업 중 사용자 "AVX2를 지원하지 않더라도 빌드 이미지에 추가해주세요. 타겟 시스템 관계 없이 최신 버전 탑재를 허용합니다" — design 결정 3을
 "세어 남기기만"으로 바꿨다(결정 11). 배운 것 — (1) 이미지를 바꾸면 `make initrd`가 dev-layers보다 먼저다(initrd.cpio가 옛 라이브러리다). (2) ELF의
 ISA note(x86-64-v3)는 glibc 로더가 실행 전에 막고(janet), note가 없어도 SandyBridge TCG가 BMI2 `mulx`는 막는다(duckdb) — measurements 103의 예외 119.
+
+TU-M3(2026-12-27): 사용자 "any other updates for next patch release build" → "go ahead with the small patch bumps, include kernel". 패치 열아홉 + cyber
+0.5.17, 커널 6.18.71(KU-M3)과 한 게이트. 배운 것 — (1) 위 "How to apply"의 덧붙임 디렉터리(node)를 읽지 않고 시작해 게이트 1회차가 `dev-layers`에서
+멈췄다: 판올림 전에 이 문서부터 읽고 `fd -t d . devlayer/files`. (2) rust의 dist 날짜는 `1.101.0 (… 2026-12-22)`의 커밋 날짜가 아니라 channel의
+`date =`(2026-12-24). (3) clojure-tools는 root deps(`deps.edn`)가 같으면 `clojure-m2`의 version만 맞추고 lock은 그대로. (4) 체인이 도는 중에
+manifest · `check.sh`를 고치면 그 회차는 판이 섞인다 — 멈추고 다시 돌린다.
 
 관련: [[project_odin]] (같은 날 rust 1.100.0), [[project_release]].

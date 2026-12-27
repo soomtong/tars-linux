@@ -3,7 +3,7 @@
 접두사: TU
 
 Date: 2026-11-14
-Status: 닫힘(2026-12-09, TU-M2 — 루트 게이트 36/37 뒤 devtools 체인 PASS). TU-M1도 2026-12-09(루트 게이트 36/37 뒤 devtools 체인 PASS). TU-M0은 2026-11-14(plan `docs/plans/2026-11-14-tars-tool-upgrade-tu-m0.md`).
+Status: 닫힘(2026-12-27, TU-M3 — 도구 패치 열아홉, 루트 게이트 34/37 뒤 빨간 셋 단독 PASS). TU-M2는 2026-12-09(루트 게이트 36/37 뒤 devtools 체인 PASS). TU-M1도 2026-12-09(루트 게이트 36/37 뒤 devtools 체인 PASS). TU-M0은 2026-11-14(plan `docs/plans/2026-11-14-tars-tool-upgrade-tu-m0.md`).
 
 계기: 0.2.2를 낼지 묻는 자리에서(2026-11-14) TP design 결정 3("개발 도구의 판을 올리는 것은 버전을 낼 때 한 번")이 이번 판의 일로
 떠올랐다. 사용자: "이번 판올림은 각각의 포함되는 유틸리티 랭귀지 버전을 업그레이드 하는 것으로 의미를 삼으면 되겠다." 이어서 "잠깐
@@ -182,3 +182,4 @@ InRelease 셋을 대조해 다르면 멈추고, `apt-get upgrade`로 slim에 깔
 - TU-M0 — 결정 1~4. plan `docs/plans/2026-11-14-tars-tool-upgrade-tu-m0.md`.
 - TU-M1 — 결정 5~8. plan `docs/plans/2026-12-09-tars-tool-upgrade-tu-m1.md`.
 - TU-M2 — 결정 9~12. plan `docs/plans/2026-12-09-tars-tool-upgrade-tu-m2.md`.
+- TU-M3 — 결정 없음(결정 11대로 세어 남겼다). 메이저 · 0.x 마이너가 오르지 않는 패치 열아홉. plan `docs/plans/2026-12-27-tars-tool-upgrade-tu-m3.md`.

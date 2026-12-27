@@ -1,4 +1,20 @@
-# HANDOFF: 비 데모 `tars-rain-demo`(RN-M0) 구현 끝 — 다음은 i5-10600 실기 확인, 그 결과로 0.3.2를 정한다
+# HANDOFF: 0.3.2 후보에 도구 패치 열아홉 · cyber 0.5.17 · 커널 6.18.71을 더했다 — 다음은 ISO 둘 다시 굽기와 i5-10600 실기 확인
+
+## 2026-12-27 — TU-M3 · KU-M3 · cyber 0.5.17
+
+- 사용자: "upgrade cyber lang version like before" → "any other updates for next patch release build" → "go ahead with the small patch
+  bumps, include kernel. whole rebuild is ok".
+- cyber 0.5.13 → 0.5.17(GitHub digest `a3e4b190…2dd461b`, 받은 파일과 일치). tarball 모양 그대로(실행 파일 둘 · `NEEDED` 다섯 ·
+  `RUNPATH $ORIGIN` · `GLIBC_2.28` · `%ymm` · `%zmm` · `shlx` · `mulx` 0). 깨지는 변경(리터럴 `P{x=1}` · `http://` import · 빌림 검사 등)은
+  체인의 `h.cy`와 닿지 않는다.
+- TU-M3 도구 패치 열아홉 — plan `docs/plans/2026-12-27-tars-tool-upgrade-tu-m3.md`. KU-M3 커널 6.18.71 — plan `…-ku-m3.md`.
+- 루트 게이트 34/37(51분 5초, `out/gate-logs/20261227-081509`) — 빨간 셋은 간헐(carryover 두 줄: AU-M3 underrun 두 번째, initrd inode 번호),
+  셋의 단독 재실행 PASS. 커널 경고 0.
+- 올리지 않은 것(노트를 보고 하나씩): neovim 0.13 · bun 1.5 · uv 0.14 · wasmtime 52 · ttt 2.0 · winc 0.3.1030 · plinth 0.1.2. 태그로 판을
+  모르는 python · ruby · ffmpeg · ctags, manifest `0.1.0`인 freedoom(upstream v0.13.0)은 따로 본다.
+- 게이트가 `out/`을 지워 `tars-full.iso` · `tars-gpu.iso`가 없어졌다 — commit 뒤 다시 굽는다(`make iso-full`,
+  `make iso-full DEV_LAYERS="base gpu" FULL_ISO=out/tars-gpu.iso`).
+
 
 ## 2026-12-27 — RN-M0
 

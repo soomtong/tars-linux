@@ -319,6 +319,13 @@ AU(2026-10-06)가 남긴 것.
       끼었고 같은 부팅의 `aplay` 사각파(tone=47952 · doubled=0)와 그 뒤 두 채널 판정은 멀쩡했다. 단독 재실행 PASS, 2회차 루트
       게이트도 본다. 로그 `out/gate-logs/20261031-140338/AU-M3-1/`. 판정은 안 넓혔다 — 한 번 더 겪으면 `speaker-test` 줄에서
       `Write error` 토막을 빼고 보는 것(underrun은 소리가 끊긴 것이지 채널이 바뀐 것이 아니다)이 후보다.
+      두 번째(2026-12-27, KU-M3 · TU-M3 루트 게이트, 같은 lane 17, 같은 출력) — 단독 재실행 PASS(199초). 이제 그 후보를 할지 정한다(사용자).
+- [ ] 루트 게이트의 initrd inode 대조가 쓰지 않은 파일에 빨갰다(2026-12-27, KU-M3 루트 게이트, lane 0의 TP-M1 · CR-M1).
+      `kernel/initrd.cpio was rebuilt during the run (inode 243527 -> 309063)`인데 호스트 mtime 17:25:01이 `prebuild.out`과 같고 어느 lane도
+      initrd를 만들지 않았다 — 컨테이너가 bind mount에서 본 inode 번호가 바뀐 것이다(Docker Desktop, 그날 호스트 디스크 여유 20GiB ·
+      lane 0이 dev layer 2GB를 굽는 중). 두 체인은 그 줄 전까지 판정을 다 통과했고 단독 재실행 PASS. 로그 `out/gate-logs/20261227-081509/`
+      (사본 scratchpad `gate-20261227-081509`). 다시 겪으면 `check_initrd_inode`가 inode 대신 (inode, mtime, size)나 내용 해시를 보는 것을
+      정한다 — GF design 결정 2의 "inode는 안 썼다는 사실"이라는 전제가 이 마운트에서 흔들린다.
 - [ ] 실기에서 볼 것 — `running-tars.md`의 소리 절. SOF 노트북에서 `Firmware file:` · `Topology file:` 두 줄, IPC4 `-3ch` topology 없음
       (위험 12), 잭 입력 장치가 키보드 · 포인터 판정에 안 걸리는지(위험 2).
 

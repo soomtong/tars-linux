@@ -298,9 +298,9 @@ echo "B2: as tars, cargo new and cargo build --offline made a running program ($
 
 as_tars 'mkdir -p ~/tp/gm && cd ~/tp && printf "package main\n\nimport (\n\t\"fmt\"\n\t\"runtime\"\n)\n\nfunc main() { fmt.Println(\"tp-go-\" + runtime.Version()) }\n" > h.go && s=$(date +%s%N) && go run h.go 2>&1 | sed "s/^/tp-gorun=/"; e=$(date +%s%N); echo "tp-ms-gorun=$(((e-s)/1000000))"; cp h.go gm/ && cd gm && go mod init tp 2>&1 | sed "s/^/tp-gomod: /"; s=$(date +%s%N) && go build 2>&1 | sed "s/^/tp-gobuild: /"; e=$(date +%s%N); echo "tp-ms-gobuild=$(((e-s)/1000000))"; ./tp | sed "s/^/tp-gobuilt=/"'
 wait_log_re "tp-ms-gobuild=[0-9]+" 300 || fail "go run and go build did not finish in 300s" "tp-gorun" "tp-gobuild"
-grep -aqF "tp-gorun=tp-go-go1.27.4" "$LOG" || fail "go run h.go did not print go1.27.4" "tp-gorun" "tp-go"
+grep -aqF "tp-gorun=tp-go-go1.27.5" "$LOG" || fail "go run h.go did not print go1.27.5" "tp-gorun" "tp-go"
 # 실행 결과는 ms 줄 뒤에 나온다 — 바로 grep하면 첫 판처럼 경쟁에 진다.
-wait_log "tp-gobuilt=tp-go-go1.27.4" 30 || fail "go build in a module did not make a running program" "tp-gobuild" "tp-gomod"
+wait_log "tp-gobuilt=tp-go-go1.27.5" 30 || fail "go build in a module did not make a running program" "tp-gobuild" "tp-gomod"
 echo "B2: as tars, go run ($(ms_of gorun)ms, the first build fills ~/.cache/go-build) and go build in a module ($(ms_of gobuild)ms)"
 
 # TP-M3 plan 결정 F의 스크립트 언어 아홉. 소스는 printf "%s\n" "줄" … — 인자 안의 %는 printf가 안 펴므로 안전하다.
@@ -343,7 +343,7 @@ echo "B2: as tars, cyber ran with use math ($(ms_of cyber)ms)"
 
 as_tars 'cd ~/tp && printf "%s\n" "console.log(\"tp-node-\" + process.version + \"-\" + require(\"crypto\").createHash(\"sha256\").update(\"tp\").digest(\"hex\").slice(0, 8))" > h.js && s=$(date +%s%N) && node h.js 2>&1 | sed "s/^/tp-node: /"; e=$(date +%s%N); echo "tp-ms-node=$(((e-s)/1000000))"; s=$(date +%s%N); npm --version 2>&1 | sed "s/^/tp-npm=/"; e=$(date +%s%N); echo "tp-ms-npm=$(((e-s)/1000000))"'
 wait_log_re "tp-ms-npm=[0-9]+" 60 || fail "node and npm did not finish in 60s" "tp-node" "tp-npm"
-grep -aqF "tp-node: tp-node-v26.14.0-3abd8072" "$LOG" || fail "node did not print v26.14.0 and the crypto digest" "tp-node"
+grep -aqF "tp-node: tp-node-v26.15.1-3abd8072" "$LOG" || fail "node did not print v26.15.1 and the crypto digest" "tp-node"
 grep -aqF "tp-npm=11.21.3" "$LOG" || fail "npm --version did not print 11.21.3" "tp-npm"
 echo "B2: as tars, node ran with crypto ($(ms_of node)ms) and npm answered ($(ms_of npm)ms)"
 
@@ -477,8 +477,8 @@ echo "B2: as tars, clojure ran offline from the seeded ~/.m2 ($(ms_of clojure)ms
 
 as_tars 'cci --version 2>&1 | sed "s/^/tp-m5-cci: /"; glc --version 2>&1 | sed "s/^/tp-m5-glc: /"; MANPAGER=cat man clojure 2>&1 | grep -m1 "runners to launch" | sed "s/^ */tp-m5-man=/"'
 wait_log "tp-m5-man=clj, clojure" 60 || fail "man clojure did not show the page (/usr/local/share/man)" "tp-m5-man"
-grep -aqF "tp-m5-cci: cci 0.8.1" "$LOG" || fail "cci --version did not say 0.8.1" "tp-m5-cci"
-grep -aqF "tp-m5-glc: glc 0.20.0" "$LOG" || fail "glc --version did not say 0.20.0" "tp-m5-glc"
+grep -aqF "tp-m5-cci: cci 0.9.2" "$LOG" || fail "cci --version did not say 0.9.2" "tp-m5-cci"
+grep -aqF "tp-m5-glc: glc 0.21.2" "$LOG" || fail "glc --version did not say 0.21.2" "tp-m5-glc"
 echo "B2: as tars, util's cci and glc run and man clojure reads offline"
 M5_NUMBERS="kotlinc $(ms_of kotlinc)ms, clojure $(ms_of clojure)ms"
 
@@ -850,9 +850,9 @@ grep -aqE "tars-init: overlay /usr from 13 layers in [0-9]+ms" "$LOG" || fail "i
 grep -aqF "tars-init: config shell=" "$LOG" || fail "the boot did not go on to the config line"
 as_tars 'cd ~/tp && gcc -O2 -o h2 h.c -lm -lresolv && ./h2 | sed "s/^/tp-b3-c=/"; go run h.go | sed "s/^/tp-b3-go=/"; node h.js | sed "s/^/tp-b3-node=/"; cci --version | sed "s/^/tp-b3-cci=/"; erl -noshell -eval "io:format(\"tp-b3-erl=~s~n\", [erlang:system_info(otp_release)]), halt()."; nvim --version | head -1 | sed "s/^/tp-b3-nvim=/"; rg --version | head -1 | sed "s/^/tp-b3-rg=/"; command -v java || printf "tp-%s\n" no-java'
 wait_log "tp-b3-c=tp-c-1.414-0" 180 || fail "gcc no longer works without lang-jvm" "tp-b3"
-wait_log "tp-b3-go=tp-go-go1.27.4" 60 || fail "go no longer works without lang-jvm" "tp-b3"
-wait_log "tp-b3-node=tp-node-v26.14.0-3abd8072" 60 || fail "node no longer works without lang-jvm" "tp-b3"
-wait_log "tp-b3-cci=cci 0.8.1" 30 || fail "util's cci no longer works without lang-jvm" "tp-b3"
+wait_log "tp-b3-go=tp-go-go1.27.5" 60 || fail "go no longer works without lang-jvm" "tp-b3"
+wait_log "tp-b3-node=tp-node-v26.15.1-3abd8072" 60 || fail "node no longer works without lang-jvm" "tp-b3"
+wait_log "tp-b3-cci=cci 0.9.2" 30 || fail "util's cci no longer works without lang-jvm" "tp-b3"
 wait_log "tp-b3-erl=29" 60 || fail "lang-beam's erl no longer works without lang-jvm" "tp-b3"
 wait_log "tp-b3-nvim=NVIM v0.12.7" 30 || fail "editor's nvim no longer works without lang-jvm" "tp-b3"
 wait_log "tp-b3-rg=ripgrep 16.0.0" 30 || fail "util's rg no longer works without lang-jvm" "tp-b3"

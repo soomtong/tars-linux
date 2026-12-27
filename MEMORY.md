@@ -68,7 +68,7 @@
 - [Layer dedup](docs/decisions/project_layer_dedup.md) — 묶음은 base와 겹친 것을 지운 채 구워져 base 없이 온전하지 않다(독립은 `devlayer/standalone-bundles`), emacs 뺌 · fakesteak 기본 판(LD, 2026-11-12)
 - [Display yield](docs/decisions/project_display_yield.md) — terminal은 CPU 콘솔 그대로, 프로그램이 socket으로 요청하면 DROP_MASTER로 화면을 놓는다 · 커널 동작 실측 · card0 fd가 셸로 새던 것 · 키보드는 양보 동안만 손님 uid · Ctrl+Cmd+Backspace · 묶음 gpu(SDL3 · Mesa)와 tars-gpu-demo · M0~M2 끝(2026-11-14)
 - [Odin](docs/decisions/project_odin.md) — lang-native에 그대로, 링크는 런처가 ODIN_CLANG_PATH=gcc로 · raylib .so NEEDED 예외 · rust 1.100.0 · make iso-full(OD-M0, 2026-11-14)
-- [Tool upgrade](docs/decisions/project_tool_upgrade.md) — 도구 판올림 · AVX2는 세어 남기되 막지 않는다(사용자, TU-M2) · 이미지 · initrd · 묶음이 snapshot 한 시각 · 기다리는 글자 찾는 셋(TU-M0 2026-11-14, TU-M1 · M2 2026-12-09)
+- [Tool upgrade](docs/decisions/project_tool_upgrade.md) — 도구 판올림 · AVX2는 세어 남기되 막지 않는다(사용자, TU-M2) · 이미지 · initrd · 묶음이 snapshot 한 시각 · 기다리는 글자 찾는 셋(TU-M0 2026-11-14, TU-M1 · M2 2026-12-09, TU-M3 2026-12-27)
 - [Build Version](docs/decisions/project_build_version.md) — `VERSION` + git 꼬리표가 `tars-config version`과 부팅 첫 줄에(BV-M0, 2026-10-20)
 - [Zig upgrade](docs/decisions/project_zig_upgrade.md) — Zig 0.17 이상, `**` 대신 `@splat` · ghostty를 따라 SHA로 고정, 없어진 std 선언과 대체 표(ZU, 2026-10-24) · 지금 0.17.1 + ghostty vt-1.1.0(GU-M1, 2026-12-11)
 - [Lessons Split](docs/decisions/project_lessons_split.md) — lessons.md를 허브와 measurements · dead-ends · carryover · key-files로(LS-M0, 2026-10-26)
@@ -105,7 +105,7 @@ init · 설정 · 전원
 - [Shutdown signals](docs/decisions/project_shutdown_signals.md) — 종료 때 무엇이 저장되는지는 누가 먼저 죽는지에 갈린다, TERM 뒤 HUP의 뜻
 - [Shutdown latency](docs/decisions/project_shutdown_latency.md) — PID 1이 SIGTERM 뒤에 SIGHUP도 보낸다(2.9초 → 0.13초, SL, 2026-09-13)
 - [Disk install](docs/decisions/project_disk_install.md) — `tars-install`이 ESP와 설정 파티션을 만들고 디스크로 뜬다(DI, 2026-09-23) · 설치된 부팅의 5초 기다림 · 4Kn · 옛 ISO 서명(DC, 2026-09-26)
-- [Kernel upgrade](docs/decisions/project_kernel_upgrade.md) — 이미지 슬롯 둘 · 1GiB ESP · Limine 메뉴의 old 엔트리, 커널 6.18.67(KU-M0~M1 2026-11-01, KU-M2 2026-12-11)
+- [Kernel upgrade](docs/decisions/project_kernel_upgrade.md) — 이미지 슬롯 둘 · 1GiB ESP · Limine 메뉴의 old 엔트리, 커널 6.18.71(KU-M0~M1 2026-11-01, KU-M2 2026-12-11, KU-M3 2026-12-27)
 - [Bluetooth](docs/decisions/project_bluetooth.md) — 커널 BT 스택 + BlueZ · dbus-daemon을 init이 감독, `bluetooth=on`, 키는 `/config/bluetooth`, vhci 게이트(BT-M0~M2, 2026-11-02)
 - [Keyboard Hotplug](docs/decisions/project_keyboard_hotplug.md) — terminal이 키보드를 포인터의 길로 열고 여럿이 상태 하나를 쓴다, 빠지면 `releaseHeld`(KH-M0~M2, 2026-11-02)
 - [Home Partition](docs/decisions/project_home_partition.md) — p3 ext4 `/home`, 설치 때 계정 하나, 화면 셸은 사용자, `/config` 쓰기는 sudo(HP-M0~M2, 2026-11-03)
