@@ -52,13 +52,13 @@ else
 fi
 
 # 2. Zig 서식. 디렉터리는 재귀다.
-zig fmt --check init/build.zig terminal/build.zig toolkit/build.zig init/src terminal/src toolkit/src shared devlayer/manifest-gen.zig || failed+=(zig-fmt)
+zig fmt --check init/build.zig terminal/build.zig toolkit/build.zig rain/build.zig init/src terminal/src toolkit/src rain/src shared devlayer/manifest-gen.zig || failed+=(zig-fmt)
 
 # 3. Zig 문법. 컨테이너 컴파일러가 거부하지 않는 문법이 다시 들어오는 것을 여기서 본다(ZU).
 ast_failed=0
 while IFS= read -r f; do
   zig ast-check "$f" || { echo "ast-check FAIL $f"; ast_failed=1; }
-done < <(find init/src terminal/src toolkit/src shared devlayer/manifest-gen.zig -name '*.zig' | sort)
+done < <(find init/src terminal/src toolkit/src rain/src shared devlayer/manifest-gen.zig -name '*.zig' | sort)
 [ "$ast_failed" = 0 ] || failed+=(zig-ast-check)
 
 # 4. shared/의 순수 검사. libc · 시스템 콜이 없어 어느 호스트에서나 돈다(SA-M1).
@@ -72,6 +72,10 @@ zig run shared/display_proto_test.zig || failed+=(shared-test)
 #    컨테이너의 몫이라 여기 없다(design 확인 5).
 mkdir -p out/quick
 (cd init && zig build --prefix ../out/quick/init --cache-dir ../out/quick/init-cache) || failed+=(init-build)
+
+#    rain/도 여기서 본다(RN-M0) — 크로스 빌드와, GL을 안 부르는 domain 검사(각본 · 물 · 와이퍼). libc만 쓰고 vendor가 없어
+#    어느 호스트에서나 선다.
+(cd rain && zig build test install --prefix ../out/quick/rain --cache-dir ../out/quick/rain-cache) || failed+=(rain)
 
 # 6. 첫걸음 안내(docs/help/*.md)의 tars-config · tars-service 하위 명령과 tars-help 주제가 실제와 맞는가(FS-M0 plan 결정 D).
 #    문서가 기능보다 늦게 고쳐지는 것을 이름만이라도 잡는다 — 옵션 · 키 이름 · 순서는 사람이 본다.

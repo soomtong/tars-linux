@@ -47,6 +47,8 @@ Wayland 앱은 셸에서 그냥 띄웁니다(`WAYLAND_DISPLAY`가 잡혀 있습�
 `tars-fullscreen tars-kms-fill CC6666 5`는 화면을 5초 동안 한 색으로 칠하는 시험이고, `tars-kms-fill CC6666 0 --keys`는 `Esc`를 칠 때까지입니다.
 `tars-fullscreen tars-gpu-demo`는 SDL3 · OpenGL ES로 움직이는 색 띠를 그리고 친 키의 이름을 보여 줍니다(`Esc`로 끝). gpu 묶음(SDL3 · Mesa)이
 있어야 하고, SDL3로 만든 다른 프로그램도 같은 길로 뜹니다. 그린 드라이버는 `tars-gpu-demo 2>/tmp/gpu.log`의 `gl` 줄에 있습니다.
+`tars-fullscreen tars-rain-demo`는 폭우 속 모텔 앞에 세운 차 안의 20초를 되풀이합니다(`Esc`로 끝). 계기판 시계는 지금 시각입니다(`tars-config`의 timezone). gpu 묶음과 실제 GPU가 있어야 하고, 없으면 까닭을 말하고 끝납니다.
+느린 GPU에서는 처음 몇 초에서 십몇 초 동안 검은 화면입니다(빛을 셈하는 시간). `tars-rain-demo --window 960x540 &`는 창으로 띄웁니다.
 GPU 데모 판(묶음이 base와 gpu 둘뿐인 기계)은 부팅하면 첫 패널이 이 데모를 스스로 띄웁니다. `Esc`로 끝내면 셸이 남고, 그때의 줄은 `/tmp/gpu-demo.log`에 있습니다.
 
 ## 한/영

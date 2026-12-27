@@ -50,3 +50,4 @@ initrd가 이긴다(TP design 결정 4). 같은 이름이 다른 경로에 있�
 | 2026-11-20 | 사람이 치는 파티션 도구(PT design) | initrd에 fdisk · cfdisk(B — 설치 전 · 복구). sfdisk(A)와 한 패키지 · 한 엔진이라 같은 일을 하는 gdisk · cgdisk · parted는 안 넣었다. 새 공용 라이브러리는 libmount 하나(cfdisk) |
 | 2026-11-20 | TK-M0: 툴킷의 시험 앱 `tars-tk-demo`(+ libwayland-client · libffi 사슬, `tars-wl-test`와 같다)와 글꼴 Pretendard Regular .otf(1.57 MB) | A — 게이트 판정이 셸에서 부르고(`toolkit` 체인), 글꼴은 TARS 번들 앱이 `/vendor/fonts/`에서 연다(TK design 결정 6). 새 공용 라이브러리 사슬 없음 |
 | 2026-11-21 | TK-M3: 첫 앱 `tars-files`(파일 관리자, `toolkit/src/files/`, 사본 1.18 MB · gzip 약 0.5 MB) | A — TARS 번들 앱이고 사용자가 셸에서 부른다(`docs/help/desk.md`), 게이트 판정도 부른다(`toolkit` 체인 15~18). 사슬은 `tars-tk-demo`와 같다(libwayland-client · libffi) — 새 공용 라이브러리 없음 |
+| 2026-12-27 | RN-M0: 비 데모 `tars-rain-demo`(`rain/`, strip 뒤 0.74 MB) | A — 게이트 판정이 셸에서 부른다(display 체인 11 · 15b), 사용자가 셸에서 부른다(`docs/help/desk.md`). `tars-gpu-demo`와 같은 사슬 — SDL3 · EGL은 gpu 묶음에서 dlopen, 새 공용 라이브러리 없음 |

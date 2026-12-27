@@ -1,4 +1,12 @@
-# HANDOFF: browser 묶음에 CPUI 앱 Winc · Plinth를 실었다(CA-M1) — 다음은 i5-10600 실기 확인, 그 결과로 0.3.2를 정한다
+# HANDOFF: 비 데모 `tars-rain-demo`(RN-M0) 구현 끝 — 다음은 i5-10600 실기 확인, 그 결과로 0.3.2를 정한다
+
+## 2026-12-27 — RN-M0
+
+- `rain/`에 GLES 3.0 렌더러와 20초 영화. design `docs/specs/2026-12-27-tars-rain-demo-design.md`, plan `docs/plans/2026-12-27-tars-rain-demo-rn-m0.md`.
+- `make quick` PASS, display 체인 단독 PASS(판정 11 · 15b). 루트 게이트는 안 돌렸다 — `out/`을 지워 실기용 ISO가 사라진다.
+- 영상은 `out/tars-rain-demo.mp4`(1080p60, 저장소 밖 취급). 실기용 ISO는 `out/tars-full-rain.iso`(`make iso-full FULL_ISO=out/tars-full-rain.iso`). 앞선 `out/tars-full.iso`에는 이 데모가 없다.
+- 실기에서 볼 것은 carryover "RN-M0이 남긴 것". UHD 630의 초당 장수와 시작 시간은 셈일 뿐이다.
+
 
 ## 2026-12-18 — CA(CPUI Apps) 끝
 

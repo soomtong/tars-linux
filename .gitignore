@@ -35,6 +35,10 @@ toolkit/zig-out/
 toolkit/zig-pkg/
 toolkit/.zig-cache/
 
+# RN-M0: 비 데모의 build 산출물.
+rain/zig-out/
+rain/.zig-cache/
+
 *.ppm
 *.png
 # 위 둘은 게이트의 screendump 산출물을 막는다. 검사 입력은 예외다(TG-M3).

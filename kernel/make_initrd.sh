@@ -182,6 +182,10 @@ chmod 0755 "$WORKDIR/usr/bin/tars-kms-fill"
 # 한 줄 찍고 끝난다.
 cp ../init/zig-out/bin/tars-gpu-demo "$WORKDIR/usr/bin/tars-gpu-demo"
 chmod 0755 "$WORKDIR/usr/bin/tars-gpu-demo"
+# RN-M0: 앞유리의 비를 GPU로 그리는 20초짜리 데모(rain/, terminal/prepare.sh 끝이 짓는다). tars-gpu-demo와 같은 사슬 —
+# glibc 동적이고 SDL3 · EGL은 gpu 묶음의 것을 dlopen한다. /usr/bin인 이유도 같다(게이트 판정이 셸에서 부른다, initrd 기준 A).
+cp ../rain/zig-out/bin/tars-rain-demo "$WORKDIR/usr/bin/tars-rain-demo"
+chmod 0755 "$WORKDIR/usr/bin/tars-rain-demo"
 # WY-M0: 게이트의 Wayland 테스트 클라이언트(WY design 결정 13). terminal의 build에서 나온다(서버와 같은 스캐너).
 # tars-gpu-demo처럼 glibc 동적이고, NEEDED의 libwayland-client.so.0(과 그 libffi.so.8)은 아래 copy_lib_deps가 싣는다.
 # /usr/bin인 이유는 tars-kms-fill과 같다 — 게이트 판정이 셸에서 부른다(initrd 기준 A).
@@ -214,7 +218,7 @@ chmod 0755 "$WORKDIR/terminal"
 # 남는다. sysroot의 도구는 이미 strip돼 있다(실측 2).
 #
 # 컨테이너가 arm64라 그냥 strip은 x86_64 ELF를 못 읽는다(실측 4).
-OWN_BINS=(init usr/bin/tars-install usr/bin/tars-service usr/bin/tars-config usr/bin/tars-fullscreen usr/bin/tars-kms-fill usr/bin/tars-gpu-demo usr/bin/tars-wl-test usr/bin/tars-tk-demo usr/bin/tars-files terminal)
+OWN_BINS=(init usr/bin/tars-install usr/bin/tars-service usr/bin/tars-config usr/bin/tars-fullscreen usr/bin/tars-kms-fill usr/bin/tars-gpu-demo usr/bin/tars-rain-demo usr/bin/tars-wl-test usr/bin/tars-tk-demo usr/bin/tars-files terminal)
 if ! command -v x86_64-linux-gnu-strip >/dev/null; then
   echo "make_initrd: x86_64-linux-gnu-strip not found" >&2
   echo "             devcontainer/Dockerfile installs it with the x86-64 binutils" >&2
@@ -233,6 +237,7 @@ cp ../toolkit/vendor/fonts/Pretendard-Regular.otf "$WORKDIR/vendor/fonts/Pretend
 # (ZM-M1). terminal은 glibc 동적 링크다.
 copy_lib_deps "$WORKDIR/terminal"
 copy_lib_deps "$WORKDIR/usr/bin/tars-gpu-demo"
+copy_lib_deps "$WORKDIR/usr/bin/tars-rain-demo"
 copy_lib_deps "$WORKDIR/usr/bin/tars-wl-test"
 copy_lib_deps "$WORKDIR/usr/bin/tars-tk-demo"
 copy_lib_deps "$WORKDIR/usr/bin/tars-files"

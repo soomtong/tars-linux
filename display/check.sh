@@ -486,6 +486,14 @@ wait_for_screen 'tars-gpu-demo: libSDL3.so.0 not found' ||
 wait_for_screen 'g0-1' ||
   report_failure "(11) tars-gpu-demo did not exit 1 without the bundle"
 echo "(11) no bundle: 'libSDL3.so.0 not found', exit 1"
+# RN-M0: tars-rain-demo도 같은 까닭을 같은 꼴로 말한다.
+# shellcheck disable=SC2016 # 게스트의 fish가 펼칠 글자다.
+type_line 'tars-rain-demo; echo r0-$status'
+wait_for_screen 'tars-rain-demo: libSDL3.so.0 not found' ||
+  report_failure "(11) tars-rain-demo did not say libSDL3.so.0 is missing"
+wait_for_screen 'r0-1' ||
+  report_failure "(11) tars-rain-demo did not exit 1 without the bundle"
+echo "(11) tars-rain-demo says the same and exits 1"
 stop_boot
 
 # ══ 부팅 3 — 사용자 dyuser, 홈 디스크에 base · gpu 묶음 ═══════════════════
@@ -612,6 +620,28 @@ if tlog | grep -aE 'tars-init: restarting|terminal: display> (waiting for master
 fi
 screendump "$SHOT" || report_failure "(15) screendump did not write ${SHOT}"
 echo "(15) the shell answers on a redrawn console; no restart"
+
+# ── 판정 15b: GPU가 없으면 비 데모는 까닭을 말하고 화면을 돌려준다(RN-M0) ────
+#
+# QEMU의 virtio-gpu에는 3D가 없어 Mesa가 llvmpipe(CPU)를 준다. tars-rain-demo는 화면과 GLES 3 문맥까지 연 뒤 그것을 보고
+# 거절한다 — 그래서 이 판정은 KMSDRM · 문맥 · 드라이버 물음까지의 길도 함께 본다. 그리는 것은 여기서 안 본다: TCG의
+# llvmpipe로는 첫 장면의 빛(path tracing)만 몇십 분이다. 화면의 그림은 실기와 개발 컨테이너의 Mesa가 본다(RN design).
+echo "=== (15b) without a GPU tars-rain-demo says why, exits 1 and the console comes back ==="
+# shellcheck disable=SC2016 # 게스트의 fish가 펼칠 글자다.
+type_line 'tars-fullscreen tars-rain-demo 2> /tmp/r1.log; echo r1-$status'
+wait_for_count "$YIELD" 4 ||
+  report_failure "(15b) no 'display> yield' for tars-rain-demo"
+wait_for_count "$RECLAIM" 4 ||
+  report_failure "(15b) the screen did not come back after tars-rain-demo refused"
+wait_for_screen 'r1-1' ||
+  report_failure "(15b) tars-rain-demo did not exit 1 without a GPU"
+type_line "echo r2-(grep -cE 'video kmsdrm|gl llvmpipe|no GPU: the driver is llvmpipe' /tmp/r1.log)"
+if ! wait_for_screen 'r2-3'; then
+  type_line 'cat /tmp/r1.log'
+  sleep 2
+  report_failure "(15b) the log lacks video kmsdrm, gl llvmpipe or the 'no GPU' line (its log is on the screen)"
+fi
+echo "(15b) tars-rain-demo opened KMSDRM and GLES 3, saw llvmpipe, said 'no GPU' and left with 1"
 
 # ── 판정 16a~16d: SDL3 데모가 Wayland 창으로 셸 오른쪽 column에(WY-M2) ────────
 #

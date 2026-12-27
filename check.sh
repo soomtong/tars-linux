@@ -12,7 +12,7 @@ cd "$(dirname "$0")" || exit 1
 # 이 셋은 네트워크가 있어야만 복구되므로, clean 대상에 넣으면 매 회차 수백
 # MB를 다시 받고 오프라인에서는 아예 복구가 불가능하다.
 clean() {
-  rm -rf kernel/build init/zig-out init/.zig-cache terminal/zig-out terminal/.zig-cache toolkit/zig-out toolkit/.zig-cache out
+  rm -rf kernel/build init/zig-out init/.zig-cache terminal/zig-out terminal/.zig-cache toolkit/zig-out toolkit/.zig-cache rain/zig-out rain/.zig-cache out
 }
 
 # GL-M0: 체인이 자기가 부팅할 것을 스스로 빌드하는지 확인한다.

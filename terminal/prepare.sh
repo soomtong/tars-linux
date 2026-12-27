@@ -26,3 +26,5 @@ zig build
 # 빌려 가므로 위 vendor 스크립트 뒤다. 여기서 부르는 것은 make_initrd.sh가 `tars-tk-demo`를 복사하기 때문이고, 체인들의
 # BUILD_STEPS(루트 check.sh)를 늘리지 않으려는 것이다.
 (cd ../toolkit && zig build)
+# RN-M0: 모텔 앞 폭우 데모 `tars-rain-demo`(rain/). 여기서 부르는 까닭은 바로 위와 같다.
+(cd ../rain && zig build)

@@ -3,6 +3,13 @@
 `docs/guides/lessons.md`(허브)에서 2026-10-26에 떼어 냈다(LS-M0). 규칙 — 줄 번호를 적지 않는다, 낡은 항목은 고치거나
 지운다, 서브프로젝트 하나에만 해당하는 것은 그 design에 — 은 허브의 것을 따른다.
 
+RN-M0(비 데모, 2026-12-27)이 남긴 것.
+
+- [ ] i5-10600 · UHD 630 실기에서 볼 것: `tars-fullscreen tars-rain-demo 2>/tmp/rain.log`. `a full frame takes`(셈으로는 25ms 이상) · 고른 비율과 초당 장수 ·
+      `light ready in`(셈으로는 10초 안팎) · `Esc`로 끝낸 뒤의 `frames N in Mms`. 시계가 맞는 시각인가. 30장이 안 나오면 `renderer.zig`의 `wet_size`와 `exposures`가 먼저 줄일 자리다.
+- [ ] 루트 게이트를 안 돌렸다(`out/`의 실기용 ISO를 지운다). 다음 게이트에서 함께 본다.
+- [ ] GPU 데모 판의 자동 실행을 `tars-gpu-demo`에서 이것으로 바꿀지는 사용자가 정한다(`devlayer/files/gpu/etc/fish/conf.d/90-gpu-demo.fish`).
+
 라즈베리파이 검토(2026-12-11, 사용자 "라즈베리파이 1에서 최신 5까지" → "아직 먼 이야기"). 착수하지 않았다 — 열 때 다시 조사하지 않도록 남긴다.
 
 - [ ] 대상은 aarch64 하나로 한다(Pi 2 v1.2 · 3 · 3B+ · Zero 2 W · 4 · 400 · 5). 이유는 ISA가 셋으로 갈리기 때문이다.
