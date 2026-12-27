@@ -19,7 +19,7 @@ cd "$(dirname "$0")" || exit 1
 #   DY-M2: 부팅 3은 홈 디스크의 .tars/layers에 base · gpu 묶음을 얹고 `tars-fullscreen tars-gpu-demo`가 SDL3(KMSDRM) +
 #   OpenGL ES(Mesa)로 화면을 그리며 키를 udevd 없이 받는 것을 본다(결정 10, M2 plan 확인 3). 묶음이 없는 부팅 2에서는
 #   데모가 이유를 말하고 1로 끝난다.
-#   DY-M3: 부팅 3처럼 얹힌 묶음이 base · gpu 둘뿐이면(GPU 데모 판) 첫 패널이 데모를 스스로 화면 가득 띄우고 Esc로 셸에 돌아온다.
+#   DY-M3: 부팅 3처럼 얹힌 묶음이 base · gpu 둘뿐이면(GPU 데모 판) 첫 패널이 tars-rain-demo를 스스로 띄우고, 끝나면 셸에 돌아온다.
 #   WY-M2: 부팅 3의 셸에서 `tars-gpu-demo --window 640x400`을 그냥 치면 SDL3가 Wayland를 골라 terminal의 서버에 창이 되고 셸
 #   오른쪽 column에 그린다(Mesa swrast → wl_shm). 클릭이 키보드를 그 창에 주고 셸 클릭이 되찾으며 Cmd+Q에 스스로 끝난다(판정 16a~16d).
 #   이 부팅에는 USB 마우스가 하나 있다.
@@ -540,20 +540,22 @@ wait_for_log 'tars-init: overlay /usr from 2 layers in [0-9]+ms' ||
 echo "(12) overlay /usr from 2 layers"
 
 # ── 판정 12a: base · gpu 둘뿐이라 첫 패널이 데모를 스스로 띄운다(DY-M3) ──────
-echo "=== (12a) with only base and gpu the first panel starts tars-gpu-demo by itself ==="
+#
+# 띄우는 것은 tars-rain-demo다(RN-M0, 사용자 2026-12-27). QEMU에는 GPU가 없어 데모가 거절한다 — 그래서 여기서 보는 것은 스스로 떴는가,
+# 까닭이 셸에 보이는가, 화면과 프롬프트가 돌아오는가다. 그리는 것과 Esc는 판정 13이 tars-gpu-demo로 본다.
+echo "=== (12a) with only base and gpu the first panel starts tars-rain-demo by itself ==="
 wait_for_count "$YIELD" 1 ||
   report_failure "(12a) the gpu autorun did not ask for the screen (no 'display> yield')"
-wait_for_motion ||
-  report_failure "(12a) the autorun demo is not drawing (${LAST_BGS:-no shot})"
-type_keys esc
 wait_for_count "$RECLAIM" 1 ||
-  report_failure "(12a) Esc did not end the autorun demo (no 'display> reclaim')"
+  report_failure "(12a) the screen did not come back after the autorun demo (no 'display> reclaim')"
+wait_for_screen 'tars-rain-demo: no GPU: the driver is llvmpipe' ||
+  report_failure "(12a) the shell does not show why the autorun demo refused"
 wait_for_screen "${USER_NAME}@tars" ||
   report_failure "(12a) the ${USER_NAME} prompt did not show up after the autorun demo"
 type_line "echo a1-(grep -c 'video kmsdrm' /tmp/gpu-demo.log)"
 wait_for_screen 'a1-1' ||
   report_failure "(12a) the autorun demo left no 'video kmsdrm' in /tmp/gpu-demo.log"
-echo "(12a) the first panel ran tars-gpu-demo full screen by itself; Esc gave the shell back"
+echo "(12a) the first panel ran tars-rain-demo by itself; without a GPU the shell shows why and has its prompt"
 
 # ── 판정 13: 데모가 GPU로 그리고 키를 받는다 ─────────────────────────────
 echo "=== (13) tars-fullscreen tars-gpu-demo draws with SDL3 + GLES and gets the keys ==="
@@ -764,4 +766,4 @@ fi
 echo "(16d) Cmd+Q ended the demo by itself (${FPS_LINE}), the column went"
 stop_boot
 
-echo "PASS: DY-M2 · WY-M2 — init opens /dev/dri to video; terminal yields the screen over /run/tars/display.sock and hands the inputs to the program's uid only while it runs; keys go to the program, not the shell; Ctrl+Cmd+Backspace ends a stuck program (SIGTERM, SIGKILL after 2s); a terminal restarted while yielded waits for master instead of dying; with the gpu bundle tars-gpu-demo draws through SDL3 KMSDRM and OpenGL ES and gets the keys without udevd; with only base and gpu the first panel starts it by itself (DY-M3); typed in the shell with --window it is an SDL3 Wayland window in the column right of the shell, a click gives it the keys and Cmd+Q ends it (WY-M2)"
+echo "PASS: DY-M2 · WY-M2 — init opens /dev/dri to video; terminal yields the screen over /run/tars/display.sock and hands the inputs to the program's uid only while it runs; keys go to the program, not the shell; Ctrl+Cmd+Backspace ends a stuck program (SIGTERM, SIGKILL after 2s); a terminal restarted while yielded waits for master instead of dying; with the gpu bundle tars-gpu-demo draws through SDL3 KMSDRM and OpenGL ES and gets the keys without udevd; with only base and gpu the first panel starts tars-rain-demo by itself (DY-M3 · RN-M0); typed in the shell with --window it is an SDL3 Wayland window in the column right of the shell, a click gives it the keys and Cmd+Q ends it (WY-M2)"

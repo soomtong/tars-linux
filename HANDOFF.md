@@ -5,6 +5,8 @@
 - `rain/`에 GLES 3.0 렌더러와 20초 영화. design `docs/specs/2026-12-27-tars-rain-demo-design.md`, plan `docs/plans/2026-12-27-tars-rain-demo-rn-m0.md`.
 - `make quick` PASS, display 체인 단독 PASS(판정 11 · 15b). 루트 게이트는 안 돌렸다 — `out/`을 지워 실기용 ISO가 사라진다.
 - 영상은 `out/tars-rain-demo.mp4`(1080p60, 저장소 밖 취급). 실기용 ISO는 `out/tars-full-rain.iso`(`make iso-full FULL_ISO=out/tars-full-rain.iso`). 앞선 `out/tars-full.iso`에는 이 데모가 없다.
+- GPU 데모 판의 자동 실행을 이 데모로 바꿨다(`devlayer/files/gpu/`, display 판정 12a). ISO는 `out/tars-gpu-rain.iso`
+  (`make iso-full DEV_LAYERS="base gpu" FULL_ISO=out/tars-gpu-rain.iso` — `make iso`는 `out/tars.iso`를 덮는다). 설치한 뒤의 부팅에서 뜬다.
 - 실기에서 볼 것은 carryover "RN-M0이 남긴 것". UHD 630의 초당 장수와 시작 시간은 셈일 뿐이다.
 
 

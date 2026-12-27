@@ -8,7 +8,6 @@ RN-M0(비 데모, 2026-12-27)이 남긴 것.
 - [ ] i5-10600 · UHD 630 실기에서 볼 것: `tars-fullscreen tars-rain-demo 2>/tmp/rain.log`. `a full frame takes`(셈으로는 25ms 이상) · 고른 비율과 초당 장수 ·
       `light ready in`(셈으로는 10초 안팎) · `Esc`로 끝낸 뒤의 `frames N in Mms`. 시계가 맞는 시각인가. 30장이 안 나오면 `renderer.zig`의 `wet_size`와 `exposures`가 먼저 줄일 자리다.
 - [ ] 루트 게이트를 안 돌렸다(`out/`의 실기용 ISO를 지운다). 다음 게이트에서 함께 본다.
-- [ ] GPU 데모 판의 자동 실행을 `tars-gpu-demo`에서 이것으로 바꿀지는 사용자가 정한다(`devlayer/files/gpu/etc/fish/conf.d/90-gpu-demo.fish`).
 
 라즈베리파이 검토(2026-12-11, 사용자 "라즈베리파이 1에서 최신 5까지" → "아직 먼 이야기"). 착수하지 않았다 — 열 때 다시 조사하지 않도록 남긴다.
 
