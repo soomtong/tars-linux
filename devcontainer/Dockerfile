@@ -13,7 +13,9 @@ FROM debian:trixie-20261123-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e7436
 # 저장소를 한 시각으로 바꾼다(devlayer/harvest.sh와 같은 일). slim의 live 목록은 지운다 — 남으면 두 시각이 섞인다. 서명은 slim의
 # debian-archive-keyring이 검증하고, security · updates의 Release는 약 1주로 만료되므로 check-valid-until=no. 받은 InRelease 셋을
 # 아래 세 줄(devlayer/snapshot과 같은 꼴)과 대조한 뒤 slim에 깔린 것을 그 시각의 판으로 올린다. 뒤의 apt-get update는 모두 이 목록이다.
-ENV TARS_SNAPSHOT=20261209T000000Z
+# 시각은 둥근 값이 아니라 저장소에 실제로 있는 스냅숏의 시각(여기서는 debian의 14:43:13Z)으로 적는다. snapshot은 들여오기가 늦어, 아직 안
+# 들어온 구간의 둥근 시각은 나중에 들어온 스냅숏으로 다시 풀린다 — 20261209T000000Z가 security 14:08Z에서 23:26Z로 옮겨 갔다(2026-12-27).
+ENV TARS_SNAPSHOT=20261208T144313Z
 RUN rm -f /etc/apt/sources.list.d/debian.sources /etc/apt/sources.list \
     && echo 'Acquire::Retries "5";' >/etc/apt/apt.conf.d/80-tars-retries \
     && for s in debian/trixie debian/trixie-updates debian-security/trixie-security; do \

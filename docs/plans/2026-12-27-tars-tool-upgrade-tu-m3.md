@@ -64,3 +64,18 @@ Ex mode는 `1q:`, `.` 반복, 디렉터리 버퍼, ruler가 오른쪽 아래 칸
 - 판 글자: manifest 세 줄과 `devtools/check.sh`의 B3 판정(`NVIM v0.13.0`). 덧붙임 디렉터리는 없다(`fd -t d . devlayer/files`).
 - `make quick` PASS, devtools 체인 단독 PASS(빌드 뒤 1089s) — `tp-m7-nvts=translation_unit` · `nvsaved=1` · `nvman` · `tp-b3-nvim=NVIM v0.13.0`,
   nvim 871ms.
+
+## 뒤에 붙인 것 2 — snapshot 시각과 거두기 이미지 (2026-12-28)
+
+사용자가 캐시를 모두 지우게 한 뒤(`devlayer/cache` · `devlayer/build` · `kernel/src` 등) GPU 데모 ISO를 굽자 거두기가 두 번 멈췄다. 둘 다 캐시가
+가려 온 것이다. 사용자 "snapshot 시각과 harvest 이미지 고정 수정해줘".
+
+1. `debian-security trixie-security InRelease at 20261209T000000Z is e6107210…, devlayer/snapshot says 3a52f54f…`. 고정해 둔 값은 스냅숏
+   `20261208T140835Z`(Date 14:07:59)의 것이다 — 12-09 새벽에는 그 뒤가 아직 안 들어와 있었고, 지금은 17:06Z ~ 23:26Z 열한 개가 들어와 같은
+   시각이 23:26Z로 풀린다. 세 고정값을 함께 내는 시각은 debian의 스냅숏 `20261208T144313Z`(trixie `bfacad4c` · updates `dcc75aa9`, security는
+   14:08:35Z로 `3a52f54f`)다 — 이미지가 apt를 돈 실제 순간이다. `devlayer/snapshot`과 Dockerfile의 `TARS_SNAPSHOT`을 옮겼다. InRelease 세 줄은 그대로.
+2. `libc6-dev:amd64 Depends libc6 (= 2.41-12+deb13u5)` — 거두기의 `debian:trixie-slim`이 12-18판(libc6 deb13u6)으로 바뀌어 apt가 판을 내려야
+   했다. `DEV_HARVEST_IMAGE`를 Dockerfile의 `FROM`(`trixie-20261123-slim@sha256:8aa5a7bf…`, libc6 deb13u5)에서 읽게 했다 — 한 곳에 적는다.
+
+ISO는 먼저 덮어쓰기(`DEV_SNAPSHOT=20261208T144313Z DEV_HARVEST_IMAGE=debian:trixie-20261123-slim`)로 구웠고, harvest 줄이 찍은 InRelease 셋이
+고정값과 같았다. 고친 뒤 결과는 아래.

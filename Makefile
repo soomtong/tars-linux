@@ -276,9 +276,11 @@ iso-full: initrd
 # TOML을 못 읽고 그 TSV만 읽는다. 컴파일 캐시를 devlayer/build/zig-cache에 두어 두 번째부터는 빠르다.
 # browser(CR-M1)는 게이트가 굽는 목록에 들지만 기본 판 ISO에는 안 실린다 — `make iso`는 ISO_LAYERS만 보고 릴리스의 판들은 묶음을
 # 이름으로 적는다(project_release 절차 3). 이 목록 전부를 싣는 것은 로컬 판 iso-full뿐이다.
+# DEV_HARVEST_IMAGE: 거두기 컨테이너. 개발 이미지와 같은 날짜 · digest의 slim(Dockerfile의 FROM)이다 — 떠도는 trixie-slim은 snapshot 시각보다
+# 새 libc6를 들고 와 apt가 판을 내리려다 멈췄다(2026-12-27, deb13u6 > deb13u5).
 # DEV_SNAPSHOT(CR-M1 plan 확정 1): 거두기의 snapshot.debian.org 시각. 비면 devlayer/snapshot의 값이다 — 판올림을 시험할 때만 준다.
 DEV_LAYERS        ?= base container docs editor lang-beam lang-jvm lang-native lang-script media server util fakesteak gpu doom browser
-DEV_HARVEST_IMAGE ?= debian:trixie-slim
+DEV_HARVEST_IMAGE ?= $(shell sed -n 's/^FROM //p' devcontainer/Dockerfile)
 DEV_SNAPSHOT      ?=
 DEV_MEASURE       ?=
 DEV_COMP          ?=

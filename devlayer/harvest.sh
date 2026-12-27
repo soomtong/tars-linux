@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 개발 도구 층의 `debian` · `vendor-repo` 줄을 거둔다(TP design 결정 2, TP-M0 plan 결정 A · E, vendor-repo는 TP-M10 plan 결정 A).
 #
-# 버리는 amd64 컨테이너(`--platform=linux/amd64 debian:trixie-slim`) 안에서 돈다 — make dev-layers가 띄운다. 개발
+# 버리는 amd64 컨테이너(`--platform=linux/amd64`, 개발 이미지의 FROM과 같은 날짜 · digest의 trixie-slim) 안에서 돈다 — make dev-layers가 띄운다. 개발
 # 컨테이너는 arm64라 amd64 패키지의 postinst를 못 돌린다(plan 확인 1). 여기서는 진짜로 apt-get install하고(postinst
 # · alternatives까지), 설치 전후의 /usr · /etc를 비교해 새로 생기거나 바뀐 것만 tar 하나로 내놓는다:
 #
@@ -49,8 +49,9 @@ done
 # 파일의 둘째 줄부터는 그 시각의 InRelease 셋의 sha256이다(`sha256  archive  suite`, CR-M1 단계 B). 받는 길은 http이고 만료 검사를 껐으므로,
 # 서명만으로는 "Debian이 언젠가 낸 Release"까지만 지킨다 — 중간자가 서명이 유효한 더 옛 InRelease를 내주면(freeze · replay) 판을 안 적은
 # 의존 폐포가 옛 판으로 풀린다. InRelease가 Packages 색인의 해시를, 색인이 .deb의 해시를 담으므로 이 셋을 대조하면 폐포 전체가 내용으로
-# 고정된다. snapshot.debian.org는 시각을 내용 주소(/file/<sha1>/InRelease)로 돌려 같은 시각에 늘 같은 바이트를 내고, apt는 그것을 바이트 그대로
-# /var/lib/apt/lists/에 둔다(단계 B에서 두 번 받아 확인).
+# 고정된다. snapshot.debian.org는 시각을 내용 주소(/file/<sha1>/InRelease)로 돌려 같은 시각에 같은 바이트를 내고, apt는 그것을 바이트 그대로
+# /var/lib/apt/lists/에 둔다(단계 B에서 두 번 받아 확인). "같은 시각"은 그 시각까지 들여오기가 끝났을 때만이다 — 그래서 시각은 실제 스냅숏의
+# 시각으로 적는다(Dockerfile의 TARS_SNAPSHOT 주석).
 # DEV_SNAPSHOT으로 파일과 다른 시각을 주면(판올림 시험) 대조할 값이 없다 — 구한 셋을 찍어(파일에 옮겨 적을 수 있게) 경고하고 진행하며,
 # 그 사실을 <묶음>.harvest.log의 snapshot 줄에 남긴다.
 snap_file="$(grep -vE '^[[:space:]]*(#|$)' devlayer/snapshot)"

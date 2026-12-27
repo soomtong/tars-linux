@@ -412,11 +412,17 @@ random: crng init done`으로 빨갰고(`wait_for_at`의 `ink=118$`), 같은 판
 - security · updates의 Release는 약 1주로 만료된다. 지난 시각이면 apt가 `is expired (invalid since …)`로 rc 100 — sources 줄에
   `[check-valid-until=no]`를 둔다. 서명 + 만료 끔은 freeze를 못 막는다(중간자가 서명이 유효한 더 옛 InRelease를 내준다) — 그래서 받은 InRelease
   셋의 sha256을 `devlayer/snapshot`의 값과 깔기 전에 대조한다. InRelease가 색인의 해시를, 색인이 `.deb`의 해시를 담아 폐포 전체가 내용으로 고정된다.
-  snapshot은 시각을 내용 주소(`/file/<sha1>/InRelease`)로 302 돌려 늘 같은 바이트를 내고, apt는 그것을 바이트 그대로
+  snapshot은 시각을 내용 주소(`/file/<sha1>/InRelease`)로 302 돌려 같은 바이트를 내고(아래 "시각은 실제 스냅숏" 줄의 조건), apt는 그것을 바이트 그대로
   `/var/lib/apt/lists/snapshot.debian.org_archive_<archive>_<시각>_dists_<suite>_InRelease`에 둔다. 새 시각을 시험할 때는
   `make dev-layers DEV_SNAPSHOT=<시각>` — 대조할 값이 없어 구한 셋을 `harvest> snapshot … NOT PINNED …` 줄로 찍고 진행한다(그 줄을 파일에 옮겨 적는다).
 - `harvest.sh` · `harvest-skip.tsv` · `devlayer/snapshot`을 고치면 모든 debian 묶음의 거두기 캐시 해시가 바뀐다 — debian 묶음 아홉을 다시 거둔다
   (snapshot에서 약 21분, base 하나가 약 6분). upstream만인 묶음은 그대로다.
+- 시각은 실제 스냅숏의 시각으로 적는다(2026-12-27). snapshot은 들여오기가 늦다 — `20261209T000000Z`를 고정한 12-09 새벽에 debian-security는 12-08
+  14:08Z분까지만 들어와 있었고, 뒤에 17:06Z ~ 23:26Z 열한 개가 들어오자 같은 시각이 23:26Z로 풀려 sha256 대조가 멈췄다(캐시를 지울 때까지 옛 apt
+  목록이 가렸다). 고른 시각이 세 저장소에서 무엇으로 풀리는지는 `/archive/<archive>/?year=…&month=…`의 시각 목록으로 본다. 지금 값
+  `20261208T144313Z`는 debian의 스냅숏이고 security는 그 앞의 14:08:35Z로 풀린다 — InRelease 셋은 옛 값 그대로다.
+- 거두기 컨테이너는 개발 이미지의 `FROM`(날짜 · digest 박은 slim)이다(Makefile `DEV_HARVEST_IMAGE`). 떠도는 `trixie-slim`은 12-18판에서 libc6
+  deb13u6을 들고 와, snapshot의 deb13u5로 내리려던 apt가 `libc6-dev Depends libc6 (= …deb13u5)`로 멈췄다 — upgrade는 판을 내리지 못한다.
 - vendor-repo(`repos.tsv`)는 시각 밖이라 live다. 같은 판 문자열의 짝이 바뀐다 — pgdg가 18.7을 다시 지어(`+2` → `+5`) `postgresql-client-18`의 후보를
   올리자 `postgresql-18=+2`가 `held broken packages`로 멈췄다(옛 캐시가 가려 왔다). 짝(`postgresql-client-18` · `libpq5` · `postgresql-common` ·
   `postgresql-client-common`)을 manifest에 같은 판으로 적어 풀었다.
