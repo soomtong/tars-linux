@@ -1,8 +1,8 @@
 //! 렌더러 — domain의 상태(각본의 한 순간 · 유리의 물)를 받아 GPU로 그린다. 시계도 창도 모른다.
 //!
-//!   한 번   trace(바깥의 빛, path tracing) · cabin(차 안)
+//!   한 번   trace(바깥의 빛, path tracing) · cabin(차 안) → denoise(잡음 제거 · 바닥의 결)
 //!   박자마다 film(유리의 얇은 물 — 앞 박자의 것에서 이어진다)
-//!   프레임마다 drop → height(물의 두께) · scene(이 순간의 바깥) → bokeh(초점) → composite(물을 지난 시선) → 번짐 → grade
+//!   프레임마다 drop → height(물의 두께) · scene(이 순간의 바깥) → bokeh(초점, 흐릴 때만) → composite(물을 지난 시선) → 번짐 → grade
 const std = @import("std");
 const gl_api = @import("gl.zig");
 const Gl = gl_api.Gl;
@@ -19,8 +19,8 @@ const wiper = @import("wiper.zig");
 
 pub const Size = struct { width: i32, height: i32 };
 
-/// 빛을 쌓는 표본 수.
-pub const exposures = 96;
+/// 빛을 쌓는 표본 수. 고른 표본과 잡음 제거(denoise) 덕에 이만큼이면 2,000겹과 눈으로 구별되지 않는다(plan RN-M1).
+pub const exposures = 40;
 const cabin_samples = 64;
 /// 물 지도. 유리 1mm에 약 3.4칸.
 const wet_size: Size = .{ .width = 2048, .height = 1280 };
@@ -30,11 +30,14 @@ const wide_size: Size = .{ .width = 720, .height = 414 };
 const wide_extent = [2]f32{ 2.0, 1.15 };
 /// 간판에 초점이 맞았을 때 시계가 흐려지는 원반의 반지름(tan). 바깥이 흐려지는 값(0.0062)보다 작다 — 그만큼이면 숫자가 얼룩이 된다.
 const clock_blur = 0.0042;
+/// 흐림 원반의 반지름이 이 화소 수를 넘으면 바깥을 반의 해상도로 그린다.
+const coarse_from = 6;
 const bloom_levels = 6;
 
 const None = struct {};
 const Trace = struct { lattice: Texture, extent: [2]f32, sample: f32 };
-const Scene = struct { lattice: Texture, calm: Texture, neon: Texture, extent: [2]f32, samples: f32, time: f32, power: [2]f32 };
+const Denoise = struct { calm: Texture, neon: Texture, step: f32, samples: f32, extent: [2]f32, last: f32, lattice: Texture };
+const Scene = struct { lattice: Texture, calm: Texture, neon: Texture, extent: [2]f32, samples: f32, time: f32, power: [2]f32, base: f32 };
 const Bokeh = struct { scene: Texture, radius: [2]f32, lod: f32 };
 const Film = struct { lattice: Texture, film: Texture, texel: [2]f32, dt: f32, growth: f32, blade: [2]f32, residue: f32 };
 const Height = struct { lattice: Texture, pool: Texture, film: Texture, time: f32 };
@@ -49,6 +52,7 @@ const Composite = struct {
     near_extent: [2]f32,
     wide_extent: [2]f32,
     near_size: f32,
+    smear: f32,
     wide_size: f32,
     sway: [2]f32,
     blade: [2]f32,
@@ -71,6 +75,7 @@ pub const Renderer = struct {
     gl: Gl,
     screen: Size,
     trace: Pass(Trace),
+    denoise: Pass(Denoise),
     cabin: Pass(Trace),
     scene: Pass(Scene),
     bokeh: Pass(Bokeh),
@@ -110,6 +115,7 @@ pub const Renderer = struct {
             .gl = gl,
             .screen = screen,
             .trace = try .create(gl, prelude, full, shader("trace.frag"), complaint),
+            .denoise = try .create(gl, prelude, full, shader("denoise.frag"), complaint),
             .cabin = try .create(gl, prelude, full, shader("cabin.frag"), complaint),
             .scene = try .create(gl, prelude, full, shader("scene.frag"), complaint),
             .bokeh = try .create(gl, prelude, full, shader("bokeh.frag"), complaint),
@@ -168,7 +174,27 @@ pub const Renderer = struct {
         r.exposed += 1;
     }
 
-    pub fn develop(r: *Renderer) void {
+    /// 쌓은 빛의 잡음을 지우고 그릴 채비를 마친다.
+    pub fn develop(r: *Renderer) Error!void {
+        const gl = r.gl;
+        gl.BindVertexArray(r.plain);
+        for ([_]*Target{ &r.picture.near_light, &r.picture.wide_light }, [_][2]f32{ r.picture.near_extent, wide_extent }) |light, extent| {
+            var spare: Target = try .create(gl, .{ .width = light.width, .height = light.height, .format = gl_api.RGBA16F, .attachments = 2, .mips = true });
+            for ([_]f32{ 1, 2, 4, 8 }) |step| {
+                r.denoise.fill(gl, spare, .{
+                    .calm = light.textures[0],
+                    .neon = light.textures[1],
+                    .step = step,
+                    .samples = @floatFromInt(r.exposed),
+                    .extent = extent,
+                    .last = if (step == 8) 1 else 0,
+                    .lattice = r.lattice.textures[0],
+                });
+                std.mem.swap(Target, light, &spare);
+                gl.Flush();
+            }
+            spare.destroy(gl);
+        }
         r.picture.near_light.makeMips(r.gl);
         r.picture.wide_light.makeMips(r.gl);
     }
@@ -208,28 +234,43 @@ pub const Renderer = struct {
         gl.BindVertexArray(r.plain);
         r.height.fill(gl, r.thickness, .{ .lattice = r.lattice.textures[0], .pool = r.pool.textures[0], .film = r.films[r.film_now].textures[0], .time = now.t });
 
-        for ([_]struct { Target, Target, [2]f32 }{ .{ p.near_light, p.near, p.near_extent }, .{ p.wide_light, p.wide, wide_extent } }) |view| {
-            r.scene.fill(gl, view[1], .{
+        const blur = 0.0062 * now.focus_on_water; // tan
+        const blur_px = blur * @as(f32, @floatFromInt(p.near.width)) / (2 * p.near_extent[0]);
+        // 넓게 흐릴 바깥은 반의 해상도로 그린다 — 원반보다 잔 것은 어차피 사라진다.
+        const coarse = blur_px >= coarse_from;
+        const near = if (coarse) p.near_half else p.near;
+        const View = struct { light: Target, to: Target, extent: [2]f32, base: f32 };
+        for ([_]View{
+            .{ .light = p.near_light, .to = near, .extent = p.near_extent, .base = if (coarse) 1 else 0 },
+            .{ .light = p.wide_light, .to = p.wide, .extent = wide_extent, .base = 0 },
+        }) |view| {
+            r.scene.fill(gl, view.to, .{
                 .lattice = r.lattice.textures[0],
-                .calm = view[0].textures[0],
-                .neon = view[0].textures[1],
-                .extent = view[2],
+                .calm = view.light.textures[0],
+                .neon = view.light.textures[1],
+                .extent = view.extent,
                 .samples = @floatFromInt(r.exposed),
                 .time = now.t,
                 .power = .{ now.no, now.vacancy },
+                .base = view.base,
             });
-            view[1].makeMips(gl);
+            view.to.makeMips(gl);
         }
-        const blur = 0.0062 * now.focus_on_water; // tan
-        r.bokeh.fill(gl, p.focused, .{
-            .scene = p.near.textures[0],
-            .radius = .{ blur / (2 * p.near_extent[0]), blur / (2 * p.near_extent[1]) },
-            .lod = 1.2 * now.focus_on_water,
-        });
-        p.focused.makeMips(gl);
+        // 초점이 간판에 맞았으면 흐릴 것이 없다 — 방금 그린 판을 그대로 읽는다.
+        var outside = near;
+        if (blur_px > 0.25) {
+            outside = if (coarse) p.focused_half else p.focused;
+            r.bokeh.fill(gl, outside, .{
+                .scene = near.textures[0],
+                .radius = .{ blur / (2 * p.near_extent[0]), blur / (2 * p.near_extent[1]) },
+                // 표본 사이의 틈을 메울 만큼 거친 mip.
+                .lod = @max(@log2(blur_px * 0.33) - @as(f32, if (coarse) 1 else 0), 0),
+            });
+            outside.makeMips(gl);
+        }
 
         r.composite.fill(gl, p.image, .{
-            .near = p.focused.textures[0],
+            .near = outside.textures[0],
             .wide = p.wide.textures[0],
             .height = r.thickness.textures[0],
             .film = r.films[r.film_now].textures[0],
@@ -238,7 +279,8 @@ pub const Renderer = struct {
             .screen = p.screen_extent,
             .near_extent = p.near_extent,
             .wide_extent = wide_extent,
-            .near_size = @as(f32, @floatFromInt(p.near.width)) / (2 * p.near_extent[0]),
+            .near_size = @as(f32, @floatFromInt(outside.width)) / (2 * p.near_extent[0]),
+            .smear = @log2(@as(f32, @floatFromInt(outside.width)) / 1920) + 3.2,
             .wide_size = @as(f32, @floatFromInt(wide_size.width)) / (2 * wide_extent[0]),
             .sway = .{ 1.3 * @sin(now.t * 0.71) + 0.5 * @sin(now.t * 1.9), 1.0 * @sin(now.t * 0.93 + 1) + 0.35 * @sin(now.t * 2.3) },
             .blade = .{ shutter_from, now.wiper_angle },
@@ -303,7 +345,9 @@ const Picture = struct {
     wide_light: Target,
     cabin_light: Target,
     near: Target,
+    near_half: Target,
     focused: Target,
+    focused_half: Target,
     wide: Target,
     image: Target,
     bloom: [bloom_levels]Target,
@@ -324,6 +368,8 @@ const Picture = struct {
             .cabin_light = try .create(gl, .{ .width = @divTrunc(w, 2), .height = @divTrunc(h, 2), .format = f16x4, .attachments = 2 }),
             .near = try .create(gl, .{ .width = w, .height = h, .format = packed_hdr, .mips = true }),
             .focused = try .create(gl, .{ .width = w, .height = h, .format = packed_hdr, .mips = true }),
+            .near_half = try .create(gl, .{ .width = @divTrunc(w, 2), .height = @divTrunc(h, 2), .format = packed_hdr, .mips = true }),
+            .focused_half = try .create(gl, .{ .width = @divTrunc(w, 2), .height = @divTrunc(h, 2), .format = packed_hdr, .mips = true }),
             .wide = try .create(gl, .{ .width = wide_size.width, .height = wide_size.height, .format = packed_hdr, .mips = true }),
             .image = try .create(gl, .{ .width = w, .height = h, .format = packed_hdr }),
             .bloom = undefined,
@@ -337,7 +383,7 @@ const Picture = struct {
     }
 
     fn destroy(p: *Picture, gl: Gl) void {
-        for ([_]*Target{ &p.near_light, &p.wide_light, &p.cabin_light, &p.near, &p.focused, &p.wide, &p.image }) |t| t.destroy(gl);
+        for ([_]*Target{ &p.near_light, &p.wide_light, &p.cabin_light, &p.near, &p.near_half, &p.focused, &p.focused_half, &p.wide, &p.image }) |t| t.destroy(gl);
         for (&p.bloom) |*b| b.destroy(gl);
     }
 };

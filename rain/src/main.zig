@@ -99,14 +99,14 @@ pub fn main(init: std.process.Init) u8 {
 }
 
 /// 바깥의 빛을 쌓는다. 안쪽 해상도가 정해진 뒤에 한 번. 느린 GPU에서는 몇 초가 걸리므로 그동안에도 끝내라는 말을 듣는다.
-fn light(init: std.process.Init, film: *film_mod.Film, screen: ?*const screen_sdl.Screen) screen_sdl.Asked {
+fn light(init: std.process.Init, film: *film_mod.Film, screen: ?*const screen_sdl.Screen) renderer.Error!screen_sdl.Asked {
     const from = clock(init);
     for (0..renderer.exposures) |_| {
         film.r.expose();
         const asked = if (screen) |s| s.asked() else .nothing;
         if (asked != .nothing) return asked;
     }
-    film.r.develop();
+    try film.r.develop();
     say("light ready in {d}ms", .{(clock(init) - from) / 1_000_000});
     return .nothing;
 }
@@ -138,13 +138,13 @@ fn play(init: std.process.Init, args: args_mod.Args, window: ?[2]u32, detail: *D
     say("mode {d}x{d}", .{ screen.width, screen.height });
     var film = try prepare(init, args, screen.sdl.GL_GetProcAddress, .{ .width = screen.width, .height = screen.height }, detail);
 
-    const full_ms = rehearse(init, &film);
+    const full_ms = try rehearse(init, &film);
     const plan = pacing.planFor(full_ms);
     try film.r.resize(plan.scale);
     say("a full frame takes {d:.1}ms: drawing {d}% of the screen {d} times a second", .{
         full_ms, @as(u32, @intFromFloat(@round(plan.scale * 100))), story.beats_per_second / plan.beats_per_frame,
     });
-    var asked = light(init, &film, screen);
+    var asked = try light(init, &film, screen);
 
     // 끝내라고 할 때까지 되풀이한다.
     const last: ?u32 = if (args.seconds) |s| s *| story.beats_per_second else null;
@@ -175,17 +175,17 @@ fn play(init: std.process.Init, args: args_mod.Args, window: ?[2]u32, detail: *D
     say("shut down in {d}ms", .{(clock(init) - closing) / 1_000_000});
 }
 
-/// 첫 장면을 빛 한 겹만으로 몇 번 그려 한 프레임의 값을 잰다. 빛이 비면 바닥이 안 비쳐 실제보다 싸게 나온다. ms.
-fn rehearse(init: std.process.Init, film: *film_mod.Film) f32 {
+/// 한 프레임의 값을 빛 한 겹만으로 잰다. 간판에 초점이 맞은 순간이 가장 비싸다 — 바깥을 온 해상도로 그린다. ms.
+fn rehearse(init: std.process.Init, film: *film_mod.Film) renderer.Error!f32 {
     const gl = film.r.gl;
     film.r.expose();
-    film.r.develop();
-    film.show(dash_clock.two_am, 0);
+    try film.r.develop();
+    film.showAt(story.sign_clears, dash_clock.two_am, 0);
     gl.Finish();
     const n = 8;
     const from = clock(init);
     for (0..n) |_| {
-        film.show(dash_clock.two_am, 0);
+        film.showAt(story.sign_clears, dash_clock.two_am, 0);
         gl.Finish();
     }
     return @as(f32, @floatFromInt(clock(init) - from)) / 1e6 / n;
@@ -205,7 +205,7 @@ const Offscreen = struct {
         const lookup = try screen_egl.open(library);
         const size: renderer.Size = .{ .width = @intCast(args.size.width), .height = @intCast(args.size.height) };
         var film = try prepare(init, args, lookup, size, detail);
-        _ = light(init, &film, null);
+        _ = try light(init, &film, null);
         const pixels = @as(usize, args.size.width) * args.size.height;
         const arena = init.arena.allocator();
         return .{

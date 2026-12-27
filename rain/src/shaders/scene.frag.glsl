@@ -7,6 +7,7 @@ uniform vec2 u_extent;
 uniform float u_samples;
 uniform float u_time;
 uniform vec2 u_power;         // NO, VACANCY
+uniform float u_base;         // 이 판이 쌓은 빛보다 작으면 그만큼 거친 mip에서 읽는다
 
 vec3 light(vec2 uv, float lod) {
   vec2 n = textureLod(u_neon, uv, lod).rg;
@@ -43,9 +44,9 @@ float streaks(vec2 ray, float scale, float speed, float k) {
 
 void main() {
   vec2 ray = (v_uv * 2.0 - 1.0) * u_extent;
-  float ground = textureLod(u_calm, v_uv, 0.0).a / u_samples;
-  // 바닥은 한 단계 흐리게 읽는다 — 어두운 아스팔트에는 표본의 잡음이 알갱이로 남아 있다.
-  vec3 c = light(v_uv, 1.3 * ground);
+  vec4 calm = textureLod(u_calm, v_uv, u_base), neon = textureLod(u_neon, v_uv, u_base);
+  float ground = calm.a / u_samples;
+  vec3 c = (calm.rgb + NEON * dot(neon.rg, u_power)) / u_samples;
   vec3 d = normalize(vec3(ray.x, ray.y - LOOK_DOWN, 1.0 + LOOK_DOWN * ray.y));
   if (ground > 0.5 && d.y < -0.02) {
     vec3 p = vec3(0, EYE_HEIGHT, 0) + d * (-EYE_HEIGHT / d.y);
@@ -61,7 +62,7 @@ void main() {
     q.y -= EYE_HEIGHT;
     vec2 seen = vec2(q.x, q.y + LOOK_DOWN * q.z) / (q.z - LOOK_DOWN * q.y);
     float f = 0.02 + 0.98 * pow(1.0 - clamp(-d.y, 0.0, 1.0), 5.0);
-    float wet = smoothstep(0.02, 0.16, gnoise(p.xz * vec2(0.42, 0.30)) + 0.35 * gnoise(p.xz * 1.3));
+    float wet = neon.b / u_samples;                                      // denoise가 새겨 둔 것
     vec2 uv = seen / u_extent * 0.5 + 0.5;
     // 파문이 화소보다 잘면 반사가 넓게 퍼진다.
     float spread = max(length(dFdx(uv)), length(dFdy(uv))) * float(textureSize(u_calm, 0).x);
@@ -69,12 +70,17 @@ void main() {
     c += light(clamp(uv, 0.0, 1.0), 4.0) * dot(slope, slope) * 9.0;       // 튀는 물의 반짝임
   }
   // 비는 앞뒤의 빛을 온몸으로 꺾어 모은다 — 둘레의 흐린 밝기에 비례해 보인다.
-  vec3 around = light(v_uv, 5.0) * 0.75 + light(v_uv, 7.0) * 0.9 + 0.004;
-  float s = streaks(ray, 26.0, 1.7, 1.0) * 0.30 + streaks(ray, 58.0, 2.6, 2.0) * 0.34
-          + streaks(ray, 104.0, 3.8, 3.0) * 0.32 + streaks(ray, 170.0, 5.0, 4.0) * 0.26 + streaks(ray, 262.0, 6.6, 5.0) * 0.20;
+  vec3 around = light(v_uv, 6.0) * 1.65 + 0.004;
+  // 물방울에 줄어 맺히는 넓은 판에서는 빗줄기가 한 칸보다 가늘다 — 평균 밝기만 준다.
+  float s = 0.035;
+  if (u_extent.x < 1.0)
+    s = streaks(ray, 26.0, 1.7, 1.0) * 0.30 + streaks(ray, 58.0, 2.6, 2.0) * 0.34
+      + streaks(ray, 104.0, 3.8, 3.0) * 0.32 + streaks(ray, 170.0, 5.0, 4.0) * 0.26 + streaks(ray, 262.0, 6.6, 5.0) * 0.20;
   // 바닥에서 튀어 오른 물보라 — 무릎 높이까지 흐린 띠로 깔리고 바람에 밀린다.
-  float floor_ = -LOOK_DOWN * 0.0 - EYE_HEIGHT / 23.0 + LOOK_DOWN;
-  float spray = exp(-pow((ray.y - floor_) * 34.0, 2.0)) * (0.55 + 0.9 * gnoise(vec2(ray.x * 16.0 - u_time * 0.8, ray.y * 40.0 + u_time * 0.3)));
-  s += max(spray, 0.0) * 0.30;
+  float lift = (ray.y - LOOK_DOWN + EYE_HEIGHT / 23.0) * 34.0;
+  if (abs(lift) < 2.4) {
+    float spray = exp(-lift * lift) * (0.55 + 0.9 * gnoise(vec2(ray.x * 16.0 - u_time * 0.8, ray.y * 40.0 + u_time * 0.3)));
+    s += max(spray, 0.0) * 0.30;
+  }
   o_color = vec4(c * 0.97 + around * s, 1.0);
 }

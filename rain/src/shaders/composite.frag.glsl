@@ -10,6 +10,7 @@ uniform sampler2D u_from;
 uniform vec2 u_screen;          // 화면의 tan 반폭 · 반높이
 uniform vec2 u_near_extent;
 uniform vec2 u_wide_extent;
+uniform float u_smear;          // 번짐을 읽는 mip
 uniform float u_near_size;      // tan 하나에 든 칸 수
 uniform float u_wide_size;
 uniform vec2 u_sway;            // 숨 쉬는 머리의 움직임(mm)
@@ -78,9 +79,8 @@ float clockFace(vec2 k, float soft) {
   return on + digit(k - vec2(3.55, 0), SEVEN[n / 10 % 10], soft) + digit(k - vec2(5.10, 0), SEVEN[n % 10], soft);
 }
 
-void main() {
-  vec2 ray = (v_uv * 2.0 - 1.0) * u_screen;
-  vec2 mm = glassPoint(ray) + u_sway;
+// 유리와 물과 와이퍼를 지나 보이는 바깥.
+vec3 throughGlass(vec2 ray, vec2 mm) {
   // 표면의 기울기. 간격은 높이 지도의 한 칸 남짓.
   const float e = 0.34;
   float hl = height(mm - vec2(e, 0)), hr = height(mm + vec2(e, 0)), hd = height(mm - vec2(0, e)), hu = height(mm + vec2(0, e));
@@ -93,7 +93,13 @@ void main() {
   // 들어갈 때와 나올 때의 굴절률이 같아야 평평한 물이 빛깔을 나누지 않는다.
   const vec3 N = N_WATER + vec3(-0.003, 0.0, 0.005);
   vec3 inside = refract(d, -GLASS_N, 1.0 / N.g);
-  vec3 r = refract(refract(d, -GLASS_N, 1.0 / N.r), -n, N.r), g = refract(inside, -n, N.g), b = refract(refract(d, -GLASS_N, 1.0 / N.b), -n, N.b);
+  vec3 g = refract(inside, -n, N.g), r = g, b = g;
+  // 거의 평평한 물에서는 빛깔의 갈라짐이 반 화소가 안 된다 — 한 번만 꺾고 한 번만 읽는다. 맑게 닦인 유리의 대부분이 여기다.
+  bool split = dot(slope, slope) > 4e-4;
+  if (split) {
+    r = refract(refract(d, -GLASS_N, 1.0 / N.r), -n, N.r);
+    b = refract(refract(d, -GLASS_N, 1.0 / N.b), -n, N.b);
+  }
   float cosw = max(dot(inside, n), 0.0);
   float through = 1.0;
   if (dot(g, g) < 0.5 || dot(b, b) < 0.5 || dot(r, r) < 0.5) {
@@ -109,7 +115,9 @@ void main() {
   // 폭우의 물막은 매끈하지 않다 — 화면보다 잔 물결이 상을 적어도 이만큼 뭉갠다.
   float least = 0.0115 * film * film;
   float width = clamp(sqrt(max(dot(dFdx(q), dFdx(q)), dot(dFdy(q), dFdy(q)))), max(least, 1e-5), 0.030);
-  vec3 c = vec3(outside(r, width).r, outside(g, width).g, outside(b, width).b) * through;
+  vec3 c = outside(g, width);
+  if (split) c.rb = vec2(outside(r, width).r, outside(b, width).b);
+  c *= through;
 
   // 방울이 유리에 닿는 선은 화면의 한 픽셀보다 가파르다 — 거기서는 빛이 옆으로 다 새어 어둡다. 표면이 오목하게 꺾인 자리가 그 선이다.
   c *= 1.0 - 0.80 * smoothstep(0.03, 0.17, hl + hr + hd + hu - 4.0 * height(mm));
@@ -129,10 +137,32 @@ void main() {
     cover = max(cover, max(rubber, max(frame, arm)));
     rim = max(rim, swept(a + 14.0, blur, 0.7, 0.6) * frame + swept(a + 26.0, blur, 0.7, 0.8) * arm);
   }
-  c = mix(c, textureLod(u_wide, vec2(0.5, 0.55), 6.0).rgb * (0.010 + 0.16 * rim), cover);
+  // 닦인 유리에 남은 얇은 물의 결은 날이 지나간 호를 따라 눕는다. 센 빛은 그 결의 직각, 곧 날의 축을 지나는 방향으로 번져 늘어난다.
+  float thin = 1.0 - smoothstep(0.25, 0.8, film);
+  if (thin > 0.0) {
+    vec2 spoke = mm - BLADE_PIVOT[mm.x < BLADE_PIVOT[1].x ? 0 : 1];
+    spoke = normalize(spoke) * vec2(1.0, 1.05) / (GLASS_DISTANCE * u_near_extent * 2.0);
+    vec2 home = q / u_near_extent * 0.5 + 0.5;
+    vec3 smear = vec3(0);
+    float reach = 3.0, share = 1.0;
+    for (int i = 0; i < 4; i++) {
+      float lod = u_smear + 0.62 * float(i);
+      smear += share * (textureLod(u_near, home + spoke * reach, lod).rgb + textureLod(u_near, home - spoke * reach, lod).rgb);
+      reach *= 1.75; share *= 0.55;
+    }
+    c += smear * 0.016 * thin;
+  }
+
+  return mix(c, textureLod(u_wide, vec2(0.5, 0.55), 6.0).rgb * (0.010 + 0.16 * rim), cover);
+}
+
+void main() {
+  vec2 ray = (v_uv * 2.0 - 1.0) * u_screen;
+  vec2 mm = glassPoint(ray) + u_sway;
+  vec4 lit = texture(u_lit, v_uv) / u_cabin_samples;
+  vec3 c = lit.a < 0.996 ? throughGlass(ray, mm) : vec3(0);
 
   // 차 안. 간판의 빛은 유리의 물이 렌즈처럼 모으고 흩은 무늬로 닿는다.
-  vec4 lit = texture(u_lit, v_uv) / u_cabin_samples;
   if (lit.a > 0.002) {
     vec3 back = texture(u_from, v_uv).rgb / u_cabin_samples;
     vec2 from = back.rg / lit.a;

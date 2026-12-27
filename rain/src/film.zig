@@ -40,7 +40,11 @@ pub const Film = struct {
     }
 
     pub fn show(f: *Film, clock: dash_clock.Reading, output: u32) void {
-        const t = story.timeOf(f.beats);
+        f.showAt(story.timeOf(f.beats), clock, output);
+    }
+
+    /// 유리의 물은 지금 것 그대로, 각본의 `t`초를 그린다.
+    pub fn showAt(f: *Film, t: f32, clock: dash_clock.Reading, output: u32) void {
         f.r.draw(story.at(t), clock, story.wipe.angle(t - shutter), f.water, output);
     }
 };

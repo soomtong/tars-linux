@@ -30,6 +30,9 @@ float gnoise(vec2 p) {
   return mix(mix(l.x + l.y, l.z + l.w, u.x), mix(h.x + h.y, h.z + h.w, u.x), u.y);
 }
 
+// 주차장 바닥의 젖은 정도 — 1이면 물이 고인 자리.
+float puddle(vec2 p) { return smoothstep(0.02, 0.16, gnoise(p * vec2(0.42, 0.30)) + 0.35 * gnoise(p * 1.3)); }
+
 // ── 앞유리 ──
 const vec3 GLASS_N = vec3(0.0, GLASS_COS, GLASS_SIN);    // 바깥쪽
 const vec3 GLASS_UP = vec3(0.0, GLASS_SIN, -GLASS_COS);  // 유리를 따라 위
