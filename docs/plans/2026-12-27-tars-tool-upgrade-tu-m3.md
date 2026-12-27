@@ -79,3 +79,8 @@ Ex mode는 `1q:`, `.` 반복, 디렉터리 버퍼, ruler가 오른쪽 아래 칸
 
 ISO는 먼저 덮어쓰기(`DEV_SNAPSHOT=20261208T144313Z DEV_HARVEST_IMAGE=debian:trixie-20261123-slim`)로 구웠고, harvest 줄이 찍은 InRelease 셋이
 고정값과 같았다. 고친 뒤 결과는 아래.
+
+결과: `make quick` PASS. `./devcontainer/image.sh build` 5분 30초 — 새 시각에서 InRelease 셋 `OK`, 패키지 333개의 판이 옛 이미지(`5e2ccd33c5b1`)와
+같다(새 태그 `9a20ece8826f`, main의 다음 CI가 굽고 올린다). `devlayer/build`를 지우고 덮어쓰기 없이 `make iso-full DEV_LAYERS="base gpu"
+FULL_ISO=out/tars-gpu.iso` 14분 20초 — harvest가 `InRelease sha256 pinned (devlayer/snapshot)`, ISO 476,923,904 B(덮어쓰기 판과 같은 크기), QEMU
+smoke `TARS 0.3.1+10c3586` · grid 155×47 · fish, panic 0.

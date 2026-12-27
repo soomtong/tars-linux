@@ -1,4 +1,17 @@
-# HANDOFF: 0.3.2 후보에 도구 패치 열아홉 · cyber 0.5.17 · 커널 6.18.71을 더했다 — 다음은 ISO 둘 다시 굽기와 i5-10600 실기 확인
+# HANDOFF: 0.3.2 후보(도구 패치 열아홉 · cyber 0.5.17 · neovim 0.13 · 커널 6.18.71)와 GPU 데모 ISO — 다음은 사용자의 실기 점검 뒤 0.3.2 여부
+
+## 2026-12-28 — snapshot 시각 · 거두기 이미지 고정, GPU 데모 ISO
+
+- 사용자: "디스크 공간을 비우자. 캐시는 다 지워도 돼" → `devlayer/cache` · `devlayer/build` · `kernel/src` · `kernel/build` · zig 캐시 · `out/`의
+  체인 ISO를 지웠다(`check.sh`가 지우지 말라는 `terminal/ghostty-src` · `vendor` · `zig-pkg`는 남김). Docker build cache 15.6 GB는 다른 프로젝트와
+  같이 쓰는 것이라 사용자에게 물었고 답을 기다린다.
+- 사용자: "gpu demo iso 빌드 … 설치하고 PC가 켜지면 자동으로 rain demo" → 자동 실행은 이미 gpu 묶음에 있다(`rc.d/gpu.sh` · `90-gpu-demo.fish`, 얹힌
+  묶음이 base · gpu 둘뿐일 때, display 판정 12a). 캐시가 없어 거두기가 두 번 멈췄고(TU-M3 plan "뒤에 붙인 것 2"), 사용자 "snapshot 시각과 harvest
+  이미지 고정 수정해줘" → `10c3586`. 개발 이미지 새 태그 `9a20ece8826f`(패키지 333개 판 그대로) — push하면 CI가 굽고 올린다.
+- `out/tars-gpu.iso` 476,923,904 B, sha256 `d4a5b95c…5baba2d`, `TARS 0.3.1+10c3586`. smoke PASS. `out/tars-full.iso`는 22:03 것(nvim 0.12.7) 그대로.
+  `out/`의 ISO는 USB에 쓴 뒤 남은 것이라 덮어써도 된다(사용자).
+- neovim 0.13.0(`84944e1`, 사용자 "upgrade nvim 0.13") — devtools 체인 단독 PASS.
+- 0.3.2: 사용자가 실기용 ISO로 점검한 뒤 알려 준다.
 
 ## 2026-12-27 — TU-M3 · KU-M3 · cyber 0.5.17
 
@@ -14,7 +27,7 @@
 - 올리지 않은 것(노트를 보고 하나씩): bun 1.5 · uv 0.14 · wasmtime 52 · ttt 2.0 · winc 0.3.1030 · plinth 0.1.2. 태그로 판을
   모르는 python · ruby · ffmpeg · ctags는 따로 본다. freedoom의 `0.1.0`은 `into` 규칙(tars-doom의 판)이라 맞고, 실제 판 v0.13.0이 최신이다.
 - push `69c8409..fa74974`, CI run 52091040342 초록(host · container, 10분 32초).
-- 게이트가 `out/`을 지워 `tars-full.iso` · `tars-gpu.iso`가 없어졌다 — commit 뒤 다시 굽는다(`make iso-full`,
+- 게이트가 `out/`을 지워 `tars-full.iso` · `tars-gpu.iso`가 없어졌다 — commit 뒤 다시 구웠다(`make iso-full`,
   `make iso-full DEV_LAYERS="base gpu" FULL_ISO=out/tars-gpu.iso`).
 
 

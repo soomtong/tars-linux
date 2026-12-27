@@ -34,5 +34,8 @@ TU-M3(2026-12-27): 사용자 "any other updates for next patch release build" �
 `date =`(2026-12-24). (3) clojure-tools는 root deps(`deps.edn`)가 같으면 `clojure-m2`의 version만 맞추고 lock은 그대로. (4) 체인이 도는 중에
 manifest · `check.sh`를 고치면 그 회차는 판이 섞인다 — 멈추고 다시 돌린다. 마이너 판(neovim 0.13.0)은 `news.txt`의
 BREAKING을 저장소의 쓰는 자리(체인의 Lua · 플래그)와 대조한 뒤 사용자가 골랐다 — devtools 체인 단독이면 된다.
+캐시를 다 지운 뒤(2026-12-28) 거두기가 둘로 멈췄다 — 둥근 snapshot 시각이 늦게 들어온 스냅숏으로 다시 풀렸고, 떠도는 `trixie-slim`이 libc6를
+snapshot보다 새로 들고 왔다. 시각은 실제 스냅숏 시각(`20261208T144313Z`)으로, 거두기 이미지는 Dockerfile의 `FROM`으로 묶었다(lessons snapshot 절).
+판을 올릴 때 새 시각도 `/archive/<archive>/?year=…`의 목록에 있는 값으로 고른다.
 
 관련: [[project_odin]] (같은 날 rust 1.100.0), [[project_release]].
