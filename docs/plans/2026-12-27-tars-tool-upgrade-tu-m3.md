@@ -18,7 +18,9 @@ ok"(2026-12-27). 같은 회차에 커널 6.18.71(KU-M3)과 cyber 0.5.17을 올�
 
 고르지 않은 것(노트를 읽고 하나씩 정한다): neovim 0.13.0 · bun 1.5.0 · uv 0.14.0 · wasmtime 52 · ttt 2.0 · winc 0.3.1030 · plinth 0.1.2.
 태그로 판을 알 수 없어 보지 못한 것: python(build-standalone 날짜 태그) · ruby · ffmpeg · ctags(nightly). erlang-man은 GitHub의
-Latest가 OTP 28 유지 판이라 새 판이 아니다. freedoom은 manifest `0.1.0`과 upstream v0.13.0이 다르다 — 따로 본다.
+Latest가 OTP 28 유지 판이라 새 판이 아니다. freedoom의 manifest `0.1.0`은 어긋난 것이 아니다 — `into = "tars-doom"`
+줄의 version은 들어갈 자리의 판이고(`build.sh`의 `${into}-${version}`), 실제 판은 url의 v0.13.0으로 upstream Latest와 같다.
+대조할 때 `into` 줄은 url의 판을 본다.
 
 ## 확인
 

@@ -11,7 +11,8 @@
 - 루트 게이트 34/37(51분 5초, `out/gate-logs/20261227-081509`) — 빨간 셋은 간헐(carryover 두 줄: AU-M3 underrun 두 번째, initrd inode 번호),
   셋의 단독 재실행 PASS. 커널 경고 0.
 - 올리지 않은 것(노트를 보고 하나씩): neovim 0.13 · bun 1.5 · uv 0.14 · wasmtime 52 · ttt 2.0 · winc 0.3.1030 · plinth 0.1.2. 태그로 판을
-  모르는 python · ruby · ffmpeg · ctags, manifest `0.1.0`인 freedoom(upstream v0.13.0)은 따로 본다.
+  모르는 python · ruby · ffmpeg · ctags는 따로 본다. freedoom의 `0.1.0`은 `into` 규칙(tars-doom의 판)이라 맞고, 실제 판 v0.13.0이 최신이다.
+- push `69c8409..fa74974`, CI run 52091040342 초록(host · container, 10분 32초).
 - 게이트가 `out/`을 지워 `tars-full.iso` · `tars-gpu.iso`가 없어졌다 — commit 뒤 다시 굽는다(`make iso-full`,
   `make iso-full DEV_LAYERS="base gpu" FULL_ISO=out/tars-gpu.iso`).
 
