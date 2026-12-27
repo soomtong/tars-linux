@@ -181,7 +181,7 @@ full 446초. smoke 여섯 모두 `TARS 0.3.1` · grid · fish, panic 0. 기본 �
 
 GitHub release(파일 하나당 2GiB)에는 ISO 넷을 올린다: 개발 도구 층에서 `server`만 뺀 판, `lang-native`만 뺀 판, fakesteak 납품 데모,
 GPU 데모(base · gpu — DY-M3, 0.2.2에 사용자가 더했다).
-barebone과 묶음 전부 판은 올리지 않는다. 묶음 전부 판은 `make iso-full`(`out/tars-full.iso`)로 로컬에 남겨 `dd`로 쓴다 — 다른 길(외부
+barebone과 묶음 전부 판은 올리지 않는다. 묶음 전부 판은 `make iso-full`(`out/tars-full.iso` 하나 — 기능 이름을 붙인 사본을 따로 두지 않고 새로 구워 덮는다, 사용자 2026-12-27. 로컬의 GPU 데모 판도 같은 방식으로 `out/tars-gpu.iso` 하나)로 로컬에 남겨 `dd`로 쓴다 — 다른 길(외부
 호스팅)은 사용자가 정한다. 계기: odin을 더하면 묶음 전부 판이 2GiB까지 약 11.5MiB(OD design "배포"). 아래 절차 3 · 5 · 6은 0.2.2를 낼 때
 이 모양으로 고쳤다(2026-11-14) — barebone은 "0.2.1까지"로 남긴다.
 

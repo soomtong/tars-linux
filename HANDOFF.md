@@ -4,11 +4,11 @@
 
 - `rain/`에 GLES 3.0 렌더러와 20초 영화. design `docs/specs/2026-12-27-tars-rain-demo-design.md`, plan `docs/plans/2026-12-27-tars-rain-demo-rn-m0.md`.
 - `make quick` PASS, display 체인 단독 PASS(판정 11 · 15b). 루트 게이트는 안 돌렸다 — `out/`을 지워 실기용 ISO가 사라진다.
-- 영상은 `out/tars-rain-demo.mp4`(1080p60, 저장소 밖 취급). 실기용 ISO는 `out/tars-full-rain.iso`(`make iso-full FULL_ISO=out/tars-full-rain.iso`). 앞선 `out/tars-full.iso`에는 이 데모가 없다.
-- GPU 데모 판의 자동 실행을 이 데모로 바꿨다(`devlayer/files/gpu/`, display 판정 12a). ISO는 `out/tars-gpu-rain-m1.iso`
-  (`make iso-full DEV_LAYERS="base gpu" FULL_ISO=out/tars-gpu-rain-m1.iso` — `make iso`는 `out/tars.iso`를 덮는다). 설치한 뒤의 부팅에서 뜬다.
+- 영상은 `out/tars-rain-demo.mp4`(1080p60, 저장소 밖 취급). 전체 판은 늘 `out/tars-full.iso` 하나다(`make iso-full`, 사용자 2026-12-27) — RN-M1까지 든 것으로 새로 구웠다.
+- GPU 데모 판의 자동 실행을 이 데모로 바꿨다(`devlayer/files/gpu/`, display 판정 12a). ISO는 `out/tars-gpu.iso`
+  (`make iso-full DEV_LAYERS="base gpu" FULL_ISO=out/tars-gpu.iso` — `make iso`는 `out/tars.iso`를 덮는다). 설치한 뒤의 부팅에서 뜬다.
 - RN-M1(같은 날): 빛 · 재질의 디테일과 비용 줄이기. plan `docs/plans/2026-12-27-tars-rain-demo-rn-m1.md`. 새 영상은 `out/tars-rain-demo-m1.mp4`, 앞 판과 나란히 `out/tars-rain-demo-compare.mp4`.
-  실기용은 `out/tars-gpu-rain-m1.iso`다. `out/tars-full-rain.iso`는 RN-M1 전에 구웠다.
+  실기용은 `out/tars-gpu.iso`다.
 - 실기에서 볼 것은 carryover "RN-M0이 남긴 것". UHD 630의 초당 장수와 시작 시간은 셈일 뿐이다.
 
 
@@ -54,7 +54,7 @@
 - [x] 그 뒤(2026-12-15): cyber 0.5.10 → 0.5.11(사용자 "cyber lang bumped 0.5.11"). manifest 세 줄, sha256 = GitHub digest `16014af1…b559b27`.
       tarball은 같은 `cyber` · `cyber-lsp` 둘, `NEEDED` 다섯 · `RUNPATH $ORIGIN` 같음, `%ymm` · `%zmm` · `shlx` · `mulx` 0
       (`x86_64-linux-gnu-objdump`). 릴리스가 빌림 검사의 깨지는 변경을 많이 적었지만 체인의 `h.cy`는 그대로 돈다. `make quick` PASS,
-      devtools 체인 PASS(빌드 뒤 766초, cyber 394ms). 위 `out/tars-full.iso`는 0.5.10으로 구운 것이다 — 0.3.2를 낼 때 새로 굽는다.
+      devtools 체인 PASS(빌드 뒤 766초, cyber 394ms). `out/tars-full.iso`는 2026-12-27에 새로 구웠다(이 절 위의 크기와 sha256은 앞선 판의 것).
 - [x] 그 뒤(2026-12-19): cyber 0.5.11 → 0.5.12(사용자 "cyber lang bumped 0.5.12"). manifest 세 줄, sha256 = GitHub digest `b19f8526…49fec5e`
       (받은 파일과 일치). tarball 모양 0.5.11과 같음(실행 파일 둘 · `NEEDED` 다섯 · `RUNPATH $ORIGIN` ·
       `%ymm` · `%zmm` · `shlx` · `mulx` 0). 바이트코드가 MIR을 거치게 된 판이고 깨지는 변경(임시 값 필드 대입 · 좁은 정수 switch 범위)은
