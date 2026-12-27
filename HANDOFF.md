@@ -10,7 +10,8 @@
 - TU-M3 도구 패치 열아홉 — plan `docs/plans/2026-12-27-tars-tool-upgrade-tu-m3.md`. KU-M3 커널 6.18.71 — plan `…-ku-m3.md`.
 - 루트 게이트 34/37(51분 5초, `out/gate-logs/20261227-081509`) — 빨간 셋은 간헐(carryover 두 줄: AU-M3 underrun 두 번째, initrd inode 번호),
   셋의 단독 재실행 PASS. 커널 경고 0.
-- 올리지 않은 것(노트를 보고 하나씩): neovim 0.13 · bun 1.5 · uv 0.14 · wasmtime 52 · ttt 2.0 · winc 0.3.1030 · plinth 0.1.2. 태그로 판을
+- neovim 0.13.0(사용자 "upgrade nvim 0.13") — 깨지는 변경이 닿지 않고 tarball · ELF 모양 그대로. devtools 체인 단독 PASS(28분 29초).
+- 올리지 않은 것(노트를 보고 하나씩): bun 1.5 · uv 0.14 · wasmtime 52 · ttt 2.0 · winc 0.3.1030 · plinth 0.1.2. 태그로 판을
   모르는 python · ruby · ffmpeg · ctags는 따로 본다. freedoom의 `0.1.0`은 `into` 규칙(tars-doom의 판)이라 맞고, 실제 판 v0.13.0이 최신이다.
 - push `69c8409..fa74974`, CI run 52091040342 초록(host · container, 10분 32초).
 - 게이트가 `out/`을 지워 `tars-full.iso` · `tars-gpu.iso`가 없어졌다 — commit 뒤 다시 굽는다(`make iso-full`,

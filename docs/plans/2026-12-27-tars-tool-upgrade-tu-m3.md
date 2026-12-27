@@ -51,3 +51,16 @@ Latest가 OTP 28 유지 판이라 새 판이 아니다. freedoom의 manifest `0.
 rustc 4,870ms · cargo 1,556ms, `go run` 115,872ms(첫 빌드가 캐시를 채운다 — 게이트 회차는 86,756ms) · `go build` 2,058ms, luau 404ms,
 cyber 0.5.17 499ms, node 1,357ms · npm 2,084ms, clojure가 시드한 `~/.m2`로 망 없이 38,938ms, cci · glc · mlr · ast-grep이 돈다.
 janet · duckdb는 결정 11의 SandyBridge 답 그대로다.
+
+## 뒤에 붙인 것 — neovim 0.13.0
+
+같은 날 사용자 "check the neovim 0.13 release notes" → "upgrade nvim 0.13". `runtime/doc/news.txt`의 BREAKING 중 우리에게 닿는 것은
+없다. 덧붙이는 설정(`init.lua`)이 없고, 체인이 쓰는 `vim.treesitter.start` · `get_parser():parse()` · `vim.fn.setline` · `vim.cmd.write`는
+그대로이며, 없어진 `nvim -ll` · `ctx*()` · `BufModifiedSet`이나 바뀐 `-es` · `gQ`는 저장소 어디에도 없다. 손에 닿는 변화(`Q`가 multicursor,
+Ex mode는 `1q:`, `.` 반복, 디렉터리 버퍼, ruler가 오른쪽 아래 칸까지 씀)는 설정 없이 그대로 싣는다.
+
+- sha256 `c5729f72…a805a0`이 GitHub digest와 받은 파일 양쪽에서 같다. tarball 모양(`bin/nvim` · man1 · 번들 파서)이 그대로이고 `diff.so`가
+  하나 늘었다. ELF는 옛 판과 같다 — `NEEDED` 넷, `GLIBC_2.34`, ISA note `x86-64-baseline`, `%ymm` · `shlx` · `mulx` 0.
+- 판 글자: manifest 세 줄과 `devtools/check.sh`의 B3 판정(`NVIM v0.13.0`). 덧붙임 디렉터리는 없다(`fd -t d . devlayer/files`).
+- `make quick` PASS, devtools 체인 단독 PASS(빌드 뒤 1089s) — `tp-m7-nvts=translation_unit` · `nvsaved=1` · `nvman` · `tp-b3-nvim=NVIM v0.13.0`,
+  nvim 871ms.

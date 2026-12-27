@@ -182,4 +182,4 @@ InRelease 셋을 대조해 다르면 멈추고, `apt-get upgrade`로 slim에 깔
 - TU-M0 — 결정 1~4. plan `docs/plans/2026-11-14-tars-tool-upgrade-tu-m0.md`.
 - TU-M1 — 결정 5~8. plan `docs/plans/2026-12-09-tars-tool-upgrade-tu-m1.md`.
 - TU-M2 — 결정 9~12. plan `docs/plans/2026-12-09-tars-tool-upgrade-tu-m2.md`.
-- TU-M3 — 결정 없음(결정 11대로 세어 남겼다). 메이저 · 0.x 마이너가 오르지 않는 패치 열아홉. plan `docs/plans/2026-12-27-tars-tool-upgrade-tu-m3.md`.
+- TU-M3 — 결정 없음(결정 11대로 세어 남겼다). 메이저 · 0.x 마이너가 오르지 않는 패치 열아홉, 뒤이어 neovim 0.13.0(노트를 읽고 사용자가 골랐다). plan `docs/plans/2026-12-27-tars-tool-upgrade-tu-m3.md`.

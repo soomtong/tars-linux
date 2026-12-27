@@ -32,6 +32,7 @@ TU-M3(2026-12-27): 사용자 "any other updates for next patch release build" �
 0.5.17, 커널 6.18.71(KU-M3)과 한 게이트. 배운 것 — (1) 위 "How to apply"의 덧붙임 디렉터리(node)를 읽지 않고 시작해 게이트 1회차가 `dev-layers`에서
 멈췄다: 판올림 전에 이 문서부터 읽고 `fd -t d . devlayer/files`. (2) rust의 dist 날짜는 `1.101.0 (… 2026-12-22)`의 커밋 날짜가 아니라 channel의
 `date =`(2026-12-24). (3) clojure-tools는 root deps(`deps.edn`)가 같으면 `clojure-m2`의 version만 맞추고 lock은 그대로. (4) 체인이 도는 중에
-manifest · `check.sh`를 고치면 그 회차는 판이 섞인다 — 멈추고 다시 돌린다.
+manifest · `check.sh`를 고치면 그 회차는 판이 섞인다 — 멈추고 다시 돌린다. 마이너 판(neovim 0.13.0)은 `news.txt`의
+BREAKING을 저장소의 쓰는 자리(체인의 Lua · 플래그)와 대조한 뒤 사용자가 골랐다 — devtools 체인 단독이면 된다.
 
 관련: [[project_odin]] (같은 날 rust 1.100.0), [[project_release]].

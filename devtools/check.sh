@@ -854,7 +854,7 @@ wait_log "tp-b3-go=tp-go-go1.27.5" 60 || fail "go no longer works without lang-j
 wait_log "tp-b3-node=tp-node-v26.15.1-3abd8072" 60 || fail "node no longer works without lang-jvm" "tp-b3"
 wait_log "tp-b3-cci=cci 0.9.2" 30 || fail "util's cci no longer works without lang-jvm" "tp-b3"
 wait_log "tp-b3-erl=29" 60 || fail "lang-beam's erl no longer works without lang-jvm" "tp-b3"
-wait_log "tp-b3-nvim=NVIM v0.12.7" 30 || fail "editor's nvim no longer works without lang-jvm" "tp-b3"
+wait_log "tp-b3-nvim=NVIM v0.13.0" 30 || fail "editor's nvim no longer works without lang-jvm" "tp-b3"
 wait_log "tp-b3-rg=ripgrep 16.0.0" 30 || fail "util's rg no longer works without lang-jvm" "tp-b3"
 grep -aqF "tars-init: /usr/local writable (upper on /home/.tars/local)" "$LOG" || fail "boot 3 did not make /usr/local writable" "tars-init: /usr/local"
 as_tars 'for c in tpn tpg tpw; do $c; done | sed "s/^/tp-b3-global=/"'
