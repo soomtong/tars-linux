@@ -84,3 +84,14 @@ ISO는 먼저 덮어쓰기(`DEV_SNAPSHOT=20261208T144313Z DEV_HARVEST_IMAGE=debi
 같다(새 태그 `9a20ece8826f`, main의 다음 CI가 굽고 올린다). `devlayer/build`를 지우고 덮어쓰기 없이 `make iso-full DEV_LAYERS="base gpu"
 FULL_ISO=out/tars-gpu.iso` 14분 20초 — harvest가 `InRelease sha256 pinned (devlayer/snapshot)`, ISO 476,923,904 B(덮어쓰기 판과 같은 크기), QEMU
 smoke `TARS 0.3.1+10c3586` · grid 155×47 · fish, panic 0.
+
+## 뒤에 붙인 것 3 — redis APT 키 (2026-12-28)
+
+캐시 없이 full을 굽자 server 거두기가 `packages.redis.io/deb trixie InRelease is not signed`(`Missing key 7D18B311…6C45B649`)로 멈췄다. redis의
+옛 키(`54318FA4…5F4349D6BF53AA0C`)는 12월 CI 침해(12-13 · 14) 뒤 폐기됐고, 저장소의 모든 판이 12-16부터 새 키로 다시 서명됐다. redis는 배포된
+소프트웨어가 바뀐 증거는 없다고 했다(incident post, 12-22 갱신). 새 키는 `https://packages.redis.io/keys/deb`에서 받았고(옛 `/gpg`는 403), 지문
+`7D18B3118601AE8E7164060C1DAFBC586C45B649`를 redis.io의 APT 설치 안내 페이지와 대조했다 — 옛 키의 교차 서명은 없다. 그 키가 지금 InRelease를
+`Good signature`로 검증한다. `devlayer/keys/redis.asc` · `repos.tsv`를 갈았고(`f8fdee7`), 판 `6:8.12.2-1rl1~trixie1`은 그대로 있다(최신, redis는 새 릴리스를
+멈췄다). 0.3.1의 server 묶음(web 판 · 로컬 full)은 12-09에 거둬 침해 전이다.
+
+결과: `make iso-full` 14분 38초(남은 묶음만), `out/tars-full.iso` 2,505,420,800 B · 묶음 열다섯, smoke `TARS 0.3.1+f8fdee7` · grid · fish, panic 0.

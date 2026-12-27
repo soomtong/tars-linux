@@ -3,13 +3,15 @@
 ## 2026-12-28 — snapshot 시각 · 거두기 이미지 고정, GPU 데모 ISO
 
 - 사용자: "디스크 공간을 비우자. 캐시는 다 지워도 돼" → `devlayer/cache` · `devlayer/build` · `kernel/src` · `kernel/build` · zig 캐시 · `out/`의
-  체인 ISO를 지웠다(`check.sh`가 지우지 말라는 `terminal/ghostty-src` · `vendor` · `zig-pkg`는 남김). Docker build cache 15.6 GB는 다른 프로젝트와
-  같이 쓰는 것이라 사용자에게 물었고 답을 기다린다.
+  체인 ISO를 지웠다(`check.sh`가 지우지 말라는 `terminal/ghostty-src` · `vendor` · `zig-pkg`는 남김). Docker build cache 15.6 GB는 지우지 않는다(사용자).
 - 사용자: "gpu demo iso 빌드 … 설치하고 PC가 켜지면 자동으로 rain demo" → 자동 실행은 이미 gpu 묶음에 있다(`rc.d/gpu.sh` · `90-gpu-demo.fish`, 얹힌
   묶음이 base · gpu 둘뿐일 때, display 판정 12a). 캐시가 없어 거두기가 두 번 멈췄고(TU-M3 plan "뒤에 붙인 것 2"), 사용자 "snapshot 시각과 harvest
   이미지 고정 수정해줘" → `10c3586`. 개발 이미지 새 태그 `9a20ece8826f`(패키지 333개 판 그대로) — push하면 CI가 굽고 올린다.
-- `out/tars-gpu.iso` 476,923,904 B, sha256 `d4a5b95c…5baba2d`, `TARS 0.3.1+10c3586`. smoke PASS. `out/tars-full.iso`는 22:03 것(nvim 0.12.7) 그대로.
+- `out/tars-gpu.iso` 476,923,904 B, sha256 `d4a5b95c…5baba2d`, `TARS 0.3.1+10c3586`. smoke PASS.
   `out/`의 ISO는 USB에 쓴 뒤 남은 것이라 덮어써도 된다(사용자).
+- 사용자 "full iso도 다시 구워줘" → server 거두기가 redis 서명으로 멈췄다. redis의 옛 APT 키가 12월 CI 침해로 폐기됐다 — 새 키(`7D18B311…6C45B649`,
+  redis.io APT 안내의 지문과 대조)로 갈았다(`f8fdee7`, TU-M3 plan "뒤에 붙인 것 3"). `out/tars-full.iso` 2,505,420,800 B, sha256 `8a3d5316…510013d`,
+  `TARS 0.3.1+f8fdee7`, smoke PASS.
 - neovim 0.13.0(`84944e1`, 사용자 "upgrade nvim 0.13") — devtools 체인 단독 PASS.
 - 0.3.2: 사용자가 실기용 ISO로 점검한 뒤 알려 준다.
 
