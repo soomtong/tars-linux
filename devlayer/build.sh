@@ -157,7 +157,8 @@ while IFS=$'\t' read -r tool _b version kind url sha opts; do
         want=()
       fi
       # 링크할 것이 없으면 멈춘다 — strip이 틀려 bin/이 한 단 아래 묻히면 말없이 링크 0개로 초록이었다(plan 할 일 5(a)).
-      if [[ -z "${into}" && ${#want[@]} -eq 0 ]]; then
+      # hook 줄은 strip을 안 쓰고 놓기를 hook이 맡는다 — 실행 파일 없는 도구(hook font의 글꼴, CA-M2 plan 확정 2)가 있어 뺀다.
+      if [[ -z "${into}" && -z "${hook}" && ${#want[@]} -eq 0 ]]; then
         die "${tool}: nothing to link — no exe= and no executables in /${dest}/bin (wrong strip=?)"
       fi
       for rel in "${want[@]}"; do

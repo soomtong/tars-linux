@@ -1,4 +1,15 @@
-# HANDOFF: 0.3.2 후보(도구 패치 열아홉 · cyber 0.5.17 · neovim 0.13 · 커널 6.18.71)와 GPU 데모 ISO — 다음은 사용자의 실기 점검 뒤 0.3.2 여부
+# HANDOFF: 0.3.2 후보(도구 패치 열아홉 · cyber 0.5.17 · neovim 0.13 · 커널 6.18.71 · 코딩 글꼴 Monoplex) — 실기 점검 끝, 다음은 0.3.2 여부
+
+## 2026-12-31 — 실기 점검 · LTS 기록 정리 · CA-M2 코딩 글꼴
+
+- 사용자 실기(Intel 10th): 부팅 · 설치 정상. "winc · 브라우저의 끝이 Ctrl+Q"는 PC 키보드라서였다 — PC에서 Cmd는 `Alt`(desk 안내 첫 줄), Linux 앱(호환 창)은
+  Cmd를 Ctrl로 받으므로 실제 `Ctrl+Q`도 앱 자신의 끝이 된다(WY 결정 45 · 54). 고칠 것 없음.
+- 커널: 6.18.71이 6.18 longterm의 최신. 다음 LTS는 7.3(2026-12-22 지정, EOL 2028-10) — 7.4라던 옛 짐작을 문서에서 지웠다(`12a1398`, 사용자 요청).
+  이동은 carryover KU 절(KU-M4, 0.3.2 뒤, 시점은 사용자).
+- CA-M2(사용자 "add coding font for code editors like winc … monoplex NF3.4" → "둘 다, 기본은 Nerd"): browser 묶음에 Monoplex Nerd · Wide Nerd, hook `font`,
+  `52-tars-monoplex.conf`로 monospace 첫 자리. browser 체인 단독 PASS 두 판(판정 14 · 판정 12 · 13의 maps), `make quick` PASS. plan
+  `docs/plans/2026-12-31-tars-cpui-apps-ca-m2.md`. 루트 게이트는 0.3.2의 게이트가 겸한다(묶음 열다섯 다시 굽기).
+- `out/`의 ISO 둘(tars-gpu · tars-full)은 글꼴 이전 소스다.
 
 ## 2026-12-28 — snapshot 시각 · 거두기 이미지 고정, GPU 데모 ISO
 

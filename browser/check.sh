@@ -25,8 +25,10 @@ cd "$(dirname "$0")" || exit 1
 #   → Cmd+Q가 close를 보내 Chromium이 스스로 끝나고(kill 없음) chromium 프로세스가 하나도 남지 않는다(5)
 #   → (CA-M1) browser 묶음의 GUI 앱 — 셸에서 `winc <파일> &`이 app_id winc의 616 × 752 창을 띄우고, 파일 끝에 친 `ca12 `와 신세벌 `한`(preedit → 확정)을
 #     Ctrl+S로 저장해 파일의 sha256이 기대 바이트와 같고, Cmd+Q에 kill 없이 끝나 winc 프로세스가 0이다(12). 같은 장면을 `plinth <파일.md> &`로(13).
-#     기대 바이트 · app_id · 버퍼 크기는 Winc 0.3.798 · Plinth 0.0.10의 것이다(CA design, CA-M1 plan 확정 3 · 5)
-# 도는 순서는 1 · 6 · 2 · 3 · 3a · 3b · 7 · 8 · 9 · 10 · 11 · 4 · 5 · 12 · 13이다(부팅 하나 — 앞 장면이 깨지면 뒤가 안 돈다. 실패 줄이 판정 번호를 말한다).
+#     기대 바이트 · app_id · 버퍼 크기는 Winc 0.3.798 · Plinth 0.0.10의 것이다(CA design, CA-M1 plan 확정 3 · 5).
+#     (CA-M2) 같은 장면에서 앱의 /proc/<pid>/maps에 MonoplexNerd-Regular.ttf가 있다 — 고정폭 글꼴이 browser 묶음의 Monoplex Nerd다
+#   → (CA-M2) 화면 셸의 fc-match monospace가 MonoplexNerd-Regular.ttf "Monoplex Nerd"이고 fc-list에 Monoplex 넷(14)
+# 도는 순서는 1 · 6 · 2 · 3 · 3a · 3b · 7 · 8 · 9 · 10 · 11 · 4 · 5 · 12 · 13 · 14이다(부팅 하나 — 앞 장면이 깨지면 뒤가 안 돈다. 실패 줄이 판정 번호를 말한다).
 #
 # 부팅 하나. 설정 디스크 `shell=fish keyboard=apple user=cruser net=dhcp` + 라벨 tars-home의 홈 디스크(display 체인 부팅 3의 모양).
 # 망(CR-M2 plan 확정 11, CR design 결정 10): SLIRP `restrict=on`에 guestfwd 하나 — 게스트는 바깥(인터넷 · 컨테이너)에 못 나가고 10.0.2.100:80의
@@ -757,7 +759,7 @@ echo "(5) close · unmap · gone, no kill, no chromium process left"
 # 셸로 돌아와 파일의 sha256(다르면 `od -c`를 찍고 실패) → 앱으로 가 Cmd+Q → close · unmap · gone, 그 이름의 프로세스 0.
 # 두 앱은 셸의 job에서 떨어져 돈다(CA design 확인 3 — `fish: Job … has ended`가 곧 찍힌다) — 끝은 job이 아니라 pgrep으로 본다.
 ca_app() {
-  local n="$1" app="$2" file="$3" want="$4" id t0 first gone0 got i left rss
+  local n="$1" app="$2" file="$3" want="$4" id t0 first gone0 got i left rss font
   gone0="$(count_log 'terminal: wl> gone pid=')"
   t0="$(date +%s)"
   type_line "${app} ${file} &"
@@ -795,6 +797,11 @@ ca_app() {
   type_line "grep -h VmRSS /proc/(pgrep -x ${app})/status"
   wait_for_screen 'VmRSS: +[0-9]+ kB' || report_failure "(${n}) no VmRSS for ${app}"
   rss="$(joined_screen_dump | grep -aoE 'VmRSS: +[0-9]+ kB' | tail -n 1 | tr -s ' ')"
+  # (CA-M2 plan 할 일 3) 앱의 고정폭 글꼴이 Monoplex Nerd다 — fontconfig의 monospace로 고른 파일이 앱의 maps에 올라 있다.
+  type_line "echo ca${n}f-(grep -c MonoplexNerd-Regular.ttf /proc/(pgrep -x ${app})/maps)"
+  wait_for_screen "ca${n}f-[0-9]+" || report_failure "(${n}) the shell did not answer the maps count"
+  font="$(joined_screen_dump | grep -aoE "ca${n}f-[0-9]+" | tail -n 1 | sed 's/.*-//')"
+  [ "$font" -ge 1 ] || report_failure "(${n}) ${app} has not mapped MonoplexNerd-Regular.ttf — its monospace font is something else"
   type_keys meta_l-bracket_right
   type_keys meta_l-q
   wait_for_log "terminal: wl> close id=${id}" || report_failure "(${n}) Cmd+Q sent no 'wl> close id=${id}'"
@@ -814,7 +821,7 @@ ca_app() {
   if tlog | grep -aE 'terminal: wl> kill ' > /dev/null; then
     report_failure "(${n}) ${app} was killed — it should have left on close"
   fi
-  echo "(${n}) ${app}: window in ${first}s, 한 composed and committed, saved bytes match (${want:0:12}…), ${rss}; Cmd+Q closes it with no kill and no process left"
+  echo "(${n}) ${app}: window in ${first}s, 한 composed and committed, saved bytes match (${want:0:12}…), ${rss}, MonoplexNerd-Regular.ttf mapped; Cmd+Q closes it with no kill and no process left"
 }
 
 # ── 판정 12: Winc(CA-M1 plan 확정 3) ───────────────────────────────────────
@@ -825,10 +832,24 @@ ca_app 12 winc /home/cr/ca/note.txt "$CA_WINC_SHA"
 echo "=== (13) plinth opens a Markdown file, takes Hangul, saves it and leaves on Cmd+Q ==="
 ca_app 13 plinth /home/cr/ca/note.md "$CA_PLINTH_SHA"
 
+# ── 판정 14: 코딩 글꼴 Monoplex(CA-M2 plan 확정 4) ─────────────────────────
+# fontconfig의 monospace 첫 자리가 Monoplex Nerd이고(files/browser의 52-tars-monoplex.conf가 60-latin의 DejaVu Sans Mono를 이긴다),
+# hook font가 링크한 TTF 넷(Nerd · Wide Nerd의 Regular · Bold)이 fc-list에 보인다.
+echo "=== (14) monospace is Monoplex Nerd, and the four Monoplex faces are listed ==="
+type_line 'echo ca14-(fc-match monospace)'
+wait_for_screen 'ca14-[^ ]+: "' || report_failure "(14) the shell did not answer fc-match monospace"
+mono="$(joined_screen_dump | grep -aoE 'ca14-[^ ]+: "[^"]+"' | tail -n 1)"
+[[ "$mono" == 'ca14-MonoplexNerd-Regular.ttf: "Monoplex Nerd"' ]] || report_failure "(14) fc-match monospace gave '${mono#ca14-}', expected MonoplexNerd-Regular.ttf: \"Monoplex Nerd\""
+type_line 'echo ca14n-(fc-list | grep -c Monoplex)'
+wait_for_screen 'ca14n-[0-9]+' || report_failure "(14) the shell did not answer the fc-list count"
+faces="$(joined_screen_dump | grep -aoE 'ca14n-[0-9]+' | tail -n 1)"
+[ "${faces#ca14n-}" = 4 ] || report_failure "(14) fc-list shows ${faces#ca14n-} Monoplex faces, expected 4"
+echo "(14) ${mono#ca14-}, ${faces#ca14n-} Monoplex faces in fc-list"
+
 # ── render verify ─────────────────────────────────────────────────────────
 if tlog | grep -a 'terminal: verify> mismatch' > /dev/null; then
   report_failure "render verify saw a mismatch"
 fi
 echo "render verify lines $(count_log 'terminal: verify> '), no mismatch"
 
-echo "PASS: CR-M1 · CR-M2 — four bundles over /usr; tars-browser without a Wayland display says why and exits 1; in the screen shell it starts Debian's Chromium on TARS's Wayland server as a chromium-browser window with a 636x772 buffer in ${FIRST_S}s; the page title, the HTML's colours and a Hangul and Hanzi box drawn by noto-cjk are on the screen; a URL copied in the shell opens from the address bar (${S7}s), Hangul typed there commits into the URL (${S8}s), the net page comes from the stub over the restricted SLIRP (${S9}s), the address copied in chromium pastes into the shell (${S10}s), Cmd+Ctrl+F and F11 move it to its own workspace and back (${S11}s); the renderer runs under seccomp in a user namespace of its own; Cmd+Q closes it with no kill and no process left; CA-M1 — winc and plinth (the bundle's CPUI apps) open a file in a window of their own, take Hangul, save the expected bytes and leave on Cmd+Q"
+echo "PASS: CR-M1 · CR-M2 — four bundles over /usr; tars-browser without a Wayland display says why and exits 1; in the screen shell it starts Debian's Chromium on TARS's Wayland server as a chromium-browser window with a 636x772 buffer in ${FIRST_S}s; the page title, the HTML's colours and a Hangul and Hanzi box drawn by noto-cjk are on the screen; a URL copied in the shell opens from the address bar (${S7}s), Hangul typed there commits into the URL (${S8}s), the net page comes from the stub over the restricted SLIRP (${S9}s), the address copied in chromium pastes into the shell (${S10}s), Cmd+Ctrl+F and F11 move it to its own workspace and back (${S11}s); the renderer runs under seccomp in a user namespace of its own; Cmd+Q closes it with no kill and no process left; CA-M1 — winc and plinth (the bundle's CPUI apps) open a file in a window of their own, take Hangul, save the expected bytes and leave on Cmd+Q; CA-M2 — monospace is Monoplex Nerd (fc-match, four faces in fc-list) and both apps map MonoplexNerd-Regular.ttf"

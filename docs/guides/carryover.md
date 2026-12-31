@@ -38,6 +38,13 @@ CPUI 앱 CA-M1(2026-12-18 — browser 묶음의 Winc · Plinth)이 남긴 것.
 - [ ] 판올림: 두 앱은 판이 거의 매일 나온다 — TARS 버전을 낼 때 manifest 두 줄과 browser 체인의 `CA_*_BYTES`를 함께 보고, Plinth는 deb 안의 `LICENSE`를 다시 본다
       (CA design 결정 5 · 7).
 
+CPUI 앱 CA-M2(2026-12-31 — 코딩 글꼴 Monoplex)가 남긴 것.
+
+- [ ] 루트 게이트: 새 hook `font`와 `build.sh`가 굽기 해시에 들어 묶음 열다섯이 모두 다시 구워진다. 체인은 browser 단독만 돌렸다 — 0.3.2의 루트 게이트가 겸한다.
+- [ ] web 판 ISO가 browser 묶음만큼(+20 MiB) 커진다. 0.3.1 기준 web 판은 묶음 합 + 약 138 MiB로 1,774 MiB였다 — 0.3.2를 구울 때 2 GiB 한도를 다시 잰다.
+- [ ] 글자 모양은 사람이 볼 것: 판정은 fontconfig의 답과 앱의 maps만 본다. Winc의 편집 영역 · 한글 1 : 2 칸 · Nerd 아이콘 · Bold, Wide를 `editor.font`로 고른 모양,
+      Chromium의 `<code>`. Monoplex에는 이탤릭이 없다 — 앱이 기울임을 합성하는지도 본다.
+
 도구 판올림 TU-M0(2026-11-14)이 남긴 것.
 
 - [x] janet 1.43.0을 못 올렸다 — TU-M2에서 1.43.1로 올렸다(사용자가 AVX2 판을 허용, TU design 결정 11). 아래 TU-M2 절의 실기 줄로 옮겼다.

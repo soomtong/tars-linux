@@ -1399,3 +1399,30 @@ url = "https://github.com/DEEIX-AI/plinth/releases/download/v0.0.10/Plinth-0.0.1
 sha256 = "cf24b5b6cfe8da8aa33d3d536100642714df30edb718e76b3b4b0dc20779dc7a"
 exe = ["bin/plinth"]
 hook = "deb"
+
+# ── browser의 코딩 글꼴(CA-M2) — Monoplex Nerd NF3.4(github.com/soomtong/monoplex, IBM Plex Mono + Plex Sans KR + Nerd Fonts) ─────
+# GUI 편집기(winc · plinth)와 Chromium이 fontconfig의 monospace로 고르는 글꼴(CA-M2 plan 확정 1). hook font가 zip의 TTF를
+# usr/local/lib/monoplex-3.4/share/fonts/에 두고 /usr/local/share/fonts/에 링크한다. monospace의 첫 자리는 files/browser의
+# etc/fonts/conf.d/52-tars-monoplex.conf(Monoplex Nerd — 사용자가 고름). OFL 1.1 — zip에 라이선스 글이 없어 files/browser의
+# usr/local/lib/monoplex-3.4/share/doc/LICENSE.md(NF3.4 태그 74663af의 것)를 싣는다. 판을 올리면 그 디렉터리 이름도 함께 바뀐다.
+
+# 영문 : 한글 = 1 : 2(터미널과 같은 칸). 기본 monospace.
+[[tool]]
+name = "monoplex"
+bundle = "browser"
+version = "3.4"
+kind = "upstream"
+url = "https://github.com/soomtong/monoplex/releases/download/NF3.4/MonoplexNerd.zip"
+sha256 = "a25c0ddd62a8c2dc971aa5875b0a39a96781f2e157022ffedbf983f7a13aac90"
+hook = "font"
+
+# 영문 : 한글 = 3 : 5(가벼운 코딩 · 문서). winc의 editor.font에 "Monoplex Wide Nerd"로 고른다.
+[[tool]]
+name = "monoplex-wide"
+bundle = "browser"
+version = "3.4"
+kind = "upstream"
+url = "https://github.com/soomtong/monoplex/releases/download/NF3.4/MonoplexWideNerd.zip"
+sha256 = "3ecfc4a9689e432c8c5e32c5195b7a68031e0245d60b67d33d8857f18b712679"
+into = "monoplex"
+hook = "font"
