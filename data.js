@@ -4,13 +4,13 @@
 // 표기: 문자열 안의 `x`는 <code>, [x]는 <kbd>로 그려진다(app.js의 rich).
 window.TARS = {
   // 기준일. 페이지의 "기준" 글자와 NEW 판정이 이 날을 본다.
-  asOf: '2026-12-18',
-  latest: 'CPUI Apps (CA-M0~M1)',
+  asOf: '2026-12-31',
+  latest: 'CPUI Apps (CA-M2)',
   // 기준일에서 이 날수 안에 끝난 기능과 서브프로젝트에 NEW가 붙는다.
   newWithinDays: 2,
 
   stats: {
-    commits: 1514,      // git rev-list --count main
+    commits: 1532,      // git rev-list --count main
     since: '2026-08-01',
     chains: 37,         // check.sh의 CHAINS
     zigKLines: 61,      // init · terminal · tars-config의 .zig 줄 수 / 1000
@@ -142,6 +142,7 @@ window.TARS = {
     ['2026-11-22', 'Chromium', 'CR', '`tars-browser` — Debian의 Chromium을 sandbox를 켠 채 셸 옆 열에. 자동 완성 · 메뉴 · 주소창 한글 · [⌘⌃F]로 자기 워크스페이스, browser 묶음을 실은 web 판 ISO'],
     ['2026-12-09', 'Tool Upgrade 2', 'TU', '도구 57줄을 새 판으로(mitos 0.3.0 · cyber 0.5.10 · node 26.14 · rust 1.100.1 · ripgrep 16 · ffmpeg 9.1 · docker 29.10), 개발 컨테이너 · initrd · 묶음의 Debian을 snapshot 한 시각에 묶어 보안 판까지'],
     ['2026-12-18', 'CPUI Apps', 'CA', 'CPU로만 그리는 CPUI 앱이 고치지 않고 셸 옆 열에 — 코드 편집기 Winc · Markdown 편집기 Plinth를 browser 묶음에. 신세벌 한글 · 저장 · [⌘Q]'],
+    ['2026-12-31', 'CPUI Apps 2', 'CA', '코딩 글꼴 Monoplex Nerd(IBM Plex Mono + Plex Sans KR) — 고정폭의 기본이 되어 Winc · Plinth · Chromium이 설정 없이 고른다. 3 : 5 폭의 Wide도 함께'],
   ],
 
   // 공개한 버전: [날짜, 버전, 한 줄, ISO 파일명, sha256]. 맨 끝이 최신이다.
@@ -251,6 +252,7 @@ window.TARS = {
         ['둠 — 묶음 `doom`', '`tars-doom` — Freedoom Phase 1을 Wayland 창으로. 기본 판에 실린다', '2026-11-22'],
         ['브라우저 — 묶음 `browser`', '`tars-browser` — Debian의 Chromium과 Noto CJK(294MiB). 2GiB 한도 때문에 web 판 ISO에만 실린다', '2026-11-22'],
         ['GUI 앱 — 묶음 `browser`', '브라우저를 쓰는 사람이 GUI 앱도 쓴다 — CPUI로 그리는 Winc · Plinth를 공식 .deb 그대로(+22MiB, web 판 ISO)', '2026-12-18'],
+        ['코딩 글꼴 — 묶음 `browser`', 'Monoplex Nerd(영문 : 한글 1 : 2)가 `monospace`의 기본 — 편집기와 브라우저의 코드가 이 글꼴로. Monoplex Wide Nerd(3 : 5)는 Winc의 `editor.font`로(+20MiB)', '2026-12-31'],
         ['한 시각의 Debian', '개발 컨테이너 · initrd · 묶음의 Debian 패키지가 snapshot.debian.org의 한 시각에서 InRelease sha256으로 고정된다 — 언제 어디서 지어도 같은 판', '2026-12-09'],
         ['AI 도구', 'claude · codex · opencode · omp는 싣지 않고 공식 설치 길이 그대로 선다. 샌드박스가 쓰는 `bwrap` · `socat`은 실려 있다', '2026-11-12'],
       ],
