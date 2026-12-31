@@ -13,11 +13,11 @@ Architecture: 바뀌는 것은 `kernel/build.sh`의 두 값과 `kernel/.config`�
 
 2026-11-01 kernel.org `releases.json`: mainline 7.3(10-18), stable 7.3.1, longterm 6.18.60 · 6.12.115 · 6.6.161 …, 7.2는 오늘 EOL.
 
-design은 "6.18의 최신 패치 또는 다음 longterm"을 고르라고 했다. 다음 longterm은 아직 없다 — 관례상 그해 마지막 릴리스가 되므로
-7.4(12월 중순 예상)다. 사용자가 6.18.60을 골랐다(2026-11-01). 이유는 둘이다.
+design은 "6.18의 최신 패치 또는 다음 longterm"을 고르라고 했다. 다음 longterm은 아직 없다.
+사용자가 6.18.60을 골랐다(2026-11-01). 이유는 둘이다.
 
 - 업그레이드 경로(sha256 · olddefconfig · 크기 · 게이트 · 실기의 old 엔트리)를 위험이 작은 변화로 한 번 끝까지 밟는다.
-- 7.3.1은 longterm이 아니라 곧 7.4로 다시 올려야 한다. 7.4 LTS 이동은 나온 뒤에 따로 연다(아래 "하지 않는 것" 1).
+- 다음 longterm 이동은 지정된 뒤에 따로 연다(아래 "하지 않는 것" 1).
 
 ## 착수 전에 확정한 것
 
@@ -91,15 +91,15 @@ KU 서브프로젝트가 이 milestone으로 끝난다.
 
 - design `Status:` 줄. Milestone 절의 KU-M1 줄에 고른 버전과 이유 한 줄.
 - `docs/guides/completed.md` 표 끝에 한 행.
-- `docs/decisions/project_kernel_upgrade.md`(새로) — 슬롯 둘 · 1GiB ESP · 메뉴 3초 · pipefail 함정 · 6.18.60 · 7.4 LTS는 나온 뒤에 따로.
-  `MEMORY.md` 한 줄. `docs/guides/carryover.md`에 "7.4 longterm이 지정되면 이동" 한 항목.
+- `docs/decisions/project_kernel_upgrade.md`(새로) — 슬롯 둘 · 1GiB ESP · 메뉴 3초 · pipefail 함정 · 6.18.60 · 다음 LTS는 지정된 뒤에 따로.
+  `MEMORY.md` 한 줄. `docs/guides/carryover.md`에 "다음 longterm이 지정되면 이동" 한 항목.
 - 소개 페이지(`gh-pages`의 `data.js`) — `site/README.md`의 순서대로.
 - `HANDOFF.md`.
 - 버전을 낼지(0.1.4)는 사용자에게 묻는다. 내면 `project_release.md`의 일곱 단계.
 
 ## 하지 않는 것
 
-1. 7.x 이동. 7.4가 longterm으로 지정된 뒤 새 milestone이나 서브프로젝트로 연다. 그때는 `KERNEL_MAJOR`가 `7.x`가 되고, config diff가
+1. 7.x 이동. 다음 longterm이 지정된 뒤 새 milestone이나 서브프로젝트로 연다. 그때는 `KERNEL_MAJOR`가 `7.x`가 되고, config diff가
    크며, 툴체인 최소 버전과 iwlwifi API_MAX를 다시 본다(이번 확정 4~6을 같은 방법으로).
 2. config 다듬기. 새 옵션을 켜거나 끄지 않는다. olddefconfig의 결과만 받는다.
 3. 게이트가 old 슬롯에 옛 커널이 있는 상태를 보는 판정. install 체인은 같은 ISO로 두 번 깔므로 두 슬롯의 커널이 같다. 서로 다른 버전의

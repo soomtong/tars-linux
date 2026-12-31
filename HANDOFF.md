@@ -116,7 +116,7 @@
 - [ ] 0.3.2(커널 6.18.67 + vt-1.1.0) — 실기 결과 뒤 사용자 결정. 내면 `docs/decisions/project_release.md`의 일곱 단계와 소개 페이지.
 - [ ] 관측: GU-M1 게이트의 devtools 부팅 1에 `GFP_ATOMIC` page allocation failure 한 번(nvme 경로, 통과) — carryover KU 절. 다시 나오면
       6.18.60 · 6.18.67의 `drivers/nvme/host/pci.c`를 대조한다.
-- [ ] 7.4가 longterm이 되면 옮긴다(carryover KU 절, 12-11 현재 7.4-rc6).
+- [ ] 다음 longterm 7.3으로 옮긴다(carryover KU 절, 0.3.2 뒤).
 - [x] PostgreSQL 19 — 19.1까지 18에 머문다(2026-12-11 사용자 결정, carryover TU-M2 절).
 
 ### 핵심 파일
@@ -129,8 +129,8 @@
 
 ### 다음 세션은
 
-사용자가 실기 결과를 가져오면 measurements에 적고, DMC 경고 여부로 carryover를 정한 뒤 0.3.2를 물어본다. 결과 없이 시작하면
-커널 7.4가 longterm이 됐는지 확인한다(PostgreSQL 19는 19.1까지 보류).
+사용자가 실기 결과를 가져오면 measurements에 적고, DMC 경고 여부로 carryover를 정한 뒤 0.3.2를 물어본다. PostgreSQL 19는
+19.1까지 보류한다.
 
 ## 그 전 (2026-12-09 TU-M2 · 0.3.1)
 
@@ -1073,7 +1073,7 @@ TP 묶음 작업 요령(TP-M3 · M4에서 배운 것):
 
 - KH가 남긴 것(`carryover.md`의 KH 절)은 셋 다 닫혔다 — init 정리는 IK, 장치별 수정키는 DM, 키보드마다 종류는 KK. 남은 KH 항목은
   실기의 근거를 기다리는 자동 반복 · 칸 순서 · 두 노드 키보드다. KK가 남긴 것은 vendor가 배열을 말하지 않는 키보드(`carryover.md`의 KK 절).
-- 커널 7.4 longterm 이동(12월 중순 예상, `carryover.md`의 KU 항목). 0.1.4는 그 전에 냈다 — 7.4는 0.1.5의 후보.
+- 커널 7.3 longterm 이동(`carryover.md`의 KU 항목).
 - BT 비목표에서 실기가 요구하면: Broadcom BT firmware(위험 6), `input.conf`의 `UserspaceHID` · `ClassicBondedOnly`, HID 배터리
   (`HID_BATTERY_STRENGTH`, BS design `scope` 행이 대비해 둔 자리). 오디오(A2DP)는 사용자가 뺐다 — 다시 열려면 코덱 + 오디오 서버.
 - 렌더: 부분 갱신은 DR + SB로 닫았다. 남은 축은 GPU 가속뿐이다(키 하나 0.42ms 가운데 present 0.27이 커널 쪽, DR design "안 하는 것").

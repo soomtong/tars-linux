@@ -181,9 +181,9 @@ KU-M0에서 실제로 선 판정은 이렇다(plan `docs/plans/2026-11-01-tars-k
 - KU-M1 — 커널 버전 올리기. 6.18 longterm의 최신 패치로 갈지, 그 다음 longterm으로 갈지는 M0 게이트 뒤에 조사해서 고른다.
   `.config`를 `olddefconfig`로 옮긴 diff를 읽는 일, tarball sha256(VS), 이미지 크기를 다시 재서 ESP 두 벌에 들어가는지 보는 일,
   루트 게이트 22/22가 이 milestone의 몫이다. 실기 확인은 사용자 몫이고, 그때 old 엔트리가 처음으로 실제 쓸모를 갖는다.
-  2026-11-01에 6.18.60을 골랐다(plan `docs/plans/2026-11-01-tars-kernel-upgrade-ku-m1.md`). 다음 longterm(관례상 7.4, 12월 중순)이 아직
-  없고 7.3은 longterm이 아니라서다. 7.4 이동은 나온 뒤에 따로 연다(`carryover.md`).
-- KU-M2 — 6.18.60 → 6.18.67(2026-12-11, 사용자 결정, plan `docs/plans/2026-12-11-tars-kernel-upgrade-ku-m2.md`). 7.4는 아직 rc6이라
+  2026-11-01에 6.18.60을 골랐다(plan `docs/plans/2026-11-01-tars-kernel-upgrade-ku-m1.md`). 업그레이드 경로를
+  위험이 작은 같은 줄기의 패치로 먼저 끝까지 밟았다. 다음 longterm 이동은 따로 연다(`carryover.md`).
+- KU-M2 — 6.18.60 → 6.18.67(2026-12-11, 사용자 결정, plan `docs/plans/2026-12-11-tars-kernel-upgrade-ku-m2.md`).
   같은 줄기의 수정만 받았다. 같은 길(sha256 · olddefconfig · API_MAX · MODULE_FIRMWARE · DRM · 크기 · 게이트)에 BT 이름 표를 더했다.
 - KU-M3 — 6.18.67 → 6.18.71(2026-12-27, 사용자 "include kernel", plan `docs/plans/2026-12-27-tars-kernel-upgrade-ku-m3.md`). 도구 패치
   (TU-M3)와 한 게이트. `.config` 차이는 머리 줄 하나, firmware 이름 · 화면 경로 그대로.

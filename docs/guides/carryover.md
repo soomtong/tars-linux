@@ -163,7 +163,8 @@ TP-M12 뒤 조사(2026-11-08, Nerd Font 기호)가 남긴 것.
 LT(2026-11-12)가 남긴 것. 위 다섯(ping · hostname · DMI id · Landlock · sudo timestamp)은 LT-M0이 닫았다.
 
 - [ ] Homebrew의 Landlock 샌드박스는 선다(pm 체인의 `brew install hello`가 `Landlock ABI: 7`을 찍었다). 다만 그 경고대로 망 전부를
-      막는 것은 Landlock ABI 10부터다 — 6.18은 7이라 일부만 막는다. 커널을 올리면 풀린다(KU의 7.4 이동).
+      막는 것은 Landlock ABI 10부터다 — 6.18은 7이라 일부만 막는다. 커널을 올리면 풀린다(KU의 7.3 이동 — 7.3 소스의
+      `landlock_abi_version`은 11, 2026-12-31 git.kernel.org에서 읽음).
 - [ ] git의 기본 신원은 여전히 도메인이 없다(`<이름>@tars.(none)`으로 읽었다 — 게스트에서 재지는 않았다). `[user]`를 주면 상관없다.
 - [ ] hostname을 DHCP 요청에 싣기 · mDNS(`<이름>.local`)는 LT 비목표다.
 
@@ -277,8 +278,9 @@ KU(2026-11-01)가 남긴 것.
       order:0, mode:0x820(GFP_ATOMIC)` 한 번, 경로 `ext4_writepages → nvme_prep_rq → dma_pool_alloc`, DMA32 free 1,628kB < min 9,516kB(2GiB
       게스트의 page cache). blk-mq가 다시 보내 체인은 통과. 6.18.60 회차에는 기록이 없다 — 다시 나오면 6.18.60과 6.18.67의
       `drivers/nvme/host/pci.c`(PRP · `dma_pool` 할당)를 대조하고, 같은 판에서 되풀이되는지 devtools 체인을 몇 번 돌려 본다.
-- [ ] 7.4가 longterm으로 지정되면(12월 중순 예상, kernel.org `releases.json`의 `moniker`) 6.18에서 옮긴다. 메이저가 바뀌어
-      `KERNEL_MAJOR`가 `7.x`이고 config diff가 크다. KU-M1 plan 확정 1~7을 같은 방법으로 다시 본다(`project_kernel_upgrade.md`
+- [ ] 6.18에서 7.3으로 옮긴다(KU-M4, 0.3.2 뒤 — 시점은 사용자가 정한다). 7.3은 2026년 LTS다(예상 EOL 2028년 10월, 6.18은
+      2028년 12월이라 서두를 일은 아니다). LTS 여부는 kernel.org의 longterm 표(`/category/releases.html`)로 본다.
+      메이저가 바뀌어 `KERNEL_MAJOR`가 `7.x`이고 config diff가 크다. KU-M1 plan 확정 1~7을 같은 방법으로 다시 본다(`project_kernel_upgrade.md`
       배운 것 4) — 툴체인 최소 버전도 더한다.
 - [ ] 실기에서 처음 볼 것: 메뉴 3초가 손에 맞는지, 0.1.3 이하로 깔린 디스크를 새 ISO로 갱신한 뒤 메뉴의 `(old)`가 옛 커널로 뜨는지(이미
       깔린 디스크는 `boot/version`이 없어 첫 갱신에 old가 안 생긴다 — 두 번째 갱신부터, 또는 `--wipe`로 다시 깐 뒤), Limine 메뉴가

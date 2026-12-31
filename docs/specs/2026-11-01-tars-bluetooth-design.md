@@ -20,7 +20,7 @@ Debian의 BlueZ(`bluetoothd`)와 D-Bus 데몬을 initrd에 들여 init이 감독
 ## 왜 지금인가
 
 2026-11-01 Kernel Upgrade를 닫은 자리에서 사용자가 다음을 Bluetooth 활성화로 골랐고, 같은 날 범위를
-"클래식 + BLE HID"로 정했다(오디오 A2DP는 뺐다). 0.1.4는 커널 7.4 longterm 뒤에 내기로 했다. 그리고 착수 뒤
+"클래식 + BLE HID"로 정했다(오디오 A2DP는 뺐다). 0.1.4는 다음 커널 longterm 뒤에 내기로 했다. 그리고 착수 뒤
 외출하며 나머지 결정을 전부 Claude에게 맡겼다 — 그래서 이 문서의 결정은 사용자에게 묻지 않고 추천안으로
 정한 것이다(`feedback_design_question_load`). 틀렸으면 돌아와서 뒤집는다.
 

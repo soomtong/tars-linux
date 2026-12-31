@@ -14,7 +14,7 @@ Status: 닫힘(2026-11-05) — MB-M0 `MOUSE_BCM5974` · `ACPI_SBS`, machine 체�
 > 여기까지 완료 후 다음 패치 버전 찍기: tag, release & distribute!
 
 요청 하나를 서브프로젝트 셋으로 나눴다. 이 문서는 첫째(장치), Retina는 HS(`2026-11-04-tars-hidpi-scale-design.md`), 설치기는
-DB(`2026-11-04-tars-dual-boot-design.md`)다. 그 뒤 0.1.4를 낸다 — 2026-11-01의 "0.1.4는 커널 7.4 뒤" 결정은 이 요청이 대신한다.
+DB(`2026-11-04-tars-dual-boot-design.md`)다. 그 뒤 0.1.4를 낸다 — 2026-11-01의 "0.1.4는 다음 커널 longterm 뒤" 결정은 이 요청이 대신한다.
 
 관련 문서: RM design(`2026-09-09-tars-real-machine-design.md` — "일반 x86_64 노트북"의 커널, 판정은 QEMU), KK design(결정과 비목표 2 —
 `HID_APPLE`을 끈 채 Apple 키보드를 vendor로 안다), AU design(Cirrus HDA 코덱을 켰다), BS design(배터리 칸).

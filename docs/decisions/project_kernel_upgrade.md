@@ -21,8 +21,8 @@ design은 `docs/specs/2026-11-01-tars-kernel-upgrade-design.md`, plan은 `docs/p
 - ESP conf만 `timeout: 3`, 엔트리 둘, 기본은 늘 new(`remember_last_entry` 안 씀). ISO conf는 `timeout: 0` 그대로. old 엔트리는
   `tars.slot=old`를 붙인다(init은 안 읽는다, 사람과 게이트가 `/proc/cmdline`으로 본다).
 - 새 설치의 ESP는 1GiB(`MIN_DISK_BYTES` = 2 GiB + 2 MiB, 모자라면 YES 전 거절). 이미 깔린 256MiB 디스크는 `--wipe`로만 넓어진다.
-- 커널 6.18.60. 다음 longterm(7.4)이 없어 같은 줄기의 최신 패치로 갔다(사용자 결정).
-- 커널 6.18.67(KU-M2, 2026-12-11, 사용자 결정). 7.4가 아직 rc6이라 같은 줄기의 최신 패치. plan `…-ku-m2.md`.
+- 커널 6.18.60. 같은 longterm 줄기의 최신 패치로 갔다(사용자 결정).
+- 커널 6.18.67(KU-M2, 2026-12-11, 사용자 결정). 같은 줄기의 최신 패치. plan `…-ku-m2.md`.
 - 커널 6.18.71(KU-M3, 2026-12-27, 사용자 "include kernel"). 도구 패치와 한 게이트. plan `…-ku-m3.md`.
 
 ## 배운 것 — 다시 조사하지 말 것

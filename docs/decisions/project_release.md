@@ -72,8 +72,8 @@ tag는 그대로 두고 ISO를 다시 만들었다.
 | ISO | `tars-0.1.4-x86_64.iso`, 136,474,624 B (0.1.3보다 약 30MB 큼 — BT firmware 157개 · ext4 · PM의 도구 층과 glibc 통째로) |
 | sha256 | `00598c665bb71de99db3b54c4ae21abb789d1bc869bc23f62e2e687d63c597ab` |
 
-0.1.3 뒤의 KU · BT · KH · HP · PM · MI · IK · DM · KK · PS와 MB · HS · DB(M0 · M1) · BW와 Air · Pro 실기가 드러낸 수정(오디오 일꾼 · bluetoothctl 감싸개 · tars-config 안내 · Option 화면의 "TARS Linux")을 담았다. 2026-11-01의 "0.1.4는 커널 7.4 뒤" 결정은
-사용자 요청(2026-11-04, "여기까지 완료 후 다음 패치 버전 찍기: tag, release & distribute!")이 대신했다 — 7.4 이동은 다음 판의 일이다.
+0.1.3 뒤의 KU · BT · KH · HP · PM · MI · IK · DM · KK · PS와 MB · HS · DB(M0 · M1) · BW와 Air · Pro 실기가 드러낸 수정(오디오 일꾼 · bluetoothctl 감싸개 · tars-config 안내 · Option 화면의 "TARS Linux")을 담았다. 2026-11-01의 "0.1.4는 다음 커널 longterm 뒤" 결정은
+사용자 요청(2026-11-04, "여기까지 완료 후 다음 패치 버전 찍기: tag, release & distribute!")이 대신했다 — longterm 이동은 다음 판의 일이다.
 smoke 첫 줄 `TARS 0.1.4`(꼬리표 없음), `kms: scale 1 (1280x800 -> 1280x800)`. 맥 실기 확인이 끝날 때까지 0.1.4는 같은 번호로 거듭 낸다 — 그 방식은 [[feedback_release_iteration]].
 
 ## 0.2.0 (2026-11-10)

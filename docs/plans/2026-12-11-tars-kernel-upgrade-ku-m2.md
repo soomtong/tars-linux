@@ -13,8 +13,8 @@ Architecture: 바뀌는 것은 `kernel/build.sh`의 두 값과 `kernel/.config`�
 
 2026-12-11 kernel.org `releases.json`(12-06 갱신): mainline 7.4-rc6, stable 7.3.8, longterm 6.18.67 · 6.12.121 · 6.6.164 · 6.1.194.
 
-carryover의 "7.4가 longterm으로 지정되면 옮긴다"는 아직 조건이 서지 않았다(7.4가 rc6). 사용자가 6.18.67을 골랐다(2026-12-11) —
-그 사이 같은 줄기의 보안 · 버그 수정을 받는다. 7.4 이동은 그대로 carryover에 남는다(아래 "하지 않는 것" 1).
+carryover의 "다음 longterm이 지정되면 옮긴다"는 아직 조건이 서지 않았다. 사용자가 6.18.67을 골랐다(2026-12-11) —
+그 사이 같은 줄기의 보안 · 버그 수정을 받는다. longterm 이동은 그대로 carryover에 남는다(아래 "하지 않는 것" 1).
 
 ## 착수 전에 확정한 것
 
@@ -99,7 +99,7 @@ carryover의 "7.4가 longterm으로 지정되면 옮긴다"는 아직 조건이 
 
 ## 하지 않는 것
 
-1. 7.x 이동. 7.4가 longterm으로 지정된 뒤 따로 연다(carryover KU 절 그대로).
+1. 7.x 이동. 다음 longterm이 지정된 뒤 따로 연다(carryover KU 절 그대로).
 2. config 다듬기. 새 옵션을 켜거나 끄지 않는다. i915 DMC firmware(`kbl_dmc_ver1_04.bin`)를 initrd에 넣는 일도 여기서 하지 않는다 —
    커널 버전과 상관없는 firmware 목록의 일이고, i5-10600 실기에서 경고를 본 뒤 정한다.
 3. btusb에서 빠진 Realtek 장치 ID를 되살리기. upstream stable의 결정이고 우리 실기에 그 동글이 없다.
